@@ -1,0 +1,22 @@
+{
+  "name": "queauto",
+  "version": "1.0.0",
+  "description": "Asesor independiente para elegir qué auto conviene comprar en Argentina",
+  "type": "module",
+  "main": "server/index.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test tests/*.test.js",
+    "check": "node --check server/index.js && node scripts/validate-data.mjs",
+    "build:preview": "node scripts/build-preview.mjs",
+    "prices:refresh": "node scripts/refresh-prices.mjs"
+  },
+  "dependencies": {
+    "compression": "^1.7.4",
+    "express": "^4.19.2",
+    "helmet": "^7.1.0"
+  },
+  "license": "MIT"
+}

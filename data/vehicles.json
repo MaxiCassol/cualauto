@@ -1,0 +1,3212 @@
+{
+  "_doc": {
+    "aviso": "Datos de referencia cargados a mano (septiembre 2026). Precios en USD de lista aproximados; se reemplazan por InfoAuto cuando está configurado. Puntajes 1 a 10 salvo reventa (1 a 5). Verificar fichas en concesionaria.",
+    "campos": {
+      "tecnologia": "nafta | diesel | hev | phev | bev",
+      "consumo.l_100": "litros cada 100 km en uso mixto (para phev: con batería agotada)",
+      "consumo.kwh_100": "kWh cada 100 km en modo eléctrico",
+      "consumo.autonomia_electrica_km": "autonomía eléctrica real aproximada (phev/bev)",
+      "puntajes.mantenimiento": "10 = muy barato de mantener",
+      "puntajes.reventa": "1 mala, 5 excelente",
+      "seguridad_ncap": "estrellas Latin NCAP del modelo o versión más cercana; null si no fue evaluado",
+      "infoauto": "marca y grupo tal como figuran en InfoAuto; codia opcional para fijar la versión exacta",
+      "estilo": "presencia 1 (pasa desapercibido) a 10 (llama la atención); tamano 1 (chico) a 5 (grande); caracter: tranquilo, urbano, discreto, deportivo, ejecutivo, aventurero, familiar, tecnologico, trabajo"
+    }
+  },
+  "vehiculos": [
+    {
+      "id": "leapmotor-b10-reev",
+      "marca": "Leapmotor",
+      "modelo": "B10",
+      "version": "REEV",
+      "segmento": "SUV mediana",
+      "tecnologia": "phev",
+      "subtipo": "REEV",
+      "origen": "China",
+      "anio_desde": 2025,
+      "precio_ref_usd": 31990,
+      "motor": "1.5 generador + eléctrico",
+      "potencia_cv": 218,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 480,
+      "consumo": {
+        "l_100": 6.1,
+        "kwh_100": 18,
+        "autonomia_electrica_km": 150,
+        "autonomia_total_km": 900
+      },
+      "garantia": "6 años o 150.000 km (batería 8 años)",
+      "puntajes": {
+        "respaldo": 5,
+        "practicidad": 8,
+        "equipamiento": 9,
+        "mantenimiento": 6,
+        "reventa": 2
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "Autonomía eléctrica amplia para el uso diario",
+        "Equipamiento y pantalla de primer nivel",
+        "Rinde muy bien en el equilibrio general"
+      ],
+      "contras": [
+        "Marca nueva en el país: red y postventa a comprobar",
+        "Valor de reventa incierto a mediano plazo"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta",
+        "familia"
+      ],
+      "infoauto": {
+        "marca": "LEAPMOTOR",
+        "grupo": "B10",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 7,
+        "tamano": 4,
+        "caracter": [
+          "tecnologico",
+          "aventurero",
+          "familiar"
+        ]
+      }
+    },
+    {
+      "id": "byd-atto-2-dmi",
+      "marca": "BYD",
+      "modelo": "Atto 2",
+      "version": "DM-i",
+      "segmento": "SUV chica",
+      "tecnologia": "phev",
+      "origen": "China",
+      "anio_desde": 2025,
+      "precio_ref_usd": 31990,
+      "motor": "1.5 + eléctrico",
+      "potencia_cv": 197,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 425,
+      "consumo": {
+        "l_100": 5.0,
+        "kwh_100": 16,
+        "autonomia_electrica_km": 90,
+        "autonomia_total_km": 1000
+      },
+      "garantia": "6 años o 150.000 km (batería 8 años)",
+      "puntajes": {
+        "respaldo": 6,
+        "practicidad": 7,
+        "equipamiento": 9,
+        "mantenimiento": 7,
+        "reventa": 3
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "Muy eficiente en ciudad y ruta",
+        "Tecnología y garantía de marca con red en crecimiento",
+        "Formato práctico para el día a día"
+      ],
+      "contras": [
+        "Autonomía eléctrica real menor que la declarada",
+        "Espacio interior justo para 5",
+        "No es un auto para andar cómodo por encima de 130 km/h (comentario de usuario)"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta"
+      ],
+      "infoauto": {
+        "marca": "BYD",
+        "grupo": "ATTO 2",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 6,
+        "tamano": 3,
+        "caracter": [
+          "tecnologico",
+          "tranquilo",
+          "urbano"
+        ]
+      }
+    },
+    {
+      "id": "changan-cs55-plus-phev",
+      "marca": "Changan",
+      "modelo": "CS55 Plus",
+      "version": "PHEV",
+      "segmento": "SUV mediana",
+      "tecnologia": "phev",
+      "origen": "China",
+      "anio_desde": 2025,
+      "precio_ref_usd": 31990,
+      "motor": "1.5 + eléctrico",
+      "potencia_cv": 215,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 500,
+      "consumo": {
+        "l_100": 5.6,
+        "kwh_100": 17,
+        "autonomia_electrica_km": 110,
+        "autonomia_total_km": 1000
+      },
+      "garantia": "5 años o 150.000 km",
+      "puntajes": {
+        "respaldo": 6,
+        "practicidad": 8,
+        "equipamiento": 8,
+        "mantenimiento": 6,
+        "reventa": 2
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "Diseño y habitabilidad de SUV mediana",
+        "Buen equipamiento por el precio",
+        "Usuarios reportan conformidad en los primeros meses"
+      ],
+      "contras": [
+        "Tamaño que pesa en uso urbano y estacionamiento",
+        "Marca todavía chica en Argentina"
+      ],
+      "usos": [
+        "ruta",
+        "familia"
+      ],
+      "infoauto": {
+        "marca": "CHANGAN",
+        "grupo": "CS55",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 7,
+        "tamano": 4,
+        "caracter": [
+          "aventurero",
+          "familiar",
+          "tecnologico"
+        ]
+      }
+    },
+    {
+      "id": "changan-eado-plus-phev",
+      "marca": "Changan",
+      "modelo": "Eado Plus",
+      "version": "PHEV",
+      "segmento": "sedán mediano",
+      "tecnologia": "phev",
+      "origen": "China",
+      "anio_desde": 2025,
+      "precio_ref_usd": 27990,
+      "motor": "1.5 + eléctrico",
+      "potencia_cv": 190,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 450,
+      "consumo": {
+        "l_100": 4.9,
+        "kwh_100": 15,
+        "autonomia_electrica_km": 100,
+        "autonomia_total_km": 1100
+      },
+      "garantia": "5 años o 150.000 km",
+      "puntajes": {
+        "respaldo": 6,
+        "practicidad": 7,
+        "equipamiento": 7,
+        "mantenimiento": 6,
+        "reventa": 2
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "El enchufable más accesible del grupo",
+        "Consumo muy bajo en ruta"
+      ],
+      "contras": [
+        "Sedán: menos versátil que una SUV para carga",
+        "Reventa incierta"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta"
+      ],
+      "infoauto": {
+        "marca": "CHANGAN",
+        "grupo": "EADO",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 5,
+        "tamano": 3,
+        "caracter": [
+          "tranquilo",
+          "ejecutivo"
+        ]
+      }
+    },
+    {
+      "id": "chery-arrizo-8-phev",
+      "marca": "Chery",
+      "modelo": "Arrizo 8",
+      "version": "PHEV",
+      "segmento": "sedán mediano",
+      "tecnologia": "phev",
+      "origen": "China",
+      "anio_desde": 2025,
+      "precio_ref_usd": 33990,
+      "motor": "1.5 turbo + eléctrico",
+      "potencia_cv": 265,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 490,
+      "consumo": {
+        "l_100": 5.4,
+        "kwh_100": 17,
+        "autonomia_electrica_km": 90,
+        "autonomia_total_km": 1200
+      },
+      "garantia": "5 años o 150.000 km",
+      "puntajes": {
+        "respaldo": 7,
+        "practicidad": 7,
+        "equipamiento": 8,
+        "mantenimiento": 6,
+        "reventa": 3
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "Muy potente y cómodo en ruta",
+        "Chery tiene años de presencia y red en el país"
+      ],
+      "contras": [
+        "Precio algo por encima del presupuesto de referencia",
+        "Sedán grande para ciudad"
+      ],
+      "usos": [
+        "ruta",
+        "familia"
+      ],
+      "infoauto": {
+        "marca": "CHERY",
+        "grupo": "ARRIZO 8",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 7,
+        "tamano": 4,
+        "caracter": [
+          "ejecutivo",
+          "deportivo"
+        ]
+      }
+    },
+    {
+      "id": "chery-tiggo-7-phev",
+      "marca": "Chery",
+      "modelo": "Tiggo 7",
+      "version": "PHEV",
+      "segmento": "SUV mediana",
+      "tecnologia": "phev",
+      "origen": "China",
+      "anio_desde": 2025,
+      "precio_ref_usd": 34990,
+      "motor": "1.5 turbo + eléctrico",
+      "potencia_cv": 265,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 475,
+      "consumo": {
+        "l_100": 5.8,
+        "kwh_100": 18,
+        "autonomia_electrica_km": 85,
+        "autonomia_total_km": 1100
+      },
+      "garantia": "5 años o 150.000 km",
+      "puntajes": {
+        "respaldo": 7,
+        "practicidad": 8,
+        "equipamiento": 8,
+        "mantenimiento": 6,
+        "reventa": 3
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "SUV completa y espaciosa",
+        "Red Chery consolidada"
+      ],
+      "contras": [
+        "El más caro del grupo de enchufables",
+        "Consumo algo más alto con batería agotada"
+      ],
+      "usos": [
+        "ruta",
+        "familia"
+      ],
+      "infoauto": {
+        "marca": "CHERY",
+        "grupo": "TIGGO 7",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 6,
+        "tamano": 4,
+        "caracter": [
+          "familiar",
+          "aventurero"
+        ]
+      }
+    },
+    {
+      "id": "chevrolet-captiva-phev",
+      "marca": "Chevrolet",
+      "modelo": "Captiva",
+      "version": "PHEV",
+      "segmento": "SUV mediana",
+      "tecnologia": "phev",
+      "origen": "China",
+      "anio_desde": 2025,
+      "precio_ref_usd": 34990,
+      "motor": "1.5 + eléctrico",
+      "potencia_cv": 204,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 470,
+      "consumo": {
+        "l_100": 5.6,
+        "kwh_100": 17,
+        "autonomia_electrica_km": 90,
+        "autonomia_total_km": 1000
+      },
+      "garantia": "3 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 8,
+        "practicidad": 7,
+        "equipamiento": 7,
+        "mantenimiento": 6,
+        "reventa": 3
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "Respaldo de la red Chevrolet en todo el país",
+        "Buen espacio"
+      ],
+      "contras": [
+        "Es un producto chino rebautizado: repuestos específicos",
+        "Garantía más corta que las marcas chinas"
+      ],
+      "usos": [
+        "ruta",
+        "familia"
+      ],
+      "infoauto": {
+        "marca": "CHEVROLET",
+        "grupo": "CAPTIVA",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 5,
+        "tamano": 4,
+        "caracter": [
+          "familiar",
+          "tranquilo"
+        ]
+      }
+    },
+    {
+      "id": "jac-js6-phev",
+      "marca": "JAC",
+      "modelo": "JS6",
+      "version": "PHEV",
+      "segmento": "SUV mediana",
+      "tecnologia": "phev",
+      "origen": "China",
+      "anio_desde": 2025,
+      "precio_ref_usd": 32990,
+      "motor": "1.5 turbo + eléctrico",
+      "potencia_cv": 210,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 470,
+      "consumo": {
+        "l_100": 5.9,
+        "kwh_100": 18,
+        "autonomia_electrica_km": 80,
+        "autonomia_total_km": 900
+      },
+      "garantia": "5 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 5,
+        "practicidad": 7,
+        "equipamiento": 7,
+        "mantenimiento": 6,
+        "reventa": 2
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "Precio competitivo",
+        "Espacio de SUV mediana"
+      ],
+      "contras": [
+        "Red chica y disponibilidad irregular",
+        "Reventa incierta"
+      ],
+      "usos": [
+        "ruta",
+        "familia"
+      ],
+      "infoauto": {
+        "marca": "JAC",
+        "grupo": "JS6",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 5,
+        "tamano": 4,
+        "caracter": [
+          "familiar",
+          "tranquilo"
+        ]
+      }
+    },
+    {
+      "id": "lynkco-06-phev",
+      "marca": "Lynk & Co",
+      "modelo": "06",
+      "version": "PHEV",
+      "segmento": "SUV chica",
+      "tecnologia": "phev",
+      "origen": "China",
+      "anio_desde": 2025,
+      "precio_ref_usd": 35990,
+      "motor": "1.5 + eléctrico",
+      "potencia_cv": 190,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 400,
+      "consumo": {
+        "l_100": 5.2,
+        "kwh_100": 16,
+        "autonomia_electrica_km": 100,
+        "autonomia_total_km": 1000
+      },
+      "garantia": "5 años o 150.000 km",
+      "puntajes": {
+        "respaldo": 5,
+        "practicidad": 6,
+        "equipamiento": 9,
+        "mantenimiento": 6,
+        "reventa": 2
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "Diseño y terminaciones destacadas",
+        "Respaldo tecnológico del grupo Geely"
+      ],
+      "contras": [
+        "Precio alto para el segmento",
+        "Baúl chico",
+        "Marca recién llegada"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta"
+      ],
+      "infoauto": {
+        "marca": "LYNK & CO",
+        "grupo": "06",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 9,
+        "tamano": 3,
+        "caracter": [
+          "deportivo",
+          "tecnologico",
+          "urbano"
+        ]
+      }
+    },
+    {
+      "id": "byd-seal-5-dmi",
+      "marca": "BYD",
+      "modelo": "Seal 5",
+      "version": "DM-i",
+      "segmento": "sedán mediano",
+      "tecnologia": "phev",
+      "origen": "China",
+      "anio_desde": 2025,
+      "precio_ref_usd": 29990,
+      "motor": "1.5 + eléctrico",
+      "potencia_cv": 197,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 500,
+      "consumo": {
+        "l_100": 4.8,
+        "kwh_100": 15,
+        "autonomia_electrica_km": 100,
+        "autonomia_total_km": 1200
+      },
+      "garantia": "6 años o 150.000 km (batería 8 años)",
+      "puntajes": {
+        "respaldo": 6,
+        "practicidad": 7,
+        "equipamiento": 8,
+        "mantenimiento": 7,
+        "reventa": 3
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "El consumo más bajo del grupo",
+        "Baúl grande",
+        "Precio contenido"
+      ],
+      "contras": [
+        "Sedán: menos despeje y versatilidad",
+        "Marca en expansión: red a confirmar en el interior"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta",
+        "familia"
+      ],
+      "infoauto": {
+        "marca": "BYD",
+        "grupo": "SEAL 5",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 6,
+        "tamano": 3,
+        "caracter": [
+          "ejecutivo",
+          "tecnologico",
+          "tranquilo"
+        ]
+      }
+    },
+    {
+      "id": "byd-dolphin-mini",
+      "marca": "BYD",
+      "modelo": "Dolphin Mini",
+      "version": "GL",
+      "segmento": "hatch chico",
+      "tecnologia": "bev",
+      "origen": "China",
+      "anio_desde": 2025,
+      "precio_ref_usd": 22990,
+      "motor": "eléctrico",
+      "potencia_cv": 75,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 4,
+      "baul_l": 230,
+      "consumo": {
+        "l_100": 0,
+        "kwh_100": 13,
+        "autonomia_electrica_km": 240,
+        "autonomia_total_km": 240
+      },
+      "garantia": "6 años o 150.000 km (batería 8 años)",
+      "puntajes": {
+        "respaldo": 6,
+        "practicidad": 5,
+        "equipamiento": 7,
+        "mantenimiento": 9,
+        "reventa": 2
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "Costo de uso mínimo si cargás en casa",
+        "Ideal para ciudad",
+        "Muy poco mantenimiento"
+      ],
+      "contras": [
+        "4 plazas y baúl chico",
+        "No sirve para ruta larga sin planificar cargas"
+      ],
+      "usos": [
+        "ciudad"
+      ],
+      "infoauto": {
+        "marca": "BYD",
+        "grupo": "DOLPHIN MINI",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 6,
+        "tamano": 1,
+        "caracter": [
+          "urbano",
+          "tecnologico"
+        ]
+      }
+    },
+    {
+      "id": "byd-yuan-pro",
+      "marca": "BYD",
+      "modelo": "Yuan Pro",
+      "version": "GS",
+      "segmento": "SUV chica",
+      "tecnologia": "bev",
+      "origen": "China",
+      "anio_desde": 2025,
+      "precio_ref_usd": 29990,
+      "motor": "eléctrico",
+      "potencia_cv": 177,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 380,
+      "consumo": {
+        "l_100": 0,
+        "kwh_100": 15,
+        "autonomia_electrica_km": 300,
+        "autonomia_total_km": 300
+      },
+      "garantia": "6 años o 150.000 km (batería 8 años)",
+      "puntajes": {
+        "respaldo": 6,
+        "practicidad": 7,
+        "equipamiento": 8,
+        "mantenimiento": 9,
+        "reventa": 2
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "Autonomía suficiente para 100 km diarios con carga nocturna",
+        "Patente bonificada en CABA por 5 años",
+        "Sin services de motor"
+      ],
+      "contras": [
+        "Viajes largos dependen de la red de carga",
+        "Reventa incierta"
+      ],
+      "usos": [
+        "ciudad"
+      ],
+      "infoauto": {
+        "marca": "BYD",
+        "grupo": "YUAN PRO",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 6,
+        "tamano": 3,
+        "caracter": [
+          "urbano",
+          "tecnologico",
+          "tranquilo"
+        ]
+      }
+    },
+    {
+      "id": "renault-kwid-etech",
+      "marca": "Renault",
+      "modelo": "Kwid E-Tech",
+      "version": "eléctrico",
+      "segmento": "hatch chico",
+      "tecnologia": "bev",
+      "origen": "China",
+      "anio_desde": 2022,
+      "precio_ref_usd": 25990,
+      "motor": "eléctrico",
+      "potencia_cv": 65,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 290,
+      "consumo": {
+        "l_100": 0,
+        "kwh_100": 13,
+        "autonomia_electrica_km": 200,
+        "autonomia_total_km": 200
+      },
+      "garantia": "3 años o 100.000 km (batería 8 años)",
+      "puntajes": {
+        "respaldo": 8,
+        "practicidad": 5,
+        "equipamiento": 5,
+        "mantenimiento": 9,
+        "reventa": 3
+      },
+      "seguridad_ncap": 1,
+      "pros": [
+        "Red Renault en todo el país",
+        "Costo de uso muy bajo"
+      ],
+      "contras": [
+        "Prestaciones y autonomía justas",
+        "Seguridad pasiva pobre en Latin NCAP"
+      ],
+      "usos": [
+        "ciudad"
+      ],
+      "infoauto": {
+        "marca": "RENAULT",
+        "grupo": "KWID",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 3,
+        "tamano": 1,
+        "caracter": [
+          "urbano",
+          "discreto"
+        ]
+      }
+    },
+    {
+      "id": "geely-ex5",
+      "marca": "Geely",
+      "modelo": "EX5",
+      "version": "Pro",
+      "segmento": "SUV mediana",
+      "tecnologia": "bev",
+      "origen": "China",
+      "anio_desde": 2025,
+      "precio_ref_usd": 34990,
+      "motor": "eléctrico",
+      "potencia_cv": 218,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 410,
+      "consumo": {
+        "l_100": 0,
+        "kwh_100": 16,
+        "autonomia_electrica_km": 380,
+        "autonomia_total_km": 380
+      },
+      "garantia": "6 años o 150.000 km (batería 8 años)",
+      "puntajes": {
+        "respaldo": 5,
+        "practicidad": 8,
+        "equipamiento": 9,
+        "mantenimiento": 9,
+        "reventa": 2
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "Autonomía real amplia",
+        "Espacio y equipamiento de SUV mediana"
+      ],
+      "contras": [
+        "Marca nueva en Argentina",
+        "Precio por encima del presupuesto de referencia"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta",
+        "familia"
+      ],
+      "infoauto": {
+        "marca": "GEELY",
+        "grupo": "EX5",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 7,
+        "tamano": 4,
+        "caracter": [
+          "tecnologico",
+          "familiar",
+          "ejecutivo"
+        ]
+      }
+    },
+    {
+      "id": "toyota-corolla-hev",
+      "marca": "Toyota",
+      "modelo": "Corolla",
+      "version": "XEI Hybrid",
+      "segmento": "sedán mediano",
+      "tecnologia": "hev",
+      "origen": "Brasil",
+      "anio_desde": 2020,
+      "precio_ref_usd": 38990,
+      "motor": "1.8 híbrido",
+      "potencia_cv": 122,
+      "caja": "CVT",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 470,
+      "consumo": {
+        "l_100": 4.5,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 950
+      },
+      "garantia": "5 años o 150.000 km (batería 8 años)",
+      "puntajes": {
+        "respaldo": 10,
+        "practicidad": 7,
+        "equipamiento": 7,
+        "mantenimiento": 8,
+        "reventa": 5
+      },
+      "seguridad_ncap": 5,
+      "pros": [
+        "La opción segura: reventa, red y confiabilidad probadas",
+        "Consumo muy bajo sin depender de enchufe",
+        "5 estrellas Latin NCAP"
+      ],
+      "contras": [
+        "Precio más alto que los enchufables chinos",
+        "Equipamiento más conservador"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta",
+        "familia"
+      ],
+      "infoauto": {
+        "marca": "TOYOTA",
+        "grupo": "COROLLA",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 4,
+        "tamano": 3,
+        "caracter": [
+          "ejecutivo",
+          "tranquilo",
+          "discreto"
+        ]
+      }
+    },
+    {
+      "id": "toyota-corolla-cross-hev",
+      "marca": "Toyota",
+      "modelo": "Corolla Cross",
+      "version": "XEI Hybrid",
+      "segmento": "SUV mediana",
+      "tecnologia": "hev",
+      "origen": "Brasil",
+      "anio_desde": 2021,
+      "precio_ref_usd": 44990,
+      "motor": "1.8 híbrido",
+      "potencia_cv": 122,
+      "caja": "CVT",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 440,
+      "consumo": {
+        "l_100": 4.9,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 900
+      },
+      "garantia": "5 años o 150.000 km (batería 8 años)",
+      "puntajes": {
+        "respaldo": 10,
+        "practicidad": 8,
+        "equipamiento": 7,
+        "mantenimiento": 8,
+        "reventa": 5
+      },
+      "seguridad_ncap": 5,
+      "pros": [
+        "Reventa excelente",
+        "Red y repuestos en todo el país",
+        "Muy eficiente para una SUV"
+      ],
+      "contras": [
+        "Bastante por encima de USD 30.000",
+        "Motor justo con carga completa"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta",
+        "familia"
+      ],
+      "infoauto": {
+        "marca": "TOYOTA",
+        "grupo": "COROLLA CROSS",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 5,
+        "tamano": 4,
+        "caracter": [
+          "familiar",
+          "tranquilo",
+          "ejecutivo"
+        ]
+      }
+    },
+    {
+      "id": "toyota-yaris-cross-hev",
+      "marca": "Toyota",
+      "modelo": "Yaris Cross",
+      "version": "XLS Hybrid",
+      "segmento": "SUV chica",
+      "tecnologia": "hev",
+      "origen": "Brasil",
+      "anio_desde": 2025,
+      "precio_ref_usd": 33990,
+      "motor": "1.5 híbrido",
+      "potencia_cv": 111,
+      "caja": "CVT",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 400,
+      "consumo": {
+        "l_100": 4.3,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 850
+      },
+      "garantia": "5 años o 150.000 km (batería 8 años)",
+      "puntajes": {
+        "respaldo": 10,
+        "practicidad": 7,
+        "equipamiento": 7,
+        "mantenimiento": 8,
+        "reventa": 5
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "Híbrido Toyota cerca del presupuesto",
+        "Consumo mínimo en ciudad"
+      ],
+      "contras": [
+        "Prestaciones modestas",
+        "Modelo nuevo: reventa todavía sin historial"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta"
+      ],
+      "infoauto": {
+        "marca": "TOYOTA",
+        "grupo": "YARIS CROSS",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 4,
+        "tamano": 3,
+        "caracter": [
+          "tranquilo",
+          "urbano"
+        ]
+      }
+    },
+    {
+      "id": "mg-zs-hybrid",
+      "marca": "MG",
+      "modelo": "ZS",
+      "version": "Hybrid+",
+      "segmento": "SUV chica",
+      "tecnologia": "hev",
+      "origen": "China",
+      "anio_desde": 2025,
+      "precio_ref_usd": 29990,
+      "motor": "1.5 híbrido",
+      "potencia_cv": 196,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 440,
+      "consumo": {
+        "l_100": 6.0,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 750
+      },
+      "garantia": "5 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 5,
+        "practicidad": 7,
+        "equipamiento": 8,
+        "mantenimiento": 6,
+        "reventa": 2
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "Híbrido accesible con buen equipamiento",
+        "Potencia sobrada"
+      ],
+      "contras": [
+        "Consumo real más alto que un Toyota híbrido",
+        "Marca recién relanzada en el país"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta"
+      ],
+      "infoauto": {
+        "marca": "MG",
+        "grupo": "ZS",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 6,
+        "tamano": 3,
+        "caracter": [
+          "tecnologico",
+          "urbano"
+        ]
+      }
+    },
+    {
+      "id": "haval-jolion-hev",
+      "marca": "Haval",
+      "modelo": "Jolion",
+      "version": "Hybrid",
+      "segmento": "SUV chica",
+      "tecnologia": "hev",
+      "origen": "China",
+      "anio_desde": 2024,
+      "precio_ref_usd": 34990,
+      "motor": "1.5 turbo híbrido",
+      "potencia_cv": 190,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 390,
+      "garantia": "5 años o 150.000 km",
+      "consumo": {
+        "l_100": 5.6,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 800
+      },
+      "puntajes": {
+        "respaldo": 6,
+        "practicidad": 7,
+        "equipamiento": 8,
+        "mantenimiento": 6,
+        "reventa": 3
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "GWM en fuerte expansión internacional",
+        "Bien equipada"
+      ],
+      "contras": [
+        "Baúl chico para el tamaño",
+        "Precio por encima del presupuesto de referencia"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta"
+      ],
+      "infoauto": {
+        "marca": "HAVAL",
+        "grupo": "JOLION",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 7,
+        "tamano": 3,
+        "caracter": [
+          "tecnologico",
+          "urbano"
+        ]
+      }
+    },
+    {
+      "id": "honda-hrv",
+      "marca": "Honda",
+      "modelo": "HR-V",
+      "version": "EX CVT",
+      "segmento": "SUV chica",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2023,
+      "precio_ref_usd": 34990,
+      "motor": "1.5",
+      "potencia_cv": 126,
+      "caja": "CVT",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 430,
+      "consumo": {
+        "l_100": 7.4,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 550
+      },
+      "garantia": "3 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 9,
+        "practicidad": 8,
+        "equipamiento": 7,
+        "mantenimiento": 7,
+        "reventa": 5
+      },
+      "seguridad_ncap": 5,
+      "pros": [
+        "Confiabilidad y reventa Honda",
+        "Interior versátil (asientos mágicos)",
+        "5 estrellas Latin NCAP"
+      ],
+      "contras": [
+        "El naftero de referencia del hilo: el costo de uso a 5 años es el más alto",
+        "Motor sin mucho brío"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta",
+        "familia"
+      ],
+      "infoauto": {
+        "marca": "HONDA",
+        "grupo": "HR-V",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 5,
+        "tamano": 3,
+        "caracter": [
+          "tranquilo",
+          "familiar",
+          "ejecutivo"
+        ]
+      }
+    },
+    {
+      "id": "renault-kwid",
+      "marca": "Renault",
+      "modelo": "Kwid",
+      "version": "Iconic",
+      "segmento": "hatch chico",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2018,
+      "precio_ref_usd": 16990,
+      "motor": "1.0",
+      "potencia_cv": 71,
+      "caja": "manual",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 290,
+      "consumo": {
+        "l_100": 5.8,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 650
+      },
+      "garantia": "3 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 8,
+        "practicidad": 5,
+        "equipamiento": 5,
+        "mantenimiento": 9,
+        "reventa": 4
+      },
+      "seguridad_ncap": 3,
+      "pros": [
+        "Uno de los 0km más baratos del mercado",
+        "Consumo bajo y repuestos por todos lados"
+      ],
+      "contras": [
+        "Chico y ruidoso en ruta",
+        "Seguridad básica"
+      ],
+      "usos": [
+        "ciudad"
+      ],
+      "infoauto": {
+        "marca": "RENAULT",
+        "grupo": "KWID",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 2,
+        "tamano": 1,
+        "caracter": [
+          "urbano",
+          "discreto"
+        ]
+      }
+    },
+    {
+      "id": "fiat-mobi",
+      "marca": "Fiat",
+      "modelo": "Mobi",
+      "version": "Trekking",
+      "segmento": "hatch chico",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2017,
+      "precio_ref_usd": 16500,
+      "motor": "1.0",
+      "potencia_cv": 75,
+      "caja": "manual",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 235,
+      "consumo": {
+        "l_100": 6.0,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 750
+      },
+      "garantia": "3 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 8,
+        "practicidad": 4,
+        "equipamiento": 4,
+        "mantenimiento": 9,
+        "reventa": 3
+      },
+      "seguridad_ncap": 0,
+      "pros": [
+        "El más barato de mantener",
+        "Seguro económico"
+      ],
+      "contras": [
+        "Baúl mínimo",
+        "0 estrellas Latin NCAP en su evaluación"
+      ],
+      "usos": [
+        "ciudad"
+      ],
+      "infoauto": {
+        "marca": "FIAT",
+        "grupo": "MOBI",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 2,
+        "tamano": 1,
+        "caracter": [
+          "urbano",
+          "discreto"
+        ]
+      }
+    },
+    {
+      "id": "fiat-argo",
+      "marca": "Fiat",
+      "modelo": "Argo",
+      "version": "Drive 1.3",
+      "segmento": "hatch chico",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2018,
+      "precio_ref_usd": 20990,
+      "motor": "1.3",
+      "potencia_cv": 99,
+      "caja": "manual",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 300,
+      "consumo": {
+        "l_100": 6.5,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 720
+      },
+      "garantia": "3 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 8,
+        "practicidad": 6,
+        "equipamiento": 5,
+        "mantenimiento": 8,
+        "reventa": 3
+      },
+      "seguridad_ncap": 1,
+      "pros": [
+        "Precio y consumo contenidos",
+        "Red Fiat amplia"
+      ],
+      "contras": [
+        "Solo caja manual",
+        "Seguridad flojita en Latin NCAP"
+      ],
+      "usos": [
+        "ciudad"
+      ],
+      "infoauto": {
+        "marca": "FIAT",
+        "grupo": "ARGO",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 3,
+        "tamano": 2,
+        "caracter": [
+          "urbano",
+          "tranquilo"
+        ]
+      }
+    },
+    {
+      "id": "fiat-cronos",
+      "marca": "Fiat",
+      "modelo": "Cronos",
+      "version": "Drive 1.3 CVT",
+      "segmento": "sedán chico",
+      "tecnologia": "nafta",
+      "origen": "Argentina",
+      "anio_desde": 2018,
+      "precio_ref_usd": 21990,
+      "motor": "1.3",
+      "potencia_cv": 99,
+      "caja": "CVT",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 525,
+      "consumo": {
+        "l_100": 6.6,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 720
+      },
+      "garantia": "3 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 9,
+        "practicidad": 7,
+        "equipamiento": 5,
+        "mantenimiento": 9,
+        "reventa": 4
+      },
+      "seguridad_ncap": 3,
+      "pros": [
+        "El más vendido del país durante años: reventa rápida",
+        "Baúl enorme",
+        "Fabricado en Córdoba: repuestos y precio de service"
+      ],
+      "contras": [
+        "Diseño y equipamiento algo desactualizados",
+        "Motor justo en ruta con carga"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta",
+        "familia",
+        "trabajo"
+      ],
+      "infoauto": {
+        "marca": "FIAT",
+        "grupo": "CRONOS",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 2,
+        "tamano": 3,
+        "caracter": [
+          "discreto",
+          "tranquilo",
+          "trabajo"
+        ]
+      }
+    },
+    {
+      "id": "vw-polo-track",
+      "marca": "Volkswagen",
+      "modelo": "Polo",
+      "version": "Track 1.6 MSI",
+      "segmento": "hatch chico",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2023,
+      "precio_ref_usd": 22490,
+      "motor": "1.6",
+      "potencia_cv": 110,
+      "caja": "manual",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 300,
+      "consumo": {
+        "l_100": 7.0,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 680
+      },
+      "garantia": "3 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 9,
+        "practicidad": 6,
+        "equipamiento": 5,
+        "mantenimiento": 8,
+        "reventa": 4
+      },
+      "seguridad_ncap": 3,
+      "pros": [
+        "Mecánica simple y probada",
+        "Buena reventa"
+      ],
+      "contras": [
+        "Equipamiento básico",
+        "Solo manual"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta"
+      ],
+      "infoauto": {
+        "marca": "VOLKSWAGEN",
+        "grupo": "POLO",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 3,
+        "tamano": 2,
+        "caracter": [
+          "tranquilo",
+          "discreto"
+        ]
+      }
+    },
+    {
+      "id": "chevrolet-onix",
+      "marca": "Chevrolet",
+      "modelo": "Onix",
+      "version": "1.0 Turbo LT AT",
+      "segmento": "hatch chico",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2020,
+      "precio_ref_usd": 23990,
+      "motor": "1.0 turbo",
+      "potencia_cv": 116,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 300,
+      "consumo": {
+        "l_100": 6.3,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 700
+      },
+      "garantia": "3 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 9,
+        "practicidad": 6,
+        "equipamiento": 7,
+        "mantenimiento": 7,
+        "reventa": 4
+      },
+      "seguridad_ncap": 5,
+      "pros": [
+        "Seguridad destacada para el precio",
+        "Automático y económico"
+      ],
+      "contras": [
+        "Motor turbo pequeño: cuidado con el mantenimiento fuera de plan"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta"
+      ],
+      "infoauto": {
+        "marca": "CHEVROLET",
+        "grupo": "ONIX",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 4,
+        "tamano": 2,
+        "caracter": [
+          "urbano",
+          "tranquilo"
+        ]
+      }
+    },
+    {
+      "id": "peugeot-208",
+      "marca": "Peugeot",
+      "modelo": "208",
+      "version": "Allure 1.6 AT",
+      "segmento": "hatch chico",
+      "tecnologia": "nafta",
+      "origen": "Argentina",
+      "anio_desde": 2020,
+      "precio_ref_usd": 23490,
+      "motor": "1.6",
+      "potencia_cv": 115,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 310,
+      "consumo": {
+        "l_100": 6.9,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 650
+      },
+      "garantia": "3 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 9,
+        "practicidad": 6,
+        "equipamiento": 7,
+        "mantenimiento": 7,
+        "reventa": 4
+      },
+      "seguridad_ncap": 4,
+      "pros": [
+        "El chico más equilibrado: diseño, andar y equipamiento",
+        "Fabricado en El Palomar"
+      ],
+      "contras": [
+        "Costo de repuestos de carrocería algo alto"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta"
+      ],
+      "infoauto": {
+        "marca": "PEUGEOT",
+        "grupo": "208",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 6,
+        "tamano": 2,
+        "caracter": [
+          "urbano",
+          "deportivo"
+        ]
+      }
+    },
+    {
+      "id": "toyota-yaris",
+      "marca": "Toyota",
+      "modelo": "Yaris",
+      "version": "XLS CVT",
+      "segmento": "hatch chico",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2019,
+      "precio_ref_usd": 24990,
+      "motor": "1.5",
+      "potencia_cv": 107,
+      "caja": "CVT",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 310,
+      "consumo": {
+        "l_100": 6.4,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 650
+      },
+      "garantia": "5 años o 150.000 km",
+      "puntajes": {
+        "respaldo": 10,
+        "practicidad": 6,
+        "equipamiento": 6,
+        "mantenimiento": 8,
+        "reventa": 5
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "Reventa y confiabilidad Toyota",
+        "Garantía de 5 años"
+      ],
+      "contras": [
+        "Interior austero",
+        "Mal desempeño en evaluaciones de seguridad de generaciones anteriores"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta"
+      ],
+      "infoauto": {
+        "marca": "TOYOTA",
+        "grupo": "YARIS",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 3,
+        "tamano": 2,
+        "caracter": [
+          "tranquilo",
+          "discreto"
+        ]
+      }
+    },
+    {
+      "id": "citroen-c3",
+      "marca": "Citroën",
+      "modelo": "C3",
+      "version": "Feel 1.6 AT",
+      "segmento": "hatch chico",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2022,
+      "precio_ref_usd": 20990,
+      "motor": "1.6",
+      "potencia_cv": 115,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 315,
+      "consumo": {
+        "l_100": 7.0,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 630
+      },
+      "garantia": "3 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 8,
+        "practicidad": 6,
+        "equipamiento": 5,
+        "mantenimiento": 7,
+        "reventa": 3
+      },
+      "seguridad_ncap": 1,
+      "pros": [
+        "Automático accesible",
+        "Suspensión cómoda para calles rotas"
+      ],
+      "contras": [
+        "1 estrella Latin NCAP",
+        "Reventa más lenta"
+      ],
+      "usos": [
+        "ciudad"
+      ],
+      "infoauto": {
+        "marca": "CITROEN",
+        "grupo": "C3",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 4,
+        "tamano": 2,
+        "caracter": [
+          "urbano",
+          "tranquilo"
+        ]
+      }
+    },
+    {
+      "id": "citroen-basalt",
+      "marca": "Citroën",
+      "modelo": "Basalt",
+      "version": "Feel 1.0 turbo",
+      "segmento": "SUV chica",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2024,
+      "precio_ref_usd": 27990,
+      "motor": "1.0 turbo",
+      "potencia_cv": 120,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 490,
+      "consumo": {
+        "l_100": 6.8,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 650
+      },
+      "garantia": "3 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 8,
+        "practicidad": 7,
+        "equipamiento": 6,
+        "mantenimiento": 7,
+        "reventa": 3
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "Baúl grande y precio de SUV de acceso"
+      ],
+      "contras": [
+        "Plataforma de bajo costo: terminaciones simples"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta",
+        "familia"
+      ],
+      "infoauto": {
+        "marca": "CITROEN",
+        "grupo": "BASALT",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 6,
+        "tamano": 3,
+        "caracter": [
+          "deportivo",
+          "familiar"
+        ]
+      }
+    },
+    {
+      "id": "fiat-pulse",
+      "marca": "Fiat",
+      "modelo": "Pulse",
+      "version": "Drive 1.3 CVT",
+      "segmento": "SUV chica",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2022,
+      "precio_ref_usd": 25990,
+      "motor": "1.3",
+      "potencia_cv": 99,
+      "caja": "CVT",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 370,
+      "consumo": {
+        "l_100": 6.7,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 700
+      },
+      "garantia": "3 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 9,
+        "practicidad": 6,
+        "equipamiento": 6,
+        "mantenimiento": 8,
+        "reventa": 4
+      },
+      "seguridad_ncap": 4,
+      "pros": [
+        "SUV chica accesible con buena reventa"
+      ],
+      "contras": [
+        "Motor 1.3 justo en ruta"
+      ],
+      "usos": [
+        "ciudad"
+      ],
+      "infoauto": {
+        "marca": "FIAT",
+        "grupo": "PULSE",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 5,
+        "tamano": 3,
+        "caracter": [
+          "urbano",
+          "tranquilo"
+        ]
+      }
+    },
+    {
+      "id": "renault-kardian",
+      "marca": "Renault",
+      "modelo": "Kardian",
+      "version": "Techno 1.0 turbo",
+      "segmento": "SUV chica",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2024,
+      "precio_ref_usd": 26990,
+      "motor": "1.0 turbo",
+      "potencia_cv": 120,
+      "caja": "automática DCT",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 410,
+      "consumo": {
+        "l_100": 6.5,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 750
+      },
+      "garantia": "3 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 8,
+        "practicidad": 7,
+        "equipamiento": 7,
+        "mantenimiento": 7,
+        "reventa": 3
+      },
+      "seguridad_ncap": 5,
+      "pros": [
+        "5 estrellas Latin NCAP",
+        "Andar y consumo muy buenos"
+      ],
+      "contras": [
+        "Caja de doble embrague: revisar historial si es usado"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta"
+      ],
+      "infoauto": {
+        "marca": "RENAULT",
+        "grupo": "KARDIAN",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 5,
+        "tamano": 3,
+        "caracter": [
+          "urbano",
+          "tranquilo"
+        ]
+      }
+    },
+    {
+      "id": "chevrolet-tracker",
+      "marca": "Chevrolet",
+      "modelo": "Tracker",
+      "version": "1.2 Turbo LT AT",
+      "segmento": "SUV chica",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2020,
+      "precio_ref_usd": 30990,
+      "motor": "1.2 turbo",
+      "potencia_cv": 132,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 390,
+      "consumo": {
+        "l_100": 6.9,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 640
+      },
+      "garantia": "3 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 9,
+        "practicidad": 7,
+        "equipamiento": 7,
+        "mantenimiento": 7,
+        "reventa": 4
+      },
+      "seguridad_ncap": 5,
+      "pros": [
+        "La SUV chica más vendida: repuestos y reventa",
+        "5 estrellas Latin NCAP"
+      ],
+      "contras": [
+        "Motor turbo chico con mantenimiento sensible"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta",
+        "familia"
+      ],
+      "infoauto": {
+        "marca": "CHEVROLET",
+        "grupo": "TRACKER",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 5,
+        "tamano": 3,
+        "caracter": [
+          "familiar",
+          "tranquilo"
+        ]
+      }
+    },
+    {
+      "id": "vw-t-cross",
+      "marca": "Volkswagen",
+      "modelo": "T-Cross",
+      "version": "Comfortline 200 TSI",
+      "segmento": "SUV chica",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2019,
+      "precio_ref_usd": 32990,
+      "motor": "1.0 turbo",
+      "potencia_cv": 116,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 420,
+      "consumo": {
+        "l_100": 6.8,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 720
+      },
+      "garantia": "3 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 9,
+        "practicidad": 7,
+        "equipamiento": 7,
+        "mantenimiento": 7,
+        "reventa": 5
+      },
+      "seguridad_ncap": 5,
+      "pros": [
+        "Reventa excelente",
+        "Calidad de andar y seguridad"
+      ],
+      "contras": [
+        "Precio algo alto para el motor 1.0"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta",
+        "familia"
+      ],
+      "infoauto": {
+        "marca": "VOLKSWAGEN",
+        "grupo": "T-CROSS",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 5,
+        "tamano": 3,
+        "caracter": [
+          "familiar",
+          "tranquilo",
+          "ejecutivo"
+        ]
+      }
+    },
+    {
+      "id": "vw-nivus",
+      "marca": "Volkswagen",
+      "modelo": "Nivus",
+      "version": "Comfortline 200 TSI",
+      "segmento": "SUV chica",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2020,
+      "precio_ref_usd": 31990,
+      "motor": "1.0 turbo",
+      "potencia_cv": 116,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 415,
+      "consumo": {
+        "l_100": 6.5,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 750
+      },
+      "garantia": "3 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 9,
+        "practicidad": 6,
+        "equipamiento": 7,
+        "mantenimiento": 7,
+        "reventa": 4
+      },
+      "seguridad_ncap": 5,
+      "pros": [
+        "Diseño coupé y consumo bajo",
+        "5 estrellas"
+      ],
+      "contras": [
+        "Techo bajo atrás"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta"
+      ],
+      "infoauto": {
+        "marca": "VOLKSWAGEN",
+        "grupo": "NIVUS",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 7,
+        "tamano": 3,
+        "caracter": [
+          "deportivo",
+          "urbano"
+        ]
+      }
+    },
+    {
+      "id": "peugeot-2008",
+      "marca": "Peugeot",
+      "modelo": "2008",
+      "version": "Allure 1.6 AT",
+      "segmento": "SUV chica",
+      "tecnologia": "nafta",
+      "origen": "Argentina",
+      "anio_desde": 2020,
+      "precio_ref_usd": 32990,
+      "motor": "1.6",
+      "potencia_cv": 115,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 400,
+      "consumo": {
+        "l_100": 7.2,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 620
+      },
+      "garantia": "3 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 9,
+        "practicidad": 7,
+        "equipamiento": 7,
+        "mantenimiento": 7,
+        "reventa": 4
+      },
+      "seguridad_ncap": 4,
+      "pros": [
+        "Fabricación nacional",
+        "Interior destacado"
+      ],
+      "contras": [
+        "Consumo más alto que los turbo chicos"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta",
+        "familia"
+      ],
+      "infoauto": {
+        "marca": "PEUGEOT",
+        "grupo": "2008",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 7,
+        "tamano": 3,
+        "caracter": [
+          "deportivo",
+          "urbano",
+          "tecnologico"
+        ]
+      }
+    },
+    {
+      "id": "chery-tiggo-4-pro",
+      "marca": "Chery",
+      "modelo": "Tiggo 4 Pro",
+      "version": "1.5 CVT",
+      "segmento": "SUV chica",
+      "tecnologia": "nafta",
+      "origen": "China",
+      "anio_desde": 2023,
+      "precio_ref_usd": 26990,
+      "motor": "1.5",
+      "potencia_cv": 113,
+      "caja": "CVT",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 340,
+      "consumo": {
+        "l_100": 7.3,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 700
+      },
+      "garantia": "5 años o 150.000 km",
+      "puntajes": {
+        "respaldo": 7,
+        "practicidad": 6,
+        "equipamiento": 8,
+        "mantenimiento": 6,
+        "reventa": 3
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "Mucho equipamiento por el precio"
+      ],
+      "contras": [
+        "Consumo alto",
+        "Reventa más lenta que las marcas tradicionales"
+      ],
+      "usos": [
+        "ciudad"
+      ],
+      "infoauto": {
+        "marca": "CHERY",
+        "grupo": "TIGGO 4",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 5,
+        "tamano": 3,
+        "caracter": [
+          "urbano",
+          "tecnologico"
+        ]
+      }
+    },
+    {
+      "id": "baic-x55",
+      "marca": "BAIC",
+      "modelo": "X55",
+      "version": "Luxury",
+      "segmento": "SUV chica",
+      "tecnologia": "nafta",
+      "origen": "China",
+      "anio_desde": 2023,
+      "precio_ref_usd": 29990,
+      "motor": "1.5 turbo",
+      "potencia_cv": 177,
+      "caja": "automática DCT",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 400,
+      "consumo": {
+        "l_100": 7.6,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 650
+      },
+      "garantia": "5 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 4,
+        "practicidad": 7,
+        "equipamiento": 8,
+        "mantenimiento": 5,
+        "reventa": 2
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "Potente y equipada"
+      ],
+      "contras": [
+        "Red chica",
+        "Reventa incierta"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta"
+      ],
+      "infoauto": {
+        "marca": "BAIC",
+        "grupo": "X55",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 7,
+        "tamano": 3,
+        "caracter": [
+          "deportivo",
+          "tecnologico"
+        ]
+      }
+    },
+    {
+      "id": "geely-coolray",
+      "marca": "Geely",
+      "modelo": "Coolray",
+      "version": "1.5 turbo",
+      "segmento": "SUV chica",
+      "tecnologia": "nafta",
+      "origen": "China",
+      "anio_desde": 2025,
+      "precio_ref_usd": 29990,
+      "motor": "1.5 turbo",
+      "potencia_cv": 177,
+      "caja": "automática DCT",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 330,
+      "consumo": {
+        "l_100": 7.2,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 620
+      },
+      "garantia": "5 años o 150.000 km",
+      "puntajes": {
+        "respaldo": 5,
+        "practicidad": 6,
+        "equipamiento": 8,
+        "mantenimiento": 6,
+        "reventa": 2
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "Tecnología del grupo Geely/Volvo"
+      ],
+      "contras": [
+        "Marca recién llegada",
+        "Baúl chico"
+      ],
+      "usos": [
+        "ciudad"
+      ],
+      "infoauto": {
+        "marca": "GEELY",
+        "grupo": "COOLRAY",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 8,
+        "tamano": 3,
+        "caracter": [
+          "deportivo",
+          "tecnologico"
+        ]
+      }
+    },
+    {
+      "id": "dfsk-glory-500",
+      "marca": "DFSK",
+      "modelo": "Glory 500",
+      "version": "1.5 turbo",
+      "segmento": "SUV chica",
+      "tecnologia": "nafta",
+      "origen": "China",
+      "anio_desde": 2022,
+      "precio_ref_usd": 22990,
+      "motor": "1.5 turbo",
+      "potencia_cv": 147,
+      "caja": "CVT",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 350,
+      "consumo": {
+        "l_100": 7.8,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 600
+      },
+      "garantia": "3 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 3,
+        "practicidad": 6,
+        "equipamiento": 6,
+        "mantenimiento": 5,
+        "reventa": 1
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "SUV muy barata"
+      ],
+      "contras": [
+        "Marca de bajo respaldo y reventa muy débil",
+        "Consumo alto"
+      ],
+      "usos": [
+        "ciudad"
+      ],
+      "infoauto": {
+        "marca": "DFSK",
+        "grupo": "GLORY 500",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 4,
+        "tamano": 3,
+        "caracter": [
+          "discreto"
+        ]
+      }
+    },
+    {
+      "id": "hyundai-creta",
+      "marca": "Hyundai",
+      "modelo": "Creta",
+      "version": "Safety 1.6 AT",
+      "segmento": "SUV chica",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2022,
+      "precio_ref_usd": 34990,
+      "motor": "1.6",
+      "potencia_cv": 123,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 420,
+      "garantia": "5 años o 100.000 km",
+      "consumo": {
+        "l_100": 7.4,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 650
+      },
+      "puntajes": {
+        "respaldo": 7,
+        "practicidad": 7,
+        "equipamiento": 8,
+        "mantenimiento": 6,
+        "reventa": 4
+      },
+      "seguridad_ncap": 5,
+      "pros": [
+        "Muy bien equipada y segura"
+      ],
+      "contras": [
+        "Precio alto por importación",
+        "Red más chica que las marcas locales"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta",
+        "familia"
+      ],
+      "infoauto": {
+        "marca": "HYUNDAI",
+        "grupo": "CRETA",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 6,
+        "tamano": 3,
+        "caracter": [
+          "familiar",
+          "ejecutivo"
+        ]
+      }
+    },
+    {
+      "id": "nissan-kicks",
+      "marca": "Nissan",
+      "modelo": "Kicks",
+      "version": "Advance CVT",
+      "segmento": "SUV chica",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2021,
+      "precio_ref_usd": 34990,
+      "motor": "1.6",
+      "potencia_cv": 120,
+      "caja": "CVT",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 430,
+      "garantia": "3 años o 100.000 km",
+      "consumo": {
+        "l_100": 7.0,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 580
+      },
+      "puntajes": {
+        "respaldo": 7,
+        "practicidad": 7,
+        "equipamiento": 7,
+        "mantenimiento": 6,
+        "reventa": 3
+      },
+      "seguridad_ncap": 4,
+      "pros": [
+        "Cómoda y espaciosa"
+      ],
+      "contras": [
+        "Diseño y motor con años",
+        "Precio poco competitivo"
+      ],
+      "usos": [
+        "ciudad",
+        "familia"
+      ],
+      "infoauto": {
+        "marca": "NISSAN",
+        "grupo": "KICKS",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 5,
+        "tamano": 3,
+        "caracter": [
+          "familiar",
+          "tranquilo"
+        ]
+      }
+    },
+    {
+      "id": "jeep-renegade",
+      "marca": "Jeep",
+      "modelo": "Renegade",
+      "version": "Sport T270 AT",
+      "segmento": "SUV chica",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2016,
+      "precio_ref_usd": 33990,
+      "motor": "1.3 turbo",
+      "potencia_cv": 185,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 320,
+      "garantia": "3 años o 100.000 km",
+      "consumo": {
+        "l_100": 8.0,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 580
+      },
+      "puntajes": {
+        "respaldo": 8,
+        "practicidad": 6,
+        "equipamiento": 7,
+        "mantenimiento": 5,
+        "reventa": 4
+      },
+      "seguridad_ncap": 5,
+      "pros": [
+        "Potencia y presencia",
+        "5 estrellas"
+      ],
+      "contras": [
+        "Consumo y service caros",
+        "Baúl chico"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta"
+      ],
+      "infoauto": {
+        "marca": "JEEP",
+        "grupo": "RENEGADE",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 8,
+        "tamano": 3,
+        "caracter": [
+          "aventurero",
+          "deportivo"
+        ]
+      }
+    },
+    {
+      "id": "jeep-compass",
+      "marca": "Jeep",
+      "modelo": "Compass",
+      "version": "Sport T270 AT",
+      "segmento": "SUV mediana",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2022,
+      "precio_ref_usd": 44990,
+      "motor": "1.3 turbo",
+      "potencia_cv": 185,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 476,
+      "garantia": "3 años o 100.000 km",
+      "consumo": {
+        "l_100": 8.2,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 720
+      },
+      "puntajes": {
+        "respaldo": 8,
+        "practicidad": 8,
+        "equipamiento": 8,
+        "mantenimiento": 5,
+        "reventa": 4
+      },
+      "seguridad_ncap": 5,
+      "pros": [
+        "Muy completa y cómoda en ruta"
+      ],
+      "contras": [
+        "Muy por encima de USD 30.000",
+        "Consumo alto"
+      ],
+      "usos": [
+        "ruta",
+        "familia"
+      ],
+      "infoauto": {
+        "marca": "JEEP",
+        "grupo": "COMPASS",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 8,
+        "tamano": 4,
+        "caracter": [
+          "aventurero",
+          "ejecutivo",
+          "familiar"
+        ]
+      }
+    },
+    {
+      "id": "vw-taos",
+      "marca": "Volkswagen",
+      "modelo": "Taos",
+      "version": "Comfortline 250 TSI",
+      "segmento": "SUV mediana",
+      "tecnologia": "nafta",
+      "origen": "Argentina",
+      "anio_desde": 2021,
+      "precio_ref_usd": 41990,
+      "motor": "1.4 turbo",
+      "potencia_cv": 150,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 498,
+      "garantia": "3 años o 100.000 km",
+      "consumo": {
+        "l_100": 7.6,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 680
+      },
+      "puntajes": {
+        "respaldo": 9,
+        "practicidad": 8,
+        "equipamiento": 8,
+        "mantenimiento": 6,
+        "reventa": 4
+      },
+      "seguridad_ncap": 5,
+      "pros": [
+        "Fabricada en Pacheco",
+        "Espaciosa y segura"
+      ],
+      "contras": [
+        "Precio alto"
+      ],
+      "usos": [
+        "ruta",
+        "familia"
+      ],
+      "infoauto": {
+        "marca": "VOLKSWAGEN",
+        "grupo": "TAOS",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 6,
+        "tamano": 4,
+        "caracter": [
+          "familiar",
+          "ejecutivo"
+        ]
+      }
+    },
+    {
+      "id": "ford-territory",
+      "marca": "Ford",
+      "modelo": "Territory",
+      "version": "SEL 1.8 EcoBoost",
+      "segmento": "SUV mediana",
+      "tecnologia": "nafta",
+      "origen": "China",
+      "anio_desde": 2023,
+      "precio_ref_usd": 42990,
+      "motor": "1.8 turbo",
+      "potencia_cv": 187,
+      "caja": "automática DCT",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 448,
+      "garantia": "3 años o 100.000 km",
+      "consumo": {
+        "l_100": 8.4,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 700
+      },
+      "puntajes": {
+        "respaldo": 8,
+        "practicidad": 8,
+        "equipamiento": 8,
+        "mantenimiento": 6,
+        "reventa": 3
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "Muy equipada",
+        "Red Ford"
+      ],
+      "contras": [
+        "Consumo alto",
+        "Producto chino con marca Ford: repuestos específicos"
+      ],
+      "usos": [
+        "ruta",
+        "familia"
+      ],
+      "infoauto": {
+        "marca": "FORD",
+        "grupo": "TERRITORY",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 7,
+        "tamano": 4,
+        "caracter": [
+          "familiar",
+          "tecnologico"
+        ]
+      }
+    },
+    {
+      "id": "jetour-x70",
+      "marca": "Jetour",
+      "modelo": "X70",
+      "version": "1.5 turbo 7 plazas",
+      "segmento": "SUV mediana",
+      "tecnologia": "nafta",
+      "origen": "China",
+      "anio_desde": 2025,
+      "precio_ref_usd": 39990,
+      "motor": "1.5 turbo",
+      "potencia_cv": 156,
+      "caja": "automática DCT",
+      "traccion": "delantera",
+      "plazas": 7,
+      "baul_l": 400,
+      "garantia": "5 años o 150.000 km",
+      "consumo": {
+        "l_100": 8.5,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 650
+      },
+      "puntajes": {
+        "respaldo": 4,
+        "practicidad": 9,
+        "equipamiento": 8,
+        "mantenimiento": 5,
+        "reventa": 2
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "7 plazas por debajo de las opciones tradicionales"
+      ],
+      "contras": [
+        "Marca nueva",
+        "Consumo alto"
+      ],
+      "usos": [
+        "familia",
+        "ruta"
+      ],
+      "infoauto": {
+        "marca": "JETOUR",
+        "grupo": "X70",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 6,
+        "tamano": 5,
+        "caracter": [
+          "familiar",
+          "aventurero"
+        ]
+      }
+    },
+    {
+      "id": "chevrolet-spin",
+      "marca": "Chevrolet",
+      "modelo": "Spin",
+      "version": "LTZ 7 plazas AT",
+      "segmento": "monovolumen",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2019,
+      "precio_ref_usd": 29990,
+      "motor": "1.8",
+      "potencia_cv": 108,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 7,
+      "baul_l": 550,
+      "garantia": "3 años o 100.000 km",
+      "consumo": {
+        "l_100": 8.6,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 600
+      },
+      "puntajes": {
+        "respaldo": 9,
+        "practicidad": 9,
+        "equipamiento": 5,
+        "mantenimiento": 8,
+        "reventa": 4
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "7 plazas más barato del mercado",
+        "Mecánica simple"
+      ],
+      "contras": [
+        "Motor y consumo antiguos"
+      ],
+      "usos": [
+        "familia",
+        "trabajo"
+      ],
+      "infoauto": {
+        "marca": "CHEVROLET",
+        "grupo": "SPIN",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 2,
+        "tamano": 4,
+        "caracter": [
+          "familiar",
+          "discreto",
+          "trabajo"
+        ]
+      }
+    },
+    {
+      "id": "fiat-fiorino",
+      "marca": "Fiat",
+      "modelo": "Fiorino",
+      "version": "Endurance 1.4",
+      "segmento": "utilitario",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2019,
+      "precio_ref_usd": 21990,
+      "motor": "1.4",
+      "potencia_cv": 87,
+      "caja": "manual",
+      "traccion": "delantera",
+      "plazas": 2,
+      "baul_l": 3100,
+      "garantia": "3 años o 100.000 km",
+      "consumo": {
+        "l_100": 7.5,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 650
+      },
+      "puntajes": {
+        "respaldo": 9,
+        "practicidad": 6,
+        "equipamiento": 3,
+        "mantenimiento": 9,
+        "reventa": 4
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "Utilitario más vendido: repuestos y reventa",
+        "Muy barato de mantener"
+      ],
+      "contras": [
+        "2 plazas y confort mínimo"
+      ],
+      "usos": [
+        "trabajo"
+      ],
+      "infoauto": {
+        "marca": "FIAT",
+        "grupo": "FIORINO",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 1,
+        "tamano": 3,
+        "caracter": [
+          "trabajo",
+          "discreto"
+        ]
+      }
+    },
+    {
+      "id": "renault-kangoo",
+      "marca": "Renault",
+      "modelo": "Kangoo",
+      "version": "Furgón 1.6",
+      "segmento": "utilitario",
+      "tecnologia": "nafta",
+      "origen": "Argentina",
+      "anio_desde": 2018,
+      "precio_ref_usd": 26990,
+      "motor": "1.6",
+      "potencia_cv": 115,
+      "caja": "manual",
+      "traccion": "delantera",
+      "plazas": 2,
+      "baul_l": 3300,
+      "garantia": "3 años o 100.000 km",
+      "consumo": {
+        "l_100": 8.0,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 600
+      },
+      "puntajes": {
+        "respaldo": 9,
+        "practicidad": 7,
+        "equipamiento": 4,
+        "mantenimiento": 8,
+        "reventa": 4
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "Fabricada en Córdoba",
+        "Más espacio y confort que la Fiorino"
+      ],
+      "contras": [
+        "Solo manual"
+      ],
+      "usos": [
+        "trabajo"
+      ],
+      "infoauto": {
+        "marca": "RENAULT",
+        "grupo": "KANGOO",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 1,
+        "tamano": 3,
+        "caracter": [
+          "trabajo",
+          "discreto"
+        ]
+      }
+    },
+    {
+      "id": "fiat-toro",
+      "marca": "Fiat",
+      "modelo": "Toro",
+      "version": "Freedom 1.3 turbo AT",
+      "segmento": "pickup",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2016,
+      "precio_ref_usd": 36990,
+      "motor": "1.3 turbo",
+      "potencia_cv": 185,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 937,
+      "garantia": "3 años o 100.000 km",
+      "consumo": {
+        "l_100": 8.8,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 620
+      },
+      "puntajes": {
+        "respaldo": 9,
+        "practicidad": 8,
+        "equipamiento": 7,
+        "mantenimiento": 6,
+        "reventa": 4
+      },
+      "seguridad_ncap": 4,
+      "pros": [
+        "Pickup compacta cómoda como un auto",
+        "Buena reventa"
+      ],
+      "contras": [
+        "Consumo alto"
+      ],
+      "usos": [
+        "trabajo",
+        "ruta",
+        "familia"
+      ],
+      "infoauto": {
+        "marca": "FIAT",
+        "grupo": "TORO",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 7,
+        "tamano": 4,
+        "caracter": [
+          "aventurero",
+          "trabajo",
+          "deportivo"
+        ]
+      }
+    },
+    {
+      "id": "renault-oroch",
+      "marca": "Renault",
+      "modelo": "Oroch",
+      "version": "Outsider 1.3 turbo",
+      "segmento": "pickup",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2022,
+      "precio_ref_usd": 30990,
+      "motor": "1.3 turbo",
+      "potencia_cv": 163,
+      "caja": "CVT",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 683,
+      "garantia": "3 años o 100.000 km",
+      "consumo": {
+        "l_100": 8.5,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 600
+      },
+      "puntajes": {
+        "respaldo": 8,
+        "practicidad": 7,
+        "equipamiento": 6,
+        "mantenimiento": 7,
+        "reventa": 3
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "La pickup compacta más accesible"
+      ],
+      "contras": [
+        "Interior de Duster: sencillo"
+      ],
+      "usos": [
+        "trabajo",
+        "ruta"
+      ],
+      "infoauto": {
+        "marca": "RENAULT",
+        "grupo": "OROCH",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 5,
+        "tamano": 4,
+        "caracter": [
+          "trabajo",
+          "aventurero"
+        ]
+      }
+    },
+    {
+      "id": "chevrolet-montana",
+      "marca": "Chevrolet",
+      "modelo": "Montana",
+      "version": "LTZ 1.2 turbo AT",
+      "segmento": "pickup",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2023,
+      "precio_ref_usd": 30990,
+      "motor": "1.2 turbo",
+      "potencia_cv": 132,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 874,
+      "garantia": "3 años o 100.000 km",
+      "consumo": {
+        "l_100": 7.4,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 620
+      },
+      "puntajes": {
+        "respaldo": 9,
+        "practicidad": 7,
+        "equipamiento": 7,
+        "mantenimiento": 7,
+        "reventa": 3
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "Consumo bajo para una pickup"
+      ],
+      "contras": [
+        "Poca capacidad de carga real"
+      ],
+      "usos": [
+        "trabajo",
+        "ciudad"
+      ],
+      "infoauto": {
+        "marca": "CHEVROLET",
+        "grupo": "MONTANA",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 5,
+        "tamano": 4,
+        "caracter": [
+          "trabajo",
+          "urbano"
+        ]
+      }
+    },
+    {
+      "id": "toyota-hilux",
+      "marca": "Toyota",
+      "modelo": "Hilux",
+      "version": "DC 4x2 SR 2.4 TDI MT",
+      "segmento": "pickup",
+      "tecnologia": "diesel",
+      "origen": "Argentina",
+      "anio_desde": 2016,
+      "precio_ref_usd": 46990,
+      "motor": "2.4 turbodiésel",
+      "potencia_cv": 150,
+      "caja": "manual",
+      "traccion": "trasera",
+      "plazas": 5,
+      "baul_l": 1000,
+      "garantia": "5 años o 150.000 km",
+      "consumo": {
+        "l_100": 8.3,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 950
+      },
+      "puntajes": {
+        "respaldo": 10,
+        "practicidad": 8,
+        "equipamiento": 5,
+        "mantenimiento": 7,
+        "reventa": 5
+      },
+      "seguridad_ncap": 5,
+      "pros": [
+        "La mejor reventa del mercado",
+        "Fabricada en Zárate: repuestos en cualquier pueblo"
+      ],
+      "contras": [
+        "Precio muy por encima de USD 30.000",
+        "Confort de pickup"
+      ],
+      "usos": [
+        "trabajo",
+        "ruta"
+      ],
+      "infoauto": {
+        "marca": "TOYOTA",
+        "grupo": "HILUX",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 8,
+        "tamano": 5,
+        "caracter": [
+          "aventurero",
+          "trabajo",
+          "ejecutivo"
+        ]
+      }
+    },
+    {
+      "id": "ford-ranger",
+      "marca": "Ford",
+      "modelo": "Ranger",
+      "version": "XL 2.0 4x2 MT",
+      "segmento": "pickup",
+      "tecnologia": "diesel",
+      "origen": "Argentina",
+      "anio_desde": 2023,
+      "precio_ref_usd": 49990,
+      "motor": "2.0 turbodiésel",
+      "potencia_cv": 170,
+      "caja": "manual",
+      "traccion": "trasera",
+      "plazas": 5,
+      "baul_l": 1000,
+      "garantia": "3 años o 100.000 km",
+      "consumo": {
+        "l_100": 8.0,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 1000
+      },
+      "puntajes": {
+        "respaldo": 9,
+        "practicidad": 8,
+        "equipamiento": 6,
+        "mantenimiento": 6,
+        "reventa": 5
+      },
+      "seguridad_ncap": 5,
+      "pros": [
+        "Fabricada en Pacheco",
+        "Confort y tecnología de la nueva generación"
+      ],
+      "contras": [
+        "Precio alto",
+        "Consumo de pickup"
+      ],
+      "usos": [
+        "trabajo",
+        "ruta"
+      ],
+      "infoauto": {
+        "marca": "FORD",
+        "grupo": "RANGER",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 9,
+        "tamano": 5,
+        "caracter": [
+          "aventurero",
+          "trabajo",
+          "deportivo"
+        ]
+      }
+    },
+    {
+      "id": "vw-amarok",
+      "marca": "Volkswagen",
+      "modelo": "Amarok",
+      "version": "Trendline 2.0 TDI 4x2",
+      "segmento": "pickup",
+      "tecnologia": "diesel",
+      "origen": "Argentina",
+      "anio_desde": 2010,
+      "precio_ref_usd": 48990,
+      "motor": "2.0 turbodiésel",
+      "potencia_cv": 140,
+      "caja": "manual",
+      "traccion": "trasera",
+      "plazas": 5,
+      "baul_l": 1000,
+      "garantia": "3 años o 100.000 km",
+      "consumo": {
+        "l_100": 8.2,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 950
+      },
+      "puntajes": {
+        "respaldo": 9,
+        "practicidad": 8,
+        "equipamiento": 5,
+        "mantenimiento": 6,
+        "reventa": 4
+      },
+      "seguridad_ncap": 5,
+      "pros": [
+        "Fabricada en Pacheco",
+        "Andar de auto"
+      ],
+      "contras": [
+        "Plataforma con muchos años"
+      ],
+      "usos": [
+        "trabajo",
+        "ruta"
+      ],
+      "infoauto": {
+        "marca": "VOLKSWAGEN",
+        "grupo": "AMAROK",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 8,
+        "tamano": 5,
+        "caracter": [
+          "aventurero",
+          "trabajo"
+        ]
+      }
+    }
+  ]
+}

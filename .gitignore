@@ -1,0 +1,7 @@
+node_modules/
+.env
+data/prices-cache.json
+dist/
+logs/
+*.log
+.DS_Store

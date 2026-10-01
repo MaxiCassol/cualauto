@@ -1,0 +1,276 @@
+{
+  "version": "2026-09",
+  "nota": "Todos los valores son de referencia (septiembre 2026) y editables. Se pueden sobreescribir con variables de entorno o desde la interfaz.",
+  "tipo_cambio_ars_usd": 1450,
+  "combustible": {
+    "nafta_ars_litro": 1900,
+    "diesel_ars_litro": 1950
+  },
+  "electricidad": {
+    "nota": "Cargar en casa puede cambiar la categoría tarifaria (por ejemplo de R2 a R5) y con eso el precio del kWh y el cargo fijo.",
+    "tarifas": [
+      {
+        "id": "subsidiada",
+        "nombre": "Subsidiada (N2/N3)",
+        "ars_kwh": 130
+      },
+      {
+        "id": "plena",
+        "nombre": "Sin subsidio (N1)",
+        "ars_kwh": 280
+      },
+      {
+        "id": "categoria_alta",
+        "nombre": "Con cambio de categoría por cargar en casa (lo más probable)",
+        "ars_kwh": 420
+      }
+    ],
+    "tarifa_default": "categoria_alta",
+    "publica_ars_kwh": 550,
+    "solar_reduccion": 0.7
+  },
+  "patente": {
+    "nota": "Alícuota anual sobre la valuación y esquema de beneficios para electrificados. Verificar cada año en la agencia de recaudación de la jurisdicción.",
+    "jurisdicciones": [
+      {
+        "id": "caba",
+        "nombre": "CABA",
+        "alicuota_anual": 0.027,
+        "beneficio": {
+          "hev": [
+            0,
+            0,
+            0.4,
+            0.6,
+            0.8
+          ],
+          "phev": [
+            0,
+            0,
+            0.4,
+            0.6,
+            0.8
+          ],
+          "bev": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "fuente": "AGIP, régimen de patente diferencial para híbridos y eléctricos (extendido en septiembre 2026)"
+      },
+      {
+        "id": "pba",
+        "nombre": "Provincia de Buenos Aires",
+        "alicuota_anual": 0.03,
+        "beneficio": {},
+        "fuente": "ARBA. Verificar si existe beneficio vigente para electrificados."
+      },
+      {
+        "id": "otra",
+        "nombre": "Otra provincia",
+        "alicuota_anual": 0.028,
+        "beneficio": {},
+        "fuente": "Promedio orientativo. Cargá la alícuota de tu provincia."
+      }
+    ],
+    "jurisdiccion_default": "caba"
+  },
+  "seguro": {
+    "nota": "Prima anual aproximada como porcentaje del valor del auto, terceros completo.",
+    "porcentaje_anual": {
+      "nafta": 0.035,
+      "diesel": 0.035,
+      "hev": 0.037,
+      "phev": 0.04,
+      "bev": 0.042
+    }
+  },
+  "mantenimiento": {
+    "nota": "Costo anual base por nivel (1 = muy barato, 5 = caro), en ARS, para 20.000 km/año. Se escala por km.",
+    "ars_anual_por_nivel": {
+      "1": 380000,
+      "2": 520000,
+      "3": 700000,
+      "4": 950000,
+      "5": 1300000
+    },
+    "km_referencia": 20000
+  },
+  "depreciacion": {
+    "nota": "Valor retenido al final de cada año (1 a 5) según nivel de reventa del modelo (1 = mala, 5 = excelente).",
+    "curvas": {
+      "5": [
+        0.88,
+        0.82,
+        0.77,
+        0.72,
+        0.67
+      ],
+      "4": [
+        0.85,
+        0.78,
+        0.72,
+        0.66,
+        0.61
+      ],
+      "3": [
+        0.81,
+        0.72,
+        0.65,
+        0.59,
+        0.54
+      ],
+      "2": [
+        0.76,
+        0.66,
+        0.58,
+        0.52,
+        0.47
+      ],
+      "1": [
+        0.7,
+        0.59,
+        0.51,
+        0.45,
+        0.4
+      ]
+    }
+  },
+  "usados": {
+    "antiguedad_maxima_anios": 4,
+    "nota": "Sin InfoAuto, el precio de un usado se estima aplicando la curva de depreciación al precio de lista actual."
+  },
+  "criterios": [
+    {
+      "id": "precio",
+      "nombre": "Precio",
+      "peso": 20,
+      "descripcion": "Precio frente a tu presupuesto y al resto de las opciones."
+    },
+    {
+      "id": "respaldo",
+      "nombre": "Marca, red y garantía",
+      "peso": 15,
+      "descripcion": "Trayectoria en el país, cantidad de concesionarios, repuestos y garantía."
+    },
+    {
+      "id": "eficiencia",
+      "nombre": "Autonomía y eficiencia",
+      "peso": 15,
+      "descripcion": "Consumo de combustible o energía y autonomía real."
+    },
+    {
+      "id": "practicidad",
+      "nombre": "Diseño y practicidad",
+      "peso": 10,
+      "descripcion": "Espacio, baúl, plazas y facilidad de uso diario."
+    },
+    {
+      "id": "equipamiento",
+      "nombre": "Equipamiento y tecnología",
+      "peso": 10,
+      "descripcion": "Seguridad activa, conectividad, confort."
+    },
+    {
+      "id": "mantenimiento",
+      "nombre": "Costo de mantenimiento",
+      "peso": 10,
+      "descripcion": "Services, repuestos y complejidad mecánica."
+    },
+    {
+      "id": "afinidad",
+      "nombre": "Cómo va con vos",
+      "peso": 20,
+      "descripcion": "Qué tanto coincide con la imagen, el tamaño y el carácter que elegiste. Ponelo en 0 para un ranking puramente racional."
+    },
+    {
+      "id": "reventa",
+      "nombre": "Valor de reventa",
+      "peso": 0,
+      "descripcion": "Cuánto valor conserva a los 3 a 5 años. Apagado por defecto; activalo si pensás cambiarlo pronto."
+    }
+  ],
+  "momentos": [
+    {
+      "id": "familia",
+      "nombre": "Familia con chicos",
+      "plazas": 5,
+      "caracter": [
+        "familiar",
+        "tranquilo"
+      ],
+      "pesos": {
+        "practicidad": 15,
+        "equipamiento": 10,
+        "afinidad": 15,
+        "respaldo": 15
+      }
+    },
+    {
+      "id": "pareja",
+      "nombre": "En pareja, sin chicos a bordo",
+      "plazas": 4,
+      "caracter": [
+        "tranquilo",
+        "tecnologico"
+      ],
+      "pesos": {}
+    },
+    {
+      "id": "solo",
+      "nombre": "Solo/a y con ganas de disfrutarlo",
+      "plazas": 2,
+      "caracter": [
+        "deportivo",
+        "tecnologico"
+      ],
+      "pesos": {
+        "afinidad": 25,
+        "practicidad": 5
+      }
+    },
+    {
+      "id": "ejecutivo",
+      "nombre": "Lo uso para trabajar con clientes",
+      "plazas": 4,
+      "caracter": [
+        "ejecutivo"
+      ],
+      "pesos": {
+        "respaldo": 20,
+        "afinidad": 20,
+        "equipamiento": 10
+      }
+    },
+    {
+      "id": "empresa",
+      "nombre": "Es una herramienta de trabajo",
+      "plazas": 2,
+      "caracter": [
+        "trabajo",
+        "discreto"
+      ],
+      "pesos": {
+        "precio": 25,
+        "mantenimiento": 15,
+        "afinidad": 10,
+        "equipamiento": 5
+      }
+    },
+    {
+      "id": "perfil_bajo",
+      "nombre": "Prefiero pasar desapercibido",
+      "plazas": 2,
+      "caracter": [
+        "discreto",
+        "tranquilo"
+      ],
+      "pesos": {
+        "afinidad": 20
+      }
+    }
+  ]
+}
