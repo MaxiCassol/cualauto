@@ -13,11 +13,6 @@ export function cargarVehiculos() {
   return leerJson("vehicles.json").vehiculos;
 }
 
-// Fotos de Commons con autor y licencia (scripts/fotos-commons.mjs). Si no hay archivo, la web usa los dibujos.
-export function cargarFotos() {
-  try { return leerJson("fotos.json"); } catch { return {}; }
-}
-
 export function cargarParams() {
   const p = leerJson("params.json");
   // Variables de entorno pisan los valores del archivo sin tocar el JSON.

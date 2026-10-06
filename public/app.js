@@ -1,10 +1,9 @@
 import { calcularCosto, precioArs, precioUsadoArs, kmAnio, formatoArs, formatoUsd } from "/shared/costos.js";
 import { TECNOLOGIAS, CARACTERES, recomendarTecnologia, filtrar, rankear, lecturaBrecha } from "/shared/recomendador.js";
-import { icono, ICONO_TEC, autoSvg, escenaAsesor, escenaTecnologias, escenaCostos, escenaCatalogo, escenaCierre, escenaComparar } from "/ilustraciones.js";
 
 const app = document.getElementById("app");
 const estado = {
-  vehiculos: [], params: null, precios: {}, fuente: "referencia", fotos: {}, fotoBase: "/",
+  vehiculos: [], params: null, precios: {}, fuente: "referencia",
   perfil: leer("perfil") || {
     presupuesto_usd: 30000, km_dia: 90, dias_semana: 5, viajes_largos_km_anio: 2000, plazas: 5, uso: "indistinto",
     uso_secundario: "indistinto", carga_casa: true, solar: false, tarifa_id: "categoria_alta", jurisdiccion: "caba", condicion: "0km", anios_uso: 2, tecnologias: [], imagen: 2, tamano: 0, momento: "", caracter: []
@@ -31,38 +30,20 @@ function textoDolar() {
 }
 const chip = (t) => `<span class="chip ${t}">${TECNOLOGIAS[t]?.corto || t}</span>`;
 const nombre = (v) => `${v.marca} ${v.modelo}`;
-// Foto de Commons si hay; si no, el dibujo de su carrocería con el color de la tecnología.
-function imagenAuto(v, clase = "") {
-  const f = estado.fotos[v.id];
-  if (!f) return `<div class="media dibujo t-${v.tecnologia} ${clase}">${autoSvg(v)}</div>`;
-  return `<div class="media ${clase}"><img src="${estado.fotoBase}${esc(f.archivo)}" alt="${esc(nombre(v))}" loading="lazy" decoding="async"></div>`;
-}
-function creditoFoto(v) {
-  const f = estado.fotos[v.id];
-  if (!f) return "";
-  const lic = f.licencia_url ? `<a href="${esc(f.licencia_url)}" rel="noopener" target="_blank">${esc(f.licencia)}</a>` : esc(f.licencia);
-  return `<p class="credito">Foto: ${esc(f.autor || "autor desconocido")} · ${lic} · <a href="${esc(f.fuente)}" rel="noopener" target="_blank">Wikimedia Commons</a></p>`;
-}
 
 async function cargar() {
   if (window.__DATA__) {
-    Object.assign(estado, { vehiculos: window.__DATA__.vehiculos, params: window.__DATA__.params, precios: window.__DATA__.precios || {}, fuente: window.__DATA__.fuente || "referencia", fotos: window.__DATA__.fotos || {}, fotoBase: window.__DATA__.fotoBase || "/" });
+    Object.assign(estado, { vehiculos: window.__DATA__.vehiculos, params: window.__DATA__.params, precios: window.__DATA__.precios || {}, fuente: window.__DATA__.fuente || "referencia" });
+    await dolarEnVivo();
   } else {
     const [v, p] = await Promise.all([fetch("/api/vehiculos").then(r => r.json()), fetch("/api/params").then(r => r.json())]);
-    Object.assign(estado, { vehiculos: v.vehiculos, precios: v.precios || {}, fuente: v.fuente, params: p, fotos: v.fotos || {} });
+    Object.assign(estado, { vehiculos: v.vehiculos, precios: v.precios || {}, fuente: v.fuente, params: p });
   }
   if (!estado.pesos) estado.pesos = Object.fromEntries(estado.params.criterios.map(c => [c.id, c.peso]));
   const f = document.getElementById("fuentePrecios");
   f.textContent = (estado.fuente === "infoauto"
     ? "Precios de lista tomados de InfoAuto y actualizados a diario. "
     : `Precios de referencia de ${estado.params.version}; al conectar InfoAuto se reemplazan por los de lista. `) + textoDolar();
-  // Si una foto no carga, queda el dibujo (el CSP no permite onerror en línea).
-  document.addEventListener("error", (e) => {
-    const img = e.target, caja = img.closest?.(".media");
-    const v = caja && estado.vehiculos.find(x => nombre(x) === img.alt);
-    if (v && caja.nextElementSibling?.classList.contains("credito")) caja.nextElementSibling.remove();
-    if (v) caja.outerHTML = `<div class="media dibujo t-${v.tecnologia} ${[...caja.classList].filter(c => c !== "media").join(" ")}">${autoSvg(v)}</div>`;
-  }, true);
   window.addEventListener("hashchange", enrutar);
   enrutar();
 }
@@ -72,7 +53,6 @@ function enrutar() {
   const [ruta, arg] = h.split("/");
   document.querySelectorAll(".top nav a").forEach(a => a.classList.toggle("activa", (a.dataset.ruta === (ruta || "inicio"))));
   actualizarPillComparar();
-  detenerBanner();
   if (ruta === "catalogo") return vistaCatalogo();
   if (ruta === "modelo" && arg) return vistaFicha(arg);
   if (ruta === "comparar") return vistaComparar();
@@ -80,6 +60,21 @@ function enrutar() {
   if (ruta === "asesor") { vistaAsesor(); return; }
   vistaInicio();
   window.scrollTo({ top: 0 });
+}
+
+// Sitio estático: pide el dólar del día directo desde el navegador; si no responde en 4 s, queda el valor embebido.
+async function dolarEnVivo() {
+  const tipo = estado.params.dolar?.tipo || "blue";
+  const ruta = { blue: "blue", oficial: "oficial", mep: "bolsa", ccl: "contadoconliqui", cripto: "cripto" }[tipo] || tipo;
+  try {
+    const res = await fetch(`https://dolarapi.com/v1/dolares/${ruta}`, { signal: AbortSignal.timeout(4000) });
+    const d = await res.json();
+    const compra = Number(d.compra), venta = Number(d.venta);
+    if (compra > 0 && venta > 0) {
+      estado.params.dolar = { tipo, compra, venta, promedio: Math.round((compra + venta) / 2), fecha: d.fechaActualizacion || new Date().toISOString(), fuente: "dolarapi" };
+      estado.params.tipo_cambio_ars_usd = estado.params.dolar.promedio;
+    }
+  } catch { /* sin red o bloqueado: se usa el valor embebido */ }
 }
 
 /* ---------- Inicio ---------- */
@@ -107,172 +102,51 @@ function vistaInicio() {
       ojo: ["Necesitás sí o sí dónde cargarlo", "Los viajes largos hay que planificarlos: la red de carga todavía es escasa", "Reventa incierta: el mercado de usados recién empieza"] }
   ];
 
-  const marcas = new Set(estado.vehiculos.map(v => v.marca)).size;
-  const slides = [
-    { clase: "s-asesor", ilus: escenaAsesor(), etq: "Asesor gratuito",
-      titulo: "¿Qué auto te conviene comprar?",
-      texto: "Contanos cómo lo vas a usar y en tres minutos te decimos qué tecnología te sirve, cuánto cuesta tenerlo y qué modelos ir a ver.",
-      cta: `<a class="boton" href="#/asesor">Entrar al asesor</a>` },
-    { clase: "s-tec", ilus: escenaTecnologias(), etq: "Primero la tecnología",
-      titulo: "Naftero, híbrido, enchufable o eléctrico",
-      texto: "No hay una mejor: hay una que encaja con cómo vivís. Te explicamos cada una sin tecnicismos.",
-      cta: `<button class="boton" type="button" data-ir="tecnologias">Conocer las cuatro</button>` },
-    { clase: "s-costo", ilus: escenaCostos(["nafta", "hev", "phev", "bev"].map(t => ({ tec: t, etiqueta: TECNOLOGIAS[t].corto, proporcion: costos[t].totales.costo_uso / ref }))), etq: "El costo real",
-      titulo: `Un eléctrico puede gastar ${ahorro("bev")} % menos por año`,
-      texto: `En energía y patente, frente a un naftero, haciendo ${costos.nafta.km_anio.toLocaleString("es-AR")} km al año en CABA. El asesor hace la cuenta con tus números.`,
-      cta: `<a class="boton" href="#/asesor">Calcular para mi uso</a>` },
-    { clase: "s-catalogo", ilus: escenaCatalogo(), etq: "Sin vendedores",
-      titulo: `${estado.vehiculos.length} modelos de ${marcas} marcas, lado a lado`,
-      texto: "No vendemos autos ni cobramos comisiones. Mirá fichas, precios en dólares y pesos, y compará hasta tres.",
-      cta: `<a class="boton" href="#/catalogo">Ver el catálogo</a>` }
-  ];
-
   app.innerHTML = `
-    <section class="banner" aria-roledescription="carrusel" aria-label="Destacados">
-      <div class="banner-pista" id="bannerPista">
-        ${slides.map((s, i) => `<article class="slide ${s.clase}" role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${slides.length}" ${i ? 'aria-hidden="true"' : ""}>
-          <div class="slide-texto">
-            <p class="slide-etq">${s.etq}</p>
-            <${i ? "h2" : "h1"} class="slide-tit">${esc(s.titulo)}</${i ? "h2" : "h1"}>
-            <p>${s.texto}</p>
-            <div class="slide-cta">${s.cta}</div>
-          </div>
-          <div class="slide-ilus" aria-hidden="true">${s.ilus}</div>
-        </article>`).join("")}
-      </div>
-      <div class="banner-ctrl">
-        <button class="banner-btn" type="button" data-paso="-1" aria-label="Anterior">‹</button>
-        <div class="banner-puntos">${slides.map((s, i) => `<button type="button" data-slide="${i}" aria-label="Ir a la diapositiva ${i + 1}" ${i ? "" : 'aria-current="true"'}></button>`).join("")}</div>
-        <button class="banner-btn" type="button" data-paso="1" aria-label="Siguiente">›</button>
-        <button class="banner-btn pausa" type="button" id="bannerPausa" aria-label="Pausar carrusel"></button>
-      </div>
+    <section class="hero">
+      <h1>Elegir auto en 2026 es más difícil que antes. Acá lo ordenamos.</h1>
+      <p class="lead">Hay más marcas que nunca, muchas que hasta hace poco no existían en el país, y cuatro tecnologías distintas compitiendo por el mismo presupuesto. El precio de lista ya no alcanza para decidir. Esta página te ayuda a pensar en orden, sin venderte nada.</p>
+      <div class="fila cta"><a class="boton" href="#/asesor">Empezar: contame cómo lo vas a usar</a><a class="boton secundario" href="#/catalogo">Ver todos los modelos</a></div>
+      <p class="suave" style="font-size:14px">Tres minutos. No pedimos mail ni teléfono.</p>
     </section>
-
-    <section class="acceso">
-      <div>
-        <h2>Empezá por el asesor</h2>
-        <p class="suave">Tres minutos, sin mail ni teléfono. Al final te llevás un ranking, el costo a 5 años y una lista para ir a la concesionaria.</p>
-      </div>
-      <a class="boton grande" href="#/asesor">Entrar al asesor →</a>
-    </section>
-
-    <ul class="confianza">
-      <li>${icono("etiqueta")}<span><b>Gratis</b> y sin registrarte</span></li>
-      <li>${icono("escudo")}<span><b>Sin vendedores</b> ni comisiones</span></li>
-      <li>${icono("dolar")}<span><b>Dólar del día</b> en todos los precios</span></li>
-      <li>${icono("reloj")}<span><b>3 minutos</b> y tenés tu ranking</span></li>
-    </ul>
 
     <section class="bloque">
       <h2>Cómo funciona</h2>
       <div class="grilla tres pasos">
-        <div class="tarjeta p-1"><span class="paso-ico">${icono("pin")}<span class="num">1</span></span><h3>Contás tu uso</h3><p>Cuántos km hacés, si podés cargar en casa, cuánta gente viaja y qué auto va con vos.</p></div>
-        <div class="tarjeta p-2"><span class="paso-ico">${icono("rayo")}<span class="num">2</span></span><h3>Elegimos la tecnología</h3><p>Antes que la marca: si te conviene un naftero, un híbrido, un enchufable o un eléctrico, y por qué.</p></div>
-        <div class="tarjeta p-3"><span class="paso-ico">${icono("grafico")}<span class="num">3</span></span><h3>Ves modelos y costos</h3><p>Lo que cuesta tenerlo cinco años y un ranking con pesos que movés vos.</p></div>
+        <div class="tarjeta"><span class="num">1</span><h3>Tu uso</h3><p>Cuántos km hacés, si podés cargar en casa, cuánta gente viaja, dónde patentás y qué auto va con vos.</p></div>
+        <div class="tarjeta"><span class="num">2</span><h3>La tecnología</h3><p>Antes que la marca: te decimos si para vos tiene sentido un naftero, un híbrido, un enchufable o un eléctrico, y por qué.</p></div>
+        <div class="tarjeta"><span class="num">3</span><h3>Los modelos y el costo real</h3><p>Cuánto cuesta tenerlo cinco años (energía, patente, seguro, mantenimiento, pérdida de valor) y un ranking con pesos que movés vos.</p></div>
       </div>
     </section>
 
-    <section class="bloque" id="tecnologias">
+    <section class="bloque">
       <h2>Las cuatro tecnologías, explicadas sin humo</h2>
-      <p class="suave">Tocá cada una para ver cuándo te conviene y con qué tener cuidado.</p>
+      <p class="suave">No hay una mejor: hay una que encaja con cómo vivís. Esto es lo que necesitás saber de cada una.</p>
       <div class="grilla dos tecs">
-        ${tec.map(t => `<details class="tarjeta"><summary><span class="cab"><span class="tec-ico t-${t.id}">${icono(ICONO_TEC[t.id])}</span>${chip(t.id)}<h3>${t.titulo}</h3></span><span class="como">${t.como}</span></summary>
+        ${tec.map(t => `<div class="tarjeta"><div class="cab">${chip(t.id)}<h3>${t.titulo}</h3></div><p>${t.como}</p>
           <p class="etq">Te conviene si</p><ul>${t.bien.map(x => `<li>${x}</li>`).join("")}</ul>
-          <p class="etq ojo">Ojo con</p><ul>${t.ojo.map(x => `<li>${x}</li>`).join("")}</ul></details>`).join("")}
+          <p class="etq ojo">Ojo con</p><ul>${t.ojo.map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("")}
       </div>
     </section>
 
     <section class="bloque">
       <h2>Lo que el precio de lista no muestra</h2>
-      <p class="suave">Alguien que viaja a Capital todos los días (unos ${costos.nafta.km_anio.toLocaleString("es-AR")} km al año), carga en casa y patenta en CABA. Sólo energía y patente, cinco años, valores de hoy.</p>
+      <p class="suave">Un ejemplo con el motor de esta web: alguien que viaja a Capital todos los días (unos ${costos.nafta.km_anio.toLocaleString("es-AR")} km al año), carga en casa y patenta en CABA. Sólo energía y patente, cinco años, valores de hoy.</p>
       <div class="tarjeta"><div class="costos-tec">
         ${["nafta", "hev", "phev", "bev"].map(t => { const c = costos[t]; return `<div class="costo-fila">
-          <div>${chip(t)} <span class="modelo">${esc(nombre(estado.vehiculos.find(v => v.id === ej[t])))}</span></div>
-          <div class="barra"><i class="c-energia" data-ancho="${(c.totales.energia / ref) * 100}"></i><i class="c-patente" data-ancho="${(c.totales.patente / ref) * 100}"></i></div>
+          <div>${chip(t)} <span class="modelo">${esc(nombre(c === costos.nafta ? estado.vehiculos.find(v => v.id === ej.nafta) : estado.vehiculos.find(v => v.id === ej[t])))}</span></div>
+          <div class="barra"><i class="c-energia" style="width:${(c.totales.energia / ref) * 100}%"></i><i class="c-patente" style="width:${(c.totales.patente / ref) * 100}%"></i></div>
           <div class="monto">${formatoArs(c.totales.costo_uso)}${t !== "nafta" ? `<small class="suave"> −${ahorro(t)} %</small>` : ""}</div></div>`; }).join("")}
       </div>
       <div class="leyenda"><span><i class="c-energia"></i>Energía o combustible</span><span><i class="c-patente"></i>Patente</span></div></div>
-      <p class="tras-tarjeta">La diferencia entre tecnologías puede ser mayor que la diferencia de precio entre dos modelos. Por eso el asesor calcula esto para <em>tu</em> uso, no para un promedio.</p>
+      <p style="margin-top:14px">La diferencia entre tecnologías puede ser mayor que la diferencia de precio entre dos modelos. Por eso el asesor calcula esto para <em>tu</em> uso, no para un promedio.</p>
     </section>
 
-    <section class="cierre-cta">
-      <div class="cierre-ilus">${escenaCierre()}</div>
-      <h2>¿Arrancamos?</h2>
-      <p>Ningún ranking reemplaza sentarse en el auto, pero te ahorra ir a ver los que no te sirven.</p>
-      <a class="boton grande claro" href="#/asesor">Entrar al asesor</a>
+    <section class="bloque cierre">
+      <h2>Y después, a manejarlo</h2>
+      <p>Ningún ranking reemplaza sentarse en el auto. Cuando termines, te dejamos una lista de lo que hay que preguntar en la concesionaria y una tabla para anotar el precio real de cada cotización, que casi nunca es el de lista.</p>
+      <a class="boton" href="#/asesor">Empezar el asesor</a>
     </section>`;
-
-  // El CSP no permite estilos en línea escritos como atributo: los anchos van por CSSOM.
-  app.querySelectorAll("[data-ancho]").forEach(el => { el.style.width = el.dataset.ancho + "%"; });
-  app.querySelector('[data-ir="tecnologias"]').addEventListener("click", () => document.getElementById("tecnologias").scrollIntoView({ behavior: "smooth" }));
-  iniciarBanner();
-}
-
-/* ---------- Carrusel de la portada ---------- */
-let banner = null;
-const ICONO_PAUSA = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg>';
-const ICONO_PLAY = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>';
-function detenerBanner() {
-  if (!banner) return;
-  clearInterval(banner.timer);
-  document.removeEventListener("visibilitychange", banner.alCambiarVisibilidad);
-  banner = null;
-}
-function iniciarBanner() {
-  const pista = document.getElementById("bannerPista");
-  const slides = [...pista.children];
-  const puntos = [...document.querySelectorAll(".banner-puntos button")];
-  const btnPausa = document.getElementById("bannerPausa");
-  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  banner = { actual: 0, timer: null, pausado: quieto, retenido: false };
-
-  const marcar = (i) => {
-    banner.actual = i;
-    slides.forEach((s, j) => s.toggleAttribute("aria-hidden", j !== i));
-    puntos.forEach((p, j) => p.toggleAttribute("aria-current", j === i));
-  };
-  const ir = (i) => {
-    const n = (i + slides.length) % slides.length;
-    pista.scrollTo({ left: n * pista.clientWidth, behavior: quieto ? "auto" : "smooth" });
-    marcar(n);
-  };
-  const programar = () => {
-    clearInterval(banner.timer);
-    if (!banner.pausado && !banner.retenido && !document.hidden) banner.timer = setInterval(() => ir(banner.actual + 1), 6500);
-  };
-  const pintarPausa = () => {
-    btnPausa.innerHTML = banner.pausado ? ICONO_PLAY : ICONO_PAUSA;
-    btnPausa.setAttribute("aria-label", banner.pausado ? "Reanudar carrusel" : "Pausar carrusel");
-  };
-
-  // Deslizar con el dedo o el trackpad también cambia de diapositiva.
-  let t;
-  pista.addEventListener("scroll", () => {
-    clearTimeout(t);
-    t = setTimeout(() => { const i = Math.round(pista.scrollLeft / pista.clientWidth); if (i !== banner?.actual) marcar(i); }, 80);
-  }, { passive: true });
-  document.querySelector(".banner-ctrl").addEventListener("click", (e) => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    if (b === btnPausa) { banner.pausado = !banner.pausado; pintarPausa(); }
-    else if (b.dataset.slide) ir(Number(b.dataset.slide));
-    else if (b.dataset.paso) ir(banner.actual + Number(b.dataset.paso));
-    programar();
-  });
-  const seccion = pista.parentElement;
-  const retener = (v) => () => { if (banner) { banner.retenido = v; programar(); } };
-  seccion.addEventListener("mouseenter", retener(true));
-  seccion.addEventListener("mouseleave", retener(false));
-  seccion.addEventListener("focusin", retener(true));
-  seccion.addEventListener("focusout", (e) => { if (!seccion.contains(e.relatedTarget)) retener(false)(); });
-  seccion.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") ir(banner.actual + 1);
-    if (e.key === "ArrowLeft") ir(banner.actual - 1);
-  });
-  banner.alCambiarVisibilidad = programar;
-  document.addEventListener("visibilitychange", programar);
-  pintarPausa();
-  programar();
 }
 
 /* ---------- Asesor ---------- */
@@ -468,7 +342,6 @@ function pintarResultados() {
     return `<article class="rank">
       <div class="n">${r.puesto}</div>
       <div>
-        <a class="rank-img" href="#/modelo/${v.id}" tabindex="-1" aria-hidden="true">${imagenAuto(v)}</a>
         <div class="cab"><h3><a href="#/modelo/${v.id}">${esc(nombre(v))}</a></h3><span class="suave">${esc(v.version)}</span> ${chip(v.tecnologia)} <span class="puntaje" style="margin-left:auto">${r.puntaje.toFixed(2)}</span></div>
         <div class="datos">
           <span>${c.precio.fuente === "infoauto" ? "Lista" : "Precio ref."} <b>${formatoUsd(usd(c.precio.ars))}</b> · <b>${formatoArs(c.precio.ars)}</b></span>
@@ -596,7 +469,6 @@ function vistaCatalogo() {
       .sort((a, b) => a.precio.ars - b.precio.ars);
     q("#lista").innerHTML = lista.length ? lista.map(({ v, precio, costo }) => `
       <a class="item" href="#/modelo/${v.id}">
-        ${imagenAuto(v, "mini")}
         <div><div class="tit">${esc(nombre(v))} <span class="suave" style="font-weight:400">${esc(v.version)}</span></div><div class="sub">${chip(v.tecnologia)} ${esc(v.segmento)} · ${v.plazas} plazas · ${esc(v.origen)}</div></div>
         <div class="precio">${formatoUsd(usd(precio.ars))}<small>${formatoArs(precio.ars)}</small><small>${formatoArs(costo.totales.costo_uso)} de uso en 5 años</small></div>
       </a>`).join("") : `<div class="vacio">Ningún modelo cumple esos filtros.</div>`;
@@ -620,7 +492,6 @@ function vistaFicha(id) {
   app.innerHTML = `
     <p><a href="#/catalogo">← Catálogo</a></p>
     <div class="ficha-cab"><h1 style="margin:0">${esc(nombre(v))}</h1><span class="suave">${esc(v.version)}</span>${chip(v.tecnologia)}</div>
-    <div class="ficha-media">${imagenAuto(v, "grande")}${creditoFoto(v)}</div>
     <p class="suave">${esc(v.segmento)} · fabricado en ${esc(v.origen)} · en venta desde ${v.anio_desde} · garantía ${esc(v.garantia)}</p>
     <div class="specs">
       <div><small>${c0.precio.fuente === "infoauto" ? "Precio de lista" : "Precio de referencia"}</small><b>${formatoUsd(usd(c0.precio.ars))}</b><small>${formatoArs(c0.precio.ars)}</small></div>
@@ -667,7 +538,7 @@ function vistaFicha(id) {
 function vistaComparar() {
   const vs = estado.comparar.map(id => estado.vehiculos.find(v => v.id === id)).filter(Boolean);
   if (vs.length < 2) {
-    app.innerHTML = `<h1>Comparar</h1><div class="vacio con-dibujo">${escenaComparar()}<p>Elegí dos o tres modelos desde el <a href="#/asesor">asesor</a> o el <a href="#/catalogo">catálogo</a> y acá los ponemos lado a lado.${vs.length ? `<br><br>Por ahora tenés: ${vs.map(v => esc(nombre(v))).join(", ")}.` : ""}</p></div>`;
+    app.innerHTML = `<h1>Comparar</h1><div class="vacio">Elegí dos o tres modelos desde el <a href="#/asesor">asesor</a> o el <a href="#/catalogo">catálogo</a> y acá los ponemos lado a lado.${vs.length ? `<br><br>Por ahora tenés: ${vs.map(v => esc(nombre(v))).join(", ")}.` : ""}</div>`;
     return;
   }
   const P = estado.params, costos = vs.map(v => calcularCosto(v, estado.perfil, P, estado.precios));

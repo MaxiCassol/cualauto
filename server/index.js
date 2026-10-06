@@ -3,7 +3,7 @@ import helmet from "helmet";
 import compression from "compression";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { cargarVehiculos, cargarParams, cargarFotos } from "./services/catalogo.js";
+import { cargarVehiculos, cargarParams } from "./services/catalogo.js";
 import { crearServicioPrecios } from "./services/precios.js";
 import { crearServicioDolar } from "./services/dolar.js";
 import { crearApi } from "./routes/api.js";
@@ -14,7 +14,6 @@ const PORT = Number(process.env.PORT || 3000);
 
 const vehiculos = cargarVehiculos();
 const params = cargarParams();
-const fotos = cargarFotos();
 const precios = crearServicioPrecios(vehiculos);
 const dolar = crearServicioDolar(params);
 
@@ -49,7 +48,7 @@ app.use("/api", (req, res, next) => {
   next();
 });
 
-app.use("/api", crearApi({ vehiculos, params, precios, dolar, fotos }));
+app.use("/api", crearApi({ vehiculos, params, precios, dolar }));
 
 const estaticos = { maxAge: process.env.NODE_ENV === "production" ? "1h" : 0, etag: true };
 app.use("/shared", express.static(path.join(RAIZ, "shared"), estaticos));

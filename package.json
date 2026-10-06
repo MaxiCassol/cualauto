@@ -4,13 +4,16 @@
   "description": "Asesor independiente para elegir qué auto conviene comprar en Argentina",
   "type": "module",
   "main": "server/index.js",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "start": "node server/index.js",
-    "dev": "node --watch server/index.js",
+    "build": "node scripts/build-site.mjs",
+    "datos": "node scripts/actualizar-datos.mjs",
     "test": "node --test tests/*.test.js",
-    "check": "node --check server/index.js && node scripts/validate-data.mjs",
-    "build:preview": "node scripts/build-preview.mjs",
+    "check": "node --check public/app.js && node scripts/validate-data.mjs",
+    "server": "node server/index.js",
+    "dev": "node --watch server/index.js",
     "prices:refresh": "node scripts/refresh-prices.mjs"
   },
   "dependencies": {

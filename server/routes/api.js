@@ -2,7 +2,7 @@ import { Router } from "express";
 import { recomendarTecnologia, filtrar, rankear, lecturaBrecha } from "../../shared/recomendador.js";
 import { calcularCosto } from "../../shared/costos.js";
 
-export function crearApi({ vehiculos, params: base, precios, dolar, fotos = {} }) {
+export function crearApi({ vehiculos, params: base, precios, dolar }) {
   const r = Router();
   // Los parámetros llevan el dólar del día: todo el motor convierte con el mismo valor que ve el usuario.
   const params = () => { const d = dolar.get(); return { ...base, tipo_cambio_ars_usd: d.promedio, dolar: d }; };
@@ -15,7 +15,7 @@ export function crearApi({ vehiculos, params: base, precios, dolar, fotos = {} }
 
   r.get("/vehiculos", (req, res) => {
     const p = precios.get();
-    res.json({ vehiculos, precios: p, fuente: precios.estado().fuente, fotos });
+    res.json({ vehiculos, precios: p, fuente: precios.estado().fuente });
   });
 
   r.get("/vehiculos/:id", (req, res) => {
