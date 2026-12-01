@@ -1,0 +1,51 @@
+name: Probar y publicar
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 9 * * *"     # todos los días 06:00 Argentina: refresca precios y dólar
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - name: Actualizar precios y dólar
+        env:
+          INFOAUTO_USER: ${{ secrets.INFOAUTO_USER }}
+          INFOAUTO_PASS: ${{ secrets.INFOAUTO_PASS }}
+          DOLAR_TIPO: ${{ vars.DOLAR_TIPO || 'blue' }}
+        run: node scripts/actualizar-datos.mjs
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  publicar:
+    if: github.event_name != 'pull_request'
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
