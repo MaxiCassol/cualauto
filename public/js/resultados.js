@@ -1,6 +1,6 @@
 // Resultados del asesor: barra de resumen, tecnología, costos, ranking y checklist.
-import { estado, esc, n, usd, chip, nombre, leer, guardar, kmAnio, formatoArs, formatoUsd, imagenAuto, toggleComparar, urlCompartir, aviso } from "./base.js";
-import { lecturaBrecha } from "/shared/recomendador.js";
+import { estado, esc, n, usd, chip, nombre, leer, guardar, kmAnio, formatoArs, formatoUsd, imagenAuto, toggleComparar, urlCompartir, aviso, textoActualizacion } from "./base.js";
+import { lecturaBrecha, filtrar } from "/shared/recomendador.js";
 import { calcular, editarPerfil, reiniciarPerfil } from "./asesor.js";
 
 export function pintarResultados({ animar = false } = {}) {
@@ -25,8 +25,16 @@ export function pintarResultados({ animar = false } = {}) {
     </div>`;
 
   if (!ranking.length) {
-    cont.innerHTML = resumen + `<div class="vacio aparece">No encontramos modelos con esas condiciones. Probá subiendo el presupuesto, bajando las plazas o sin limitar la tecnología.</div>`;
+    const salidas = sugerenciasVacio(p);
+    cont.innerHTML = resumen + `<div class="vacio aparece">
+      <p><b>Con esas condiciones no queda ningún modelo.</b> Lo que más cerca te deja de tener opciones:</p>
+      <div class="fila salidas">${salidas.map((x, i) => `<button type="button" class="boton ${i ? "secundario" : ""}" data-salida="${i}">${esc(x.etiqueta)}</button>`).join("")}</div>
+    </div>`;
     enlazarResumen(cont);
+    cont.querySelectorAll("[data-salida]").forEach(b => b.addEventListener("click", () => {
+      Object.assign(estado.perfil, salidas[Number(b.dataset.salida)].cambios);
+      guardar("perfil", estado.perfil); calcular({ animar: true });
+    }));
     return;
   }
 
@@ -48,7 +56,7 @@ export function pintarResultados({ animar = false } = {}) {
     const c = porTec[t].costo.totales; const v = porTec[t].vehiculo;
     const ahorro = ref && ref.vehiculo.id !== v.id ? Math.round((1 - c[clave] / ref.costo.totales[clave]) * 100) : null;
     const seg = (num, cls) => `<i class="${cls}" style="--w:${(num / max) * 100}%" title="${cls}"></i>`;
-    return `<div class="costo-fila">
+    return `<div class="costo-fila" data-tec="${t}">
       <div>${chip(t)} <span class="modelo">${esc(nombre(v))}</span></div>
       <div class="barra">${seg(c.energia, "c-energia")}${seg(c.patente, "c-patente")}${estado.incluirTodo ? seg(c.seguro, "c-seguro") + seg(c.mantenimiento, "c-mant") + seg(c.depreciacion, "c-dep") : ""}</div>
       <div class="monto">${formatoArs(c[clave])}${ahorro != null ? `<small class="suave"> ${ahorro >= 0 ? "−" : "+"}${Math.abs(ahorro)} %</small>` : ""}</div>
@@ -72,15 +80,15 @@ export function pintarResultados({ animar = false } = {}) {
   const rankHtml = ranking.slice(0, 10).map((r, i) => {
     const v = r.vehiculo, c = r.costo;
     const enComp = estado.comparar.includes(v.id);
-    return `<article class="rank" style="--i:${i}">
+    return `<article class="rank" style="--i:${i}" data-id="${v.id}">
       <div class="n">${r.puesto}</div>
       <div>
         <a class="rank-img" href="#/modelo/${v.id}" tabindex="-1" aria-hidden="true">${imagenAuto(v, "mini")}</a>
-        <div class="cab"><h3><a href="#/modelo/${v.id}">${esc(nombre(v))}</a></h3><span class="suave">${esc(v.version)}</span> ${chip(v.tecnologia)} <span class="puntaje" style="margin-left:auto">${r.puntaje.toFixed(2)}</span></div>
+        <div class="cab"><h3><a href="#/modelo/${v.id}">${esc(nombre(v))}</a></h3><span class="suave">${esc(v.version)}</span> ${chip(v.tecnologia)} <span class="puntaje" style="margin-left:auto" data-v="${r.puntaje}">${r.puntaje.toFixed(2)}</span></div>
         <div class="datos">
           <span>${c.precio.fuente === "infoauto" ? "Lista" : "Precio ref."} <b>${formatoUsd(usd(c.precio.ars))}</b> · <b>${formatoArs(c.precio.ars)}</b></span>
           <span>Costo de uso 5 años <b>${formatoArs(c.totales.costo_uso)}</b></span>
-          <span>Todo incluido <b>${formatoArs(c.totales.por_mes)}/mes</b></span>
+          <span>Todo incluido <b class="por-mes" data-v="${c.totales.por_mes}">${formatoArs(c.totales.por_mes)}</b>/mes</span>
           ${v.seguridad_ncap != null ? `<span>Latin NCAP <b>${v.seguridad_ncap} ★</b></span>` : ""}
           ${p.condicion === "usado" ? `<span>Modelo ${c.precio.anio}</span>` : ""}
         </div>
@@ -105,6 +113,11 @@ export function pintarResultados({ animar = false } = {}) {
       <td><input data-cot="${r.id}" data-campo="notas" value="${esc(c.notas || "")}" placeholder="bonificación, garantía, sensación"></td>
     </tr>`; }).join("");
 
+  // Cifras y barras anteriores, para que el cambio al mover un peso se vea como transición y no como salto.
+  const previos = { cifras: {}, barras: {} };
+  cont.querySelectorAll(".rank[data-id]").forEach(el => { previos.cifras[el.dataset.id] = { puntaje: Number(el.querySelector(".puntaje")?.dataset.v), mes: Number(el.querySelector(".por-mes")?.dataset.v) }; });
+  cont.querySelectorAll(".costo-fila[data-tec] .barra i").forEach(el => { previos.barras[el.closest(".costo-fila").dataset.tec + "|" + el.className] = el.style.getPropertyValue("--w"); });
+
   cont.className = animar ? "animar" : "quieto";
   cont.innerHTML = resumen + `
     <section class="bloque etapa" style="--e:0">
@@ -115,7 +128,7 @@ export function pintarResultados({ animar = false } = {}) {
 
     <section class="bloque etapa" style="--e:1">
       <h2>2. Cuánto cuesta tenerlo cinco años</h2>
-      <p class="suave">Misma movilidad, distinta tecnología. Tomamos el modelo mejor puntuado de cada una entre las opciones que entran en tu presupuesto. Valores de hoy, sin inflación, para poder comparar.</p>
+      <p class="suave">Misma movilidad, distinta tecnología. Tomamos el modelo mejor puntuado de cada una entre las opciones que entran en tu presupuesto. Valores de hoy, sin inflación, para poder comparar. <span class="actualizado">${esc(textoActualizacion())}</span></p>
       <div class="tarjeta">
         <div class="costos-tec">${costosHtml}</div>
         <div class="leyenda"><span><i class="c-energia"></i>Energía o combustible</span><span><i class="c-patente"></i>Patente</span>${estado.incluirTodo ? `<span><i class="c-seguro"></i>Seguro</span><span><i class="c-mant"></i>Mantenimiento</span><span><i class="c-dep"></i>Depreciación</span>` : ""}</div>
@@ -154,6 +167,7 @@ export function pintarResultados({ animar = false } = {}) {
 
   // Las barras arrancan en cero y crecen hasta su ancho en el siguiente cuadro: una sola secuencia, no efectos sueltos.
   requestAnimationFrame(() => requestAnimationFrame(() => cont.classList.add("lista")));
+  if (!animar) transicionar(cont, previos);
 
   enlazarResumen(cont);
   cont.querySelector("#incluirTodo").addEventListener("change", (e) => { estado.incluirTodo = e.target.checked; const y = window.scrollY; pintarResultados(); window.scrollTo({ top: y }); });
@@ -177,9 +191,70 @@ export function pintarResultados({ animar = false } = {}) {
   cont.querySelector("#reiniciar").addEventListener("click", reiniciarPerfil);
 }
 
+// Qué cambio mínimo haría aparecer al menos cinco modelos: primero un solo ajuste, después combinaciones.
+function sugerenciasVacio(p) {
+  const { vehiculos, params, precios } = estado;
+  const cuenta = (perfil) => filtrar(vehiculos, perfil, params, precios).length;
+  const relaj = [];
+  if (p.tecnologias?.length) relaj.push({ etq: "comparar todas las tecnologías", cambios: { tecnologias: [] } });
+  if (p.plazas > 2) relaj.push({ etq: "no exigir tantas plazas", cambios: { plazas: 2 } });
+  if (p.uso !== "indistinto") relaj.push({ etq: "no limitar el uso principal", cambios: { uso: "indistinto" } });
+  if (p.condicion === "0km") relaj.push({ etq: "mirar usados de 2 años", cambios: { condicion: "usado", anios_uso: 2 } });
+  const subconjuntos = [[]];
+  for (let k = 1; k <= relaj.length; k++) for (let i = 0; i < relaj.length; i++) for (let j = i + 1; j <= relaj.length; j++) {
+    const c = relaj.slice(i, j); if (c.length === k) subconjuntos.push(c);
+  }
+  const vistos = new Set(), salidas = [];
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const lista = (xs) => xs.length <= 1 ? xs.join("") : xs.slice(0, -1).join(", ") + " y " + xs[xs.length - 1];
+  for (const sub of subconjuntos) {
+    const cambios = Object.assign({}, ...sub.map(x => x.cambios));
+    const base = { ...p, ...cambios };
+    let etiqueta = null;
+    if (sub.length && cuenta(base) >= 5) etiqueta = cap(lista(sub.map(x => x.etq)));
+    else {
+      for (let b = p.presupuesto_usd + 1000; b <= 150000; b += 1000) {
+        if (cuenta({ ...base, presupuesto_usd: b }) >= 5) { cambios.presupuesto_usd = b; etiqueta = `Subir el presupuesto a ${formatoUsd(b)}` + (sub.length ? ", " + lista(sub.map(x => x.etq)) : ""); break; }
+      }
+    }
+    if (etiqueta && !vistos.has(etiqueta)) { vistos.add(etiqueta); salidas.push({ etiqueta, cambios }); }
+    if (salidas.length >= 3) break;
+  }
+  return salidas;
+}
+
 function enlazarResumen(cont) {
   cont.querySelectorAll("[data-editar]").forEach(b => b.addEventListener("click", () => editarPerfil(Number(b.dataset.editar))));
   cont.querySelector("#compartir")?.addEventListener("click", compartir);
+}
+
+// Al recalcular (pesos, seguro): las barras parten del ancho anterior y las cifras cuentan hasta el valor nuevo.
+function transicionar(cont, previos) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  cont.querySelectorAll(".costo-fila[data-tec] .barra i").forEach(el => {
+    const k = el.closest(".costo-fila").dataset.tec + "|" + el.className;
+    const fin = el.style.getPropertyValue("--w");
+    if (previos.barras[k] && previos.barras[k] !== fin) {
+      el.style.setProperty("--w", previos.barras[k]);
+      requestAnimationFrame(() => requestAnimationFrame(() => el.style.setProperty("--w", fin)));
+    }
+  });
+  cont.querySelectorAll(".rank[data-id]").forEach(el => {
+    const prev = previos.cifras[el.dataset.id]; if (!prev) return;
+    const pt = el.querySelector(".puntaje"), pm = el.querySelector(".por-mes");
+    if (pt && isFinite(prev.puntaje)) contar(pt, prev.puntaje, Number(pt.dataset.v), x => x.toFixed(2));
+    if (pm && isFinite(prev.mes)) contar(pm, prev.mes, Number(pm.dataset.v), x => formatoArs(x));
+  });
+}
+function contar(el, desde, hasta, fmt, ms = 450) {
+  if (desde === hasta) return;
+  const t0 = performance.now();
+  const paso = (t) => {
+    const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = fmt(desde + (hasta - desde) * e);
+    if (k < 1) requestAnimationFrame(paso);
+  };
+  requestAnimationFrame(paso);
 }
 
 export async function compartir() {

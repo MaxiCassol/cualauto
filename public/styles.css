@@ -424,3 +424,35 @@ h1, .slide-tit { font-weight: 800; letter-spacing: -0.025em; }
 .comp th .media.comp-img { width: 150px; margin-bottom: 8px; }
 .rank-img .media.mini { width: 150px; }
 @media (max-width: 560px) { .rank-img .media.mini { width: 110px; } .comp th .media.comp-img { width: 100px; } }
+
+/* ===== Datos en contexto (ficha) ===== */
+.specs .ctx { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--linea); font-size: 12.5px; line-height: 1.4; }
+.specs .ctx:empty { display: none; }
+.ctx .bien { color: var(--acento-tinta); font-weight: 600; }
+.ctx .regular { color: var(--ambar); font-weight: 600; }
+.actualizado { display: block; margin-top: 4px; font-size: 13px; }
+.vacio .salidas { margin-top: 10px; }
+.vacio .salidas > * { flex: 0 1 auto; }
+
+/* ===== Tema oscuro: ajustes de contraste ===== */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sol-tinta: #F1D27A;
+    --nafta: #A6A69F; --diesel: #8F897B;
+  }
+  :root:not([data-theme="light"]) .c-patente { background: #4F8F7B; }
+  :root:not([data-theme="light"]) .c-seguro { background: #9C8A55; }
+  :root:not([data-theme="light"]) .c-mant { background: #7C7C74; }
+  :root:not([data-theme="light"]) .c-dep { background: #5A5F5B; }
+  :root:not([data-theme="light"]) .slide-etq { color: #3A2A05; }
+  :root:not([data-theme="light"]) .i-moneda, :root:not([data-theme="light"]) .i-vs { fill: #3A2A05; }
+  :root:not([data-theme="light"]) .p-3 .paso-ico { color: var(--sol); }
+  :root:not([data-theme="light"]) .item:hover, :root:not([data-theme="light"]) .pasos .tarjeta:hover, :root:not([data-theme="light"]) .tecs details.tarjeta:hover { box-shadow: 0 10px 28px -16px rgba(0, 0, 0, .8); }
+  :root:not([data-theme="light"]) .boton { box-shadow: none; color: #0F1613; }
+  :root:not([data-theme="light"]) .boton.secundario { color: var(--tinta); }
+  :root:not([data-theme="light"]) .top nav a.nav-cta { color: #0F1613; }
+  :root:not([data-theme="light"]) #aviso { background: var(--acento); color: #0F1613; }
+  :root:not([data-theme="light"]) .media { background: var(--acento-suave); }
+  :root:not([data-theme="light"]) .chip { color: #0F1613; }
+  :root:not([data-theme="light"]) .chip.diesel, :root:not([data-theme="light"]) .chip.bev, :root:not([data-theme="light"]) .chip.phev { color: #fff; }
+}

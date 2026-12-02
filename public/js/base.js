@@ -116,6 +116,17 @@ export function urlCompartir() {
   return `${location.origin}${location.pathname}#/asesor?${perfilAQuery(estado.perfil, estado.pesos)}`;
 }
 
+// Una línea con la fecha de los datos: precios, dólar y última publicación.
+export function textoActualizacion() {
+  const d = estado.params.dolar;
+  const fecha = (iso) => iso ? new Date(iso).toLocaleDateString("es-AR", { day: "numeric", month: "short" }) : null;
+  const partes = [];
+  partes.push(estado.fuente === "infoauto" ? "Precios de lista InfoAuto" : `Precios de referencia ${estado.params.version}`);
+  if (d?.fuente === "dolarapi") partes.push(`dólar ${fecha(d.fecha)} ${new Date(d.fecha).toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" })}`);
+  if (estado.construido) partes.push(`sitio actualizado ${fecha(estado.construido)}`);
+  return partes.join(" · ") + ".";
+}
+
 /* ---------- Aviso breve (toast) ---------- */
 export function aviso(texto) {
   let t = document.getElementById("aviso");
