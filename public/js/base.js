@@ -1,0 +1,127 @@
+// Estado compartido y utilidades que usan todas las vistas.
+import { kmAnio, formatoArs, formatoUsd } from "/shared/costos.js";
+import { TECNOLOGIAS } from "/shared/recomendador.js";
+import { autoSvg } from "/ilustraciones.js";
+
+export const app = document.getElementById("app");
+
+export const PERFIL_DEFAULT = {
+  presupuesto_usd: 30000, km_dia: 90, dias_semana: 5, viajes_largos_km_anio: 2000, plazas: 5, uso: "indistinto",
+  uso_secundario: "indistinto", carga_casa: true, solar: false, tarifa_id: "categoria_alta", jurisdiccion: "caba",
+  condicion: "0km", anios_uso: 2, tecnologias: [], imagen: 2, tamano: 0, momento: "", caracter: []
+};
+
+export const estado = {
+  vehiculos: [], params: null, precios: {}, fuente: "referencia", fotos: {}, fotoBase: "",
+  perfil: leer("perfil") || { ...PERFIL_DEFAULT },
+  pesos: leer("pesos") || null,
+  comparar: leer("comparar") || [],
+  cotizaciones: leer("cotizaciones") || {},
+  incluirTodo: false,
+  resultados: null,
+  paso: 1
+};
+
+export function leer(k) { try { return JSON.parse(localStorage.getItem("cualauto:" + k)); } catch { return null; } }
+export function guardar(k, v) { try { localStorage.setItem("cualauto:" + k, JSON.stringify(v)); } catch { /* sin almacenamiento */ } }
+export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+export const q = (s, raiz = document) => raiz.querySelector(s);
+export const usd = (ars) => Math.round(ars / estado.params.tipo_cambio_ars_usd);
+export const n = (x) => Number(x).toLocaleString("es-AR");
+// Los dos precios juntos, para que nadie tenga que hacer la cuenta.
+export const precio2 = (ars) => `${formatoUsd(usd(ars))} <span class="suave">· ${formatoArs(ars)}</span>`;
+export const chip = (t) => `<span class="chip ${t}">${TECNOLOGIAS[t]?.corto || t}</span>`;
+export const nombre = (v) => `${v.marca} ${v.modelo}`;
+
+export function textoDolar() {
+  const d = estado.params.dolar;
+  const nom = { blue: "blue", oficial: "oficial", mep: "MEP", ccl: "CCL", cripto: "cripto" }[d?.tipo] || d?.tipo || "";
+  if (!d || d.fuente !== "dolarapi") return `Convertimos a $ ${n(estado.params.tipo_cambio_ars_usd)} por dólar (valor de referencia).`;
+  const f = new Date(d.fecha);
+  return `Dólar ${nom} $ ${n(d.promedio)} (promedio entre compra $ ${n(d.compra)} y venta $ ${n(d.venta)}), actualizado ${f.toLocaleDateString("es-AR")} ${f.toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" })}. Fuente: DolarAPI.`;
+}
+
+// Foto de Commons si hay; si no, el dibujo de su carrocería con el color de la tecnología.
+// "mini" usa la versión reducida (320 px) para listas y ranking.
+export function imagenAuto(v, clase = "") {
+  const f = estado.fotos[v.id];
+  if (!f) return `<div class="media dibujo t-${v.tecnologia} ${clase}">${autoSvg(v)}</div>`;
+  const chica = /mini|thumb/.test(clase);
+  const src = chica && f.mini ? f.mini : f.archivo;
+  return `<div class="media ${clase}"><img src="${estado.fotoBase}${esc(src)}" alt="${esc(nombre(v))}" loading="lazy" decoding="async" width="${chica ? 320 : 960}" height="${chica ? 200 : 600}"></div>`;
+}
+export function creditoFoto(v) {
+  const f = estado.fotos[v.id];
+  if (!f) return "";
+  const lic = f.licencia_url ? `<a href="${esc(f.licencia_url)}" rel="noopener" target="_blank">${esc(f.licencia)}</a>` : esc(f.licencia);
+  return `<p class="credito">Foto: ${esc(f.autor || "autor desconocido")} · ${lic} · <a href="${esc(f.fuente)}" rel="noopener" target="_blank">Wikimedia Commons</a></p>`;
+}
+
+export function toggleComparar(id) {
+  const i = estado.comparar.indexOf(id);
+  if (i >= 0) estado.comparar.splice(i, 1);
+  else { if (estado.comparar.length >= 3) estado.comparar.shift(); estado.comparar.push(id); }
+  guardar("comparar", estado.comparar); actualizarPillComparar(i < 0);
+}
+export function actualizarPillComparar(latir = false) {
+  const el = document.getElementById("nComparar");
+  el.hidden = !estado.comparar.length; el.textContent = estado.comparar.length;
+  if (latir) { el.classList.remove("late"); void el.offsetWidth; el.classList.add("late"); }
+}
+
+/* ---------- Perfil ↔ URL (para compartir resultados) ---------- */
+const CLAVES = { presupuesto_usd: "b", km_dia: "km", dias_semana: "d", viajes_largos_km_anio: "v", plazas: "pl", uso: "u", uso_secundario: "u2",
+  carga_casa: "c", solar: "s", tarifa_id: "t", jurisdiccion: "j", condicion: "cond", anios_uso: "au", tecnologias: "tec", imagen: "i", tamano: "ta", momento: "m", caracter: "ch" };
+const INVERSA = Object.fromEntries(Object.entries(CLAVES).map(([k, v]) => [v, k]));
+
+export function perfilAQuery(perfil, pesos) {
+  const sp = new URLSearchParams();
+  for (const [k, c] of Object.entries(CLAVES)) {
+    let val = perfil[k];
+    if (val == null || val === "" || (Array.isArray(val) && !val.length)) continue;
+    if (!["km_dia", "presupuesto_usd"].includes(k) && JSON.stringify(val) === JSON.stringify(PERFIL_DEFAULT[k])) continue;
+    if (typeof val === "boolean") val = val ? 1 : 0;
+    sp.set(c, Array.isArray(val) ? val.join(",") : String(val));
+  }
+  if (pesos) {
+    const base = Object.fromEntries(estado.params.criterios.map(x => [x.id, x.peso]));
+    const w = estado.params.criterios.map(x => pesos[x.id] ?? x.peso);
+    if (w.some((x, i) => x !== base[estado.params.criterios[i].id])) sp.set("w", w.join(","));
+  }
+  return sp.toString();
+}
+
+export function perfilDesdeQuery(qs) {
+  const sp = new URLSearchParams(qs);
+  if (![...sp.keys()].length) return null;
+  const perfil = { ...PERFIL_DEFAULT };
+  for (const [c, val] of sp) {
+    const k = INVERSA[c];
+    if (!k) continue;
+    const def = PERFIL_DEFAULT[k];
+    if (Array.isArray(def)) perfil[k] = val ? val.split(",") : [];
+    else if (typeof def === "boolean") perfil[k] = val === "1" || val === "true";
+    else if (typeof def === "number") perfil[k] = Number(val) || def;
+    else perfil[k] = val;
+  }
+  let pesos = null;
+  if (sp.get("w")) {
+    const w = sp.get("w").split(",").map(Number);
+    pesos = Object.fromEntries(estado.params.criterios.map((x, i) => [x.id, isFinite(w[i]) ? w[i] : x.peso]));
+  }
+  return { perfil, pesos };
+}
+
+export function urlCompartir() {
+  return `${location.origin}${location.pathname}#/asesor?${perfilAQuery(estado.perfil, estado.pesos)}`;
+}
+
+/* ---------- Aviso breve (toast) ---------- */
+export function aviso(texto) {
+  let t = document.getElementById("aviso");
+  if (!t) { t = document.createElement("div"); t.id = "aviso"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+  t.textContent = texto; t.classList.add("ver");
+  clearTimeout(aviso._t); aviso._t = setTimeout(() => t.classList.remove("ver"), 2400);
+}
+
+export { kmAnio, formatoArs, formatoUsd };
