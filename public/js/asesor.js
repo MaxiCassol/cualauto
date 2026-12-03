@@ -62,7 +62,12 @@ export function vistaAsesor(opciones = {}) {
         <div class="pregunta">
           <span class="titulo">¿Dónde lo vas a patentar?</span>
           <div class="opciones">${jur}</div>
-          <p class="ayuda">En CABA los híbridos y enchufables no pagan patente los dos primeros años y los eléctricos, ninguno de los cinco.</p>
+          <p class="ayuda">En CABA los híbridos y enchufables no pagan patente los dos primeros años y los eléctricos, ninguno de los cinco. En el resto usamos una alícuota aproximada.</p>
+          <details class="detalle-suave" ${p.alicuota_patente != null ? "open" : ""}><summary>Conozco mi alícuota de patente</summary>
+            <div class="fila" style="margin-top:8px"><div><label for="alicuota" class="suave" style="font-size:14px">Porcentaje anual sobre el valor del auto</label>
+            <input type="number" id="alicuota" name="alicuota_pct" min="0" max="10" step="0.1" placeholder="${(P.patente.jurisdicciones.find(j => j.id === p.jurisdiccion)?.alicuota_anual * 100 || 2).toFixed(1)}" value="${p.alicuota_patente != null ? (p.alicuota_patente * 100).toFixed(1) : ""}"></div>
+            <p class="ayuda" style="align-self:end">Figura en la boleta como alícuota o se calcula dividiendo lo que pagás por año por el valor fiscal. Dejalo vacío para usar la de tu provincia.</p></div>
+          </details>
         </div>
       </fieldset>
 
@@ -137,6 +142,7 @@ export function vistaAsesor(opciones = {}) {
     if (t.name === "carga_casa") document.getElementById("cargaExtra").hidden = t.value !== "1";
     if (t.name === "condicion") document.getElementById("usadoExtra").hidden = t.value !== "usado";
     if (t.name === "uso") document.getElementById("usoSec").hidden = t.value === "indistinto";
+    if (t.name === "jurisdiccion") document.getElementById("alicuota").placeholder = ((P.patente.jurisdicciones.find(j => j.id === t.value)?.alicuota_anual || 0.02) * 100).toFixed(1);
     if (t.name === "caracter") { const marcados = form.querySelectorAll('[name="caracter"]:checked'); if (marcados.length > 3) t.checked = false; }
     document.getElementById("kmAnio").textContent = n(kmAnio(leerPerfil(form)));
   });
@@ -185,11 +191,13 @@ export function leerPerfil(form) {
     viajes_largos_km_anio: Number(d.get("viajes_largos_km_anio")),
     carga_casa: d.get("carga_casa") === "1", solar: !!d.get("solar"), tarifa_id: d.get("tarifa_id"),
     jurisdiccion: d.get("jurisdiccion"), plazas: Number(d.get("plazas")), uso: d.get("uso"),
+    alicuota_patente: d.get("alicuota_pct") !== "" && isFinite(Number(d.get("alicuota_pct"))) ? Number(d.get("alicuota_pct")) / 100 : undefined,
     uso_secundario: d.get("uso_secundario") === d.get("uso") ? "indistinto" : (d.get("uso_secundario") || "indistinto"),
     condicion: d.get("condicion"), anios_uso: Number(d.get("anios_uso")) || 2,
     tecnologias: d.getAll("tecnologias"),
     momento: d.get("momento") || "", imagen: Number(d.get("imagen")) || 2, tamano: Number(d.get("tamano")) || 0,
-    caracter: d.getAll("caracter").slice(0, 3)
+    caracter: d.getAll("caracter").slice(0, 3),
+    auto_actual: estado.perfil.auto_actual || null
   };
 }
 

@@ -30,7 +30,7 @@
     "solar_reduccion": 0.7
   },
   "patente": {
-    "nota": "Alícuota anual sobre la valuación y esquema de beneficios para electrificados. Verificar cada año en la agencia de recaudación de la jurisdicción.",
+    "nota": "Alícuota anual aproximada sobre la valuación del auto. Las provincias usan escalas progresivas y las valuaciones fiscales no coinciden con el precio de lista: tomá estos valores como orden de magnitud y, si conocés tu alícuota, cargala en el asesor.",
     "jurisdicciones": [
       {
         "id": "caba",
@@ -63,15 +63,36 @@
       },
       {
         "id": "pba",
-        "nombre": "Provincia de Buenos Aires",
-        "alicuota_anual": 0.03,
+        "nombre": "Buenos Aires",
+        "alicuota_anual": 0.032,
         "beneficio": {},
-        "fuente": "ARBA. Verificar si existe beneficio vigente para electrificados."
+        "fuente": "ARBA, escala progresiva (aprox. 3 a 4,5 %). Verificar beneficios vigentes para electrificados."
+      },
+      {
+        "id": "cordoba",
+        "nombre": "Córdoba",
+        "alicuota_anual": 0.016,
+        "beneficio": {},
+        "fuente": "Rentas Córdoba (aprox. 1,5 a 2 %). Algunos municipios cobran un adicional."
+      },
+      {
+        "id": "santafe",
+        "nombre": "Santa Fe",
+        "alicuota_anual": 0.017,
+        "beneficio": {},
+        "fuente": "API Santa Fe (aprox. 1,5 a 2 %)."
+      },
+      {
+        "id": "mendoza",
+        "nombre": "Mendoza",
+        "alicuota_anual": 0.015,
+        "beneficio": {},
+        "fuente": "ATM Mendoza (aprox. 1,5 %)."
       },
       {
         "id": "otra",
         "nombre": "Otra provincia",
-        "alicuota_anual": 0.028,
+        "alicuota_anual": 0.02,
         "beneficio": {},
         "fuente": "Promedio orientativo. Cargá la alícuota de tu provincia."
       }

@@ -30,7 +30,7 @@ const data = {
   fuente: Object.keys(precios).length ? "infoauto" : "referencia", construido: new Date().toISOString()
 };
 
-const ORDEN = ["public/ilustraciones.js", "shared/costos.js", "shared/recomendador.js",
+const ORDEN = ["public/ilustraciones.js", "shared/costos.js", "shared/recomendador.js", "shared/financiacion.js",
   "public/js/base.js", "public/js/inicio.js", "public/js/asesor.js", "public/js/resultados.js",
   "public/js/catalogo.js", "public/js/ficha.js", "public/js/comparar.js", "public/js/metodo.js", "public/app.js"];
 const js = ORDEN.map(f => `/* ---- ${f} ---- */\n` + sinModulos(readFileSync(f, "utf8"))).join("\n");

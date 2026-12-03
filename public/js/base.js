@@ -8,7 +8,8 @@ export const app = document.getElementById("app");
 export const PERFIL_DEFAULT = {
   presupuesto_usd: 30000, km_dia: 90, dias_semana: 5, viajes_largos_km_anio: 2000, plazas: 5, uso: "indistinto",
   uso_secundario: "indistinto", carga_casa: true, solar: false, tarifa_id: "categoria_alta", jurisdiccion: "caba",
-  condicion: "0km", anios_uso: 2, tecnologias: [], imagen: 2, tamano: 0, momento: "", caracter: []
+  condicion: "0km", anios_uso: 2, tecnologias: [], imagen: 2, tamano: 0, momento: "", caracter: [], alicuota_patente: undefined,
+  auto_actual: null
 };
 
 export const estado = {
@@ -71,7 +72,7 @@ export function actualizarPillComparar(latir = false) {
 
 /* ---------- Perfil ↔ URL (para compartir resultados) ---------- */
 const CLAVES = { presupuesto_usd: "b", km_dia: "km", dias_semana: "d", viajes_largos_km_anio: "v", plazas: "pl", uso: "u", uso_secundario: "u2",
-  carga_casa: "c", solar: "s", tarifa_id: "t", jurisdiccion: "j", condicion: "cond", anios_uso: "au", tecnologias: "tec", imagen: "i", tamano: "ta", momento: "m", caracter: "ch" };
+  carga_casa: "c", solar: "s", tarifa_id: "t", jurisdiccion: "j", condicion: "cond", anios_uso: "au", tecnologias: "tec", imagen: "i", tamano: "ta", momento: "m", caracter: "ch", alicuota_patente: "ap" };
 const INVERSA = Object.fromEntries(Object.entries(CLAVES).map(([k, v]) => [v, k]));
 
 export function perfilAQuery(perfil, pesos) {
@@ -102,6 +103,7 @@ export function perfilDesdeQuery(qs) {
     if (Array.isArray(def)) perfil[k] = val ? val.split(",") : [];
     else if (typeof def === "boolean") perfil[k] = val === "1" || val === "true";
     else if (typeof def === "number") perfil[k] = Number(val) || def;
+    else if (k === "alicuota_patente") perfil[k] = isFinite(Number(val)) ? Number(val) : undefined;
     else perfil[k] = val;
   }
   let pesos = null;

@@ -1,6 +1,8 @@
 // Ficha de un modelo: datos, foto, costo año por año y precio como usado.
 import { app, estado, esc, q, usd, chip, nombre, formatoArs, formatoUsd, imagenAuto, creditoFoto, toggleComparar } from "./base.js";
 import { calcularCosto, precioUsadoArs } from "/shared/costos.js";
+import { simularFinanciacion } from "/shared/financiacion.js";
+import { leer, guardar } from "./base.js";
 
 export function vistaFicha(id) {
   const v = estado.vehiculos.find(x => x.id === id);
@@ -12,6 +14,7 @@ export function vistaFicha(id) {
   const enComp = estado.comparar.includes(v.id);
   const filas = c.filas.map(f => `<tr><td>Año ${f.anio}</td><td>${formatoArs(f.energia)}</td><td>${formatoArs(f.patente)}${f.patente_proporcion < 1 ? ` <small class="suave">(${Math.round(f.patente_proporcion * 100)} %)</small>` : ""}</td><td>${formatoArs(f.seguro)}</td><td>${formatoArs(f.mantenimiento)}</td><td>${formatoArs(f.depreciacion)}</td><td>${formatoArs(f.valor_fin)}</td></tr>`).join("");
   const T = c.totales;
+  const fin = { anticipoPct: 30, meses: 36, tnaPct: 60, inflacionPct: 30, ...(leer("fin") || {}) };
 
   // Cada dato con su referencia: frente al segmento y frente a tu presupuesto. Un número solo no le dice nada a quien no sabe de autos.
   const pares = estado.vehiculos.filter(x => x.segmento === v.segmento && x.id !== v.id);
@@ -62,6 +65,20 @@ export function vistaFicha(id) {
       </table></div>
     </section>
 
+    <section class="bloque" id="financiacion">
+      <h2>Si lo financiás</h2>
+      <p class="suave">Cuota estimada con sistema francés y qué significa esa cuota frente a la inflación que esperás. Las tasas reales las vas a conocer en la concesionaria o en tu banco; acá ves cómo cambia la cuenta.</p>
+      <div class="tarjeta">
+        <form class="fin" id="formFin">
+          <div><label for="fin-ant">Anticipo</label><input type="range" id="fin-ant" name="anticipoPct" min="0" max="80" step="5" value="${fin.anticipoPct}"><output>${fin.anticipoPct} %</output></div>
+          <div><label for="fin-meses">Plazo</label><select id="fin-meses" name="meses">${[12, 18, 24, 36, 48, 60].map(m => `<option ${fin.meses === m ? "selected" : ""}>${m}</option>`).join("")}</select><output>meses</output></div>
+          <div><label for="fin-tna">Tasa nominal anual (TNA)</label><input type="number" id="fin-tna" name="tnaPct" min="0" max="300" step="1" value="${fin.tnaPct}"><output>%</output></div>
+          <div><label for="fin-inf">Inflación anual que esperás</label><input type="number" id="fin-inf" name="inflacionPct" min="0" max="300" step="1" value="${fin.inflacionPct}"><output>%</output></div>
+        </form>
+        <div id="finRes"></div>
+      </div>
+    </section>
+
     <section class="bloque">
       <h2>Si lo comprás usado</h2>
       <p class="suave">${usados[0].fuente === "infoauto" ? "Precios de InfoAuto por año." : "Estimación con la curva de depreciación del modelo; con InfoAuto se reemplazan por los precios reales por año."}</p>
@@ -73,4 +90,26 @@ export function vistaFicha(id) {
       <a class="boton secundario" href="#/comparar">Ver comparación (${estado.comparar.length})</a>
     </div>`;
   q("#btnComp").addEventListener("click", () => { toggleComparar(v.id); vistaFicha(id); });
+
+  const formFin = q("#formFin");
+  const pintarFin = () => {
+    const d = new FormData(formFin);
+    const cfg = { anticipoPct: Number(d.get("anticipoPct")), meses: Number(d.get("meses")), tnaPct: Number(d.get("tnaPct")), inflacionPct: Number(d.get("inflacionPct")) };
+    guardar("fin", cfg);
+    formFin.querySelector("#fin-ant").nextElementSibling.value = cfg.anticipoPct + " %";
+    const r = simularFinanciacion({ precio: c0.precio.ars, ...cfg });
+    q("#finRes").innerHTML = `
+      <div class="fin-res">
+        <div><small>Anticipo</small><b>${formatoArs(r.anticipo)}</b><small>${formatoUsd(usd(r.anticipo))}</small></div>
+        <div><small>Cuota mensual</small><b>${formatoArs(r.cuota)}</b><small>× ${cfg.meses} meses</small></div>
+        <div><small>Total pagado</small><b>${formatoArs(r.total)}</b><small>${formatoArs(r.interes)} de interés</small></div>
+        <div><small>Las cuotas valen hoy</small><b>${formatoArs(r.valor_hoy)}</b><small>descontadas por la inflación que esperás</small></div>
+      </div>
+      <p class="veredicto ${r.conviene_financiar ? "" : "no"}">${r.conviene_financiar
+        ? `Con ${cfg.tnaPct} % de tasa y ${cfg.inflacionPct} % de inflación, la tasa real es negativa (${r.tasa_real} % anual): financiar te sale más barato que pagar contado, unos ${formatoArs(r.ahorro_real)} de hoy. Si tenés el efectivo, conviene invertirlo y pagar la cuota.`
+        : `Con ${cfg.tnaPct} % de tasa y ${cfg.inflacionPct} % de inflación, la tasa real es positiva (${r.tasa_real} % anual): el crédito te cuesta unos ${formatoArs(-r.ahorro_real)} de hoy más que el contado. Tiene sentido sólo si no llegás al precio total o si la cuota te ordena.`}</p>
+      <p class="suave" style="font-size:13px;margin:10px 0 0">No incluye gastos de otorgamiento, seguro del crédito ni prenda, que suman entre 3 y 8 % del capital. Preguntalos: el costo financiero total (CFT) es el número que importa.</p>`;
+  };
+  formFin.addEventListener("input", pintarFin);
+  pintarFin();
 }

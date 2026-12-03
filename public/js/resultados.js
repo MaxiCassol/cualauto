@@ -1,6 +1,8 @@
 // Resultados del asesor: barra de resumen, tecnología, costos, ranking y checklist.
 import { estado, esc, n, usd, chip, nombre, leer, guardar, kmAnio, formatoArs, formatoUsd, imagenAuto, toggleComparar, urlCompartir, aviso, textoActualizacion } from "./base.js";
 import { lecturaBrecha, filtrar } from "/shared/recomendador.js";
+import { calcularCosto, precioArs, curvaDepreciacion } from "/shared/costos.js";
+import { mesesRecupero, valorPermuta } from "/shared/financiacion.js";
 import { calcular, editarPerfil, reiniciarPerfil } from "./asesor.js";
 
 export function pintarResultados({ animar = false } = {}) {
@@ -56,10 +58,21 @@ export function pintarResultados({ animar = false } = {}) {
     const c = porTec[t].costo.totales; const v = porTec[t].vehiculo;
     const ahorro = ref && ref.vehiculo.id !== v.id ? Math.round((1 - c[clave] / ref.costo.totales[clave]) * 100) : null;
     const seg = (num, cls) => `<i class="${cls}" style="--w:${(num / max) * 100}%" title="${cls}"></i>`;
+    // En cuántos meses el ahorro de uso paga la diferencia de precio frente al naftero de referencia.
+    let recupero = "";
+    if (ref && ref.vehiculo.id !== v.id) {
+      const m = mesesRecupero({ precioA: ref.costo.precio.ars, costoUsoAnualA: ref.costo.totales.costo_uso / 5, precioB: porTec[t].costo.precio.ars, costoUsoAnualB: c.costo_uso / 5 });
+      const dif = porTec[t].costo.precio.ars - ref.costo.precio.ars;
+      if (m === 0) recupero = `Cuesta ${formatoUsd(usd(-dif))} menos que el ${esc(nombre(ref.vehiculo))} y además gasta menos.`;
+      else if (m == null) recupero = `No ahorra en el uso frente al ${esc(nombre(ref.vehiculo))}.`;
+      else if (m <= 60) recupero = `Cuesta ${formatoUsd(usd(dif))} más que el ${esc(nombre(ref.vehiculo))}: la diferencia se recupera en <b>${m} meses</b> con lo que ahorrás por mes.`;
+      else recupero = `Cuesta ${formatoUsd(usd(dif))} más que el ${esc(nombre(ref.vehiculo))}: con tu uso, la diferencia tardaría ${Math.round(m / 12)} años en recuperarse.`;
+    }
     return `<div class="costo-fila" data-tec="${t}">
       <div>${chip(t)} <span class="modelo">${esc(nombre(v))}</span></div>
       <div class="barra">${seg(c.energia, "c-energia")}${seg(c.patente, "c-patente")}${estado.incluirTodo ? seg(c.seguro, "c-seguro") + seg(c.mantenimiento, "c-mant") + seg(c.depreciacion, "c-dep") : ""}</div>
       <div class="monto">${formatoArs(c[clave])}${ahorro != null ? `<small class="suave"> ${ahorro >= 0 ? "−" : "+"}${Math.abs(ahorro)} %</small>` : ""}</div>
+      ${recupero ? `<p class="recupero">${recupero}</p>` : ""}
     </div>`;
   }).join("");
 
@@ -149,8 +162,14 @@ export function pintarResultados({ animar = false } = {}) {
       ${ranking.length > 10 ? `<p class="suave">Hay ${ranking.length - 10} modelos más que entran en tu presupuesto. Los ves en el <a href="#/catalogo">catálogo</a>.</p>` : ""}
     </section>
 
-    <section class="bloque etapa" style="--e:3">
-      <h2>4. Lo que la web no puede decidir por vos</h2>
+    <section class="bloque etapa" style="--e:3" id="permuta">
+      <h2>4. ¿Y tu auto actual?</h2>
+      <p class="suave">Si tenés un auto hoy, estimamos cuánto vale como parte de pago y cuánto cambia tu gasto mensual al cambiarlo.</p>
+      ${htmlPermuta(ranking)}
+    </section>
+
+    <section class="bloque etapa" style="--e:4">
+      <h2>5. Lo que la web no puede decidir por vos</h2>
       <p class="suave">Lo que sigue se resuelve en la concesionaria. Anotá acá lo que te digan de los primeros tres: el precio de lista casi nunca es el precio final.</p>
       <div class="tarjeta tabla-scroll">
         <table class="cotiz"><thead><tr><th>Modelo</th><th>Contado</th><th>Financiado</th><th>Entrega</th><th>Notas</th></tr></thead><tbody>${cotHtml}</tbody></table>
@@ -170,6 +189,7 @@ export function pintarResultados({ animar = false } = {}) {
   if (!animar) transicionar(cont, previos);
 
   enlazarResumen(cont);
+  enlazarPermuta(cont);
   cont.querySelector("#incluirTodo").addEventListener("change", (e) => { estado.incluirTodo = e.target.checked; const y = window.scrollY; pintarResultados(); window.scrollTo({ top: y }); });
   cont.querySelector("#pesos").addEventListener("input", (e) => {
     const t = e.target; if (t.type !== "range") return;
@@ -221,6 +241,65 @@ function sugerenciasVacio(p) {
     if (salidas.length >= 3) break;
   }
   return salidas;
+}
+
+/* ---------- Tu auto actual: valor de permuta y diferencia mensual ---------- */
+function htmlPermuta(ranking) {
+  const a = estado.perfil.auto_actual || {};
+  const anioHoy = new Date().getFullYear();
+  const marcas = [...new Set(estado.vehiculos.map(v => v.marca))].sort();
+  const opciones = marcas.map(m => `<optgroup label="${esc(m)}">${estado.vehiculos.filter(v => v.marca === m).map(v => `<option value="${v.id}" ${a.id === v.id ? "selected" : ""}>${esc(v.modelo)} ${esc(v.version)}</option>`).join("")}</optgroup>`).join("");
+  const form = `
+    <form class="tarjeta permuta-form" id="formPermuta">
+      <div class="fila">
+        <div><label class="suave" for="pa-id">Modelo</label><select id="pa-id" name="id"><option value="">No tengo auto / no está en la lista</option>${opciones}</select></div>
+        <div><label class="suave" for="pa-anio">Año</label><select id="pa-anio" name="anio">${Array.from({ length: 16 }, (_, i) => anioHoy - i).map(y => `<option ${Number(a.anio || anioHoy - 4) === y ? "selected" : ""}>${y}</option>`).join("")}</select></div>
+        <div><label class="suave" for="pa-km">Kilómetros</label><input id="pa-km" name="km" type="number" inputmode="numeric" min="0" step="1000" value="${a.km ?? 60000}"></div>
+        <div id="pa-manual" ${a.id ? "hidden" : ""}><label class="suave" for="pa-valor">Lo que creés que vale (USD)</label><input id="pa-valor" name="valor_usd" type="number" inputmode="numeric" min="0" step="500" value="${a.valor_usd ?? ""}" placeholder="opcional"></div>
+      </div>
+      <div class="fila" style="margin-top:10px"><button class="boton chico" type="submit">Calcular</button>${a.id || a.valor_usd ? `<button class="boton chico secundario" type="button" id="pa-quitar">Quitar</button>` : ""}</div>
+    </form>`;
+  if (!a.id && !a.valor_usd) return form;
+
+  const P = estado.params, perfil = estado.perfil;
+  let valorUsd, valorArs, costoActualMes = null, nombreActual, detalle = "";
+  if (a.id) {
+    const v = estado.vehiculos.find(x => x.id === a.id);
+    const anios = Math.max(0, anioHoy - Number(a.anio));
+    const val = valorPermuta({ precio0km: precioArs(v, P, estado.precios).ars, curva: curvaDepreciacion(v, P), anios, km: Number(a.km) || 0 });
+    valorArs = val.particular; valorUsd = usd(val.particular); nombreActual = `${nombre(v)} ${a.anio}`;
+    const costoActual = calcularCosto(v, { ...perfil, condicion: "usado", anios_uso: Math.min(4, Math.max(1, anios)) }, P, estado.precios);
+    costoActualMes = costoActual.totales.por_mes;
+    detalle = `Entre particulares vale unos <b>${formatoUsd(valorUsd)}</b> (${formatoArs(valorArs)}); una concesionaria lo toma alrededor de <b>${formatoUsd(usd(val.agencia))}</b>.${val.ajuste_km ? ` Los km ${val.ajuste_km < 0 ? "le restan" : "le suman"} un ${Math.abs(val.ajuste_km)} %.` : ""} Tenerlo te cuesta hoy unos <b>${formatoArs(costoActualMes)}/mes</b> con todo incluido${anios > 5 ? " (en autos de más de 5 años la estimación es más gruesa)" : ""}.`;
+  } else {
+    valorUsd = Number(a.valor_usd); valorArs = valorUsd * P.tipo_cambio_ars_usd; nombreActual = "tu auto";
+    detalle = `Tomamos los <b>${formatoUsd(valorUsd)}</b> que indicaste como valor de entrega.`;
+  }
+  const filas = ranking.slice(0, 3).map(r => {
+    const dif = r.costo.precio.ars - valorArs;
+    const difMes = costoActualMes != null ? r.costo.totales.por_mes - costoActualMes : null;
+    return `<tr><td>${esc(nombre(r.vehiculo))}</td><td>${formatoUsd(usd(r.costo.precio.ars))}</td><td><b>${dif > 0 ? formatoUsd(usd(dif)) : "nada: te sobra " + formatoUsd(usd(-dif))}</b><br><small class="suave">${formatoArs(Math.max(0, dif))}</small></td>
+      <td>${difMes == null ? "—" : difMes > 0 ? `<span class="regular">+ ${formatoArs(difMes)}/mes</span>` : `<span class="bien">ahorrás ${formatoArs(-difMes)}/mes</span>`}</td></tr>`;
+  }).join("");
+  return form + `
+    <div class="tarjeta" style="margin-top:12px">
+      <p>${detalle}</p>
+      <div class="tabla-scroll"><table class="tabla permuta-tabla"><thead><tr><th>Para pasar a</th><th>Precio</th><th>Te falta poner</th><th>Tu gasto mensual cambia</th></tr></thead><tbody>${filas}</tbody></table></div>
+      <p class="suave" style="font-size:13px;margin:10px 0 0">El gasto mensual incluye energía, patente, seguro, mantenimiento y pérdida de valor de cada auto, con tu uso. Un auto nuevo pierde más valor por año que uno usado: por eso cambiar casi siempre cuesta más por mes, y la pregunta es cuánto.</p>
+    </div>`;
+}
+function enlazarPermuta(cont) {
+  const f = cont.querySelector("#formPermuta"); if (!f) return;
+  f.querySelector("#pa-id").addEventListener("change", (e) => { f.querySelector("#pa-manual").hidden = !!e.target.value; });
+  f.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const d = new FormData(f);
+    const id = d.get("id");
+    estado.perfil.auto_actual = id ? { id, anio: Number(d.get("anio")), km: Number(d.get("km")) || 0 } : (d.get("valor_usd") ? { valor_usd: Number(d.get("valor_usd")) } : null);
+    guardar("perfil", estado.perfil);
+    const y = window.scrollY; pintarResultados(); window.scrollTo({ top: y });
+  });
+  f.querySelector("#pa-quitar")?.addEventListener("click", () => { estado.perfil.auto_actual = null; guardar("perfil", estado.perfil); const y = window.scrollY; pintarResultados(); window.scrollTo({ top: y }); });
 }
 
 function enlazarResumen(cont) {

@@ -456,3 +456,23 @@ h1, .slide-tit { font-weight: 800; letter-spacing: -0.025em; }
   :root:not([data-theme="light"]) .chip { color: #0F1613; }
   :root:not([data-theme="light"]) .chip.diesel, :root:not([data-theme="light"]) .chip.bev, :root:not([data-theme="light"]) .chip.phev { color: #fff; }
 }
+
+/* ===== Recupero, permuta y financiación ===== */
+.costo-fila { grid-template-rows: auto auto; }
+.costo-fila .recupero { grid-column: 1 / -1; margin: 0 0 6px; font-size: 13.5px; color: var(--tinta-suave); }
+.costo-fila .recupero b { color: var(--acento-tinta); }
+.detalle-suave { border: 0; background: transparent; padding: 0; margin: 10px 0 0; }
+.detalle-suave summary { font-weight: 500; font-size: 14px; color: var(--acento-tinta); }
+.permuta-form label { display: block; font-size: 13px; margin-bottom: 4px; }
+.permuta-tabla th, .permuta-tabla td { text-align: left; }
+.bien { color: var(--acento-tinta); font-weight: 600; } .regular { color: var(--ambar); font-weight: 600; }
+.fin { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 16px; margin-bottom: 14px; }
+.fin label { display: block; font-size: 13px; color: var(--tinta-suave); margin-bottom: 4px; }
+.fin output { display: block; font-weight: 600; font-variant-numeric: tabular-nums; }
+.fin-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.fin-res div { background: var(--fondo); border-radius: 8px; padding: 10px 12px; }
+.fin-res small { display: block; color: var(--tinta-suave); font-size: 13px; }
+.fin-res b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.veredicto { margin: 14px 0 0; padding: 12px 14px; border-radius: 8px; background: var(--acento-suave); color: var(--acento-tinta); }
+.veredicto.no { background: var(--ambar-suave); color: var(--ambar); }
+.permuta-form .fila .boton { flex: 0 1 auto; }
