@@ -5,6 +5,25 @@ import { calcularCosto, precioArs, curvaDepreciacion } from "/shared/costos.js";
 import { mesesRecupero, valorPermuta } from "/shared/financiacion.js";
 import { calcular, editarPerfil, reiniciarPerfil } from "./asesor.js";
 
+// Órdenes alternativos para la lista: la recomendación sigue siendo la nota, pero se puede mirar por lo que a cada uno le importa.
+const ordDesc = (f) => (a, b) => (f(b) ?? -1) - (f(a) ?? -1);
+const ordAsc = (f) => (a, b) => (f(a) ?? 1e18) - (f(b) ?? 1e18);
+const ORDENES = {
+  puntaje: { nombre: "Recomendación (tu nota)", cmp: ordDesc(r => r.puntaje), fmt: r => r.puntaje.toFixed(2) },
+  precio: { nombre: "Precio, de menor a mayor", cmp: ordAsc(r => r.costo.precio.ars), fmt: r => formatoUsd(usd(r.costo.precio.ars)) },
+  costo: { nombre: "Costo de uso a 5 años", cmp: ordAsc(r => r.costo.totales.costo_uso), fmt: r => formatoArs(r.costo.totales.costo_uso) },
+  mes: { nombre: "Todo incluido por mes", cmp: ordAsc(r => r.costo.totales.por_mes), fmt: r => formatoArs(r.costo.totales.por_mes) + "/mes" },
+  baul: { nombre: "Baúl más grande", cmp: ordDesc(r => r.vehiculo.baul_l), fmt: r => r.vehiculo.baul_l ? r.vehiculo.baul_l + " L" : "s/d" },
+  potencia: { nombre: "Más potencia", cmp: ordDesc(r => r.vehiculo.potencia_cv), fmt: r => r.vehiculo.potencia_cv ? r.vehiculo.potencia_cv + " CV" : "s/d" },
+  autonomia: { nombre: "Más autonomía total", cmp: ordDesc(r => r.vehiculo.consumo?.autonomia_total_km), fmt: r => r.vehiculo.consumo?.autonomia_total_km ? r.vehiculo.consumo.autonomia_total_km + " km" : "s/d" },
+  electrica: { nombre: "Más autonomía eléctrica", cmp: ordDesc(r => r.vehiculo.consumo?.autonomia_electrica_km), fmt: r => r.vehiculo.consumo?.autonomia_electrica_km ? r.vehiculo.consumo.autonomia_electrica_km + " km" : "sin modo eléctrico" },
+  eficiencia: { nombre: "Eficiencia (costo por km)", cmp: ordDesc(r => r.puntajes.eficiencia), fmt: r => r.puntajes.eficiencia.toFixed(1) + " / 10" },
+  seguridad: { nombre: "Seguridad (Latin NCAP)", cmp: ordDesc(r => r.vehiculo.seguridad_ncap), fmt: r => r.vehiculo.seguridad_ncap != null ? r.vehiculo.seguridad_ncap + " ★" : "sin ensayo" },
+  equipamiento: { nombre: "Equipamiento", cmp: ordDesc(r => r.puntajes.equipamiento), fmt: r => r.puntajes.equipamiento.toFixed(1) + " / 10" },
+  respaldo: { nombre: "Marca y respaldo", cmp: ordDesc(r => r.puntajes.respaldo), fmt: r => r.puntajes.respaldo.toFixed(1) + " / 10" },
+  plazas: { nombre: "Más plazas", cmp: ordDesc(r => r.vehiculo.plazas), fmt: r => r.vehiculo.plazas + " plazas" }
+};
+
 export function pintarResultados({ animar = false } = {}) {
   const { tecnologias, ranking, criterios, brecha } = estado.resultados;
   const P = estado.params, p = estado.perfil;
@@ -93,7 +112,11 @@ export function pintarResultados({ animar = false } = {}) {
   // 5. Ranking
   const primero = ranking[0];
   const sumaPesos = criterios.reduce((a, c) => a + c.peso, 0) || 1;
-  const rankHtml = ranking.slice(0, 10).map((r, i) => {
+  const ordenKey = ORDENES[estado.orden] ? estado.orden : "puntaje";
+  const lista = ordenKey === "puntaje" ? ranking.slice(0, 10) : [...ranking].sort(ORDENES[ordenKey].cmp).slice(0, 10);
+  const selOrden = `<label class="ordenar">Ordenar por <select id="ordenar">${Object.entries(ORDENES).map(([k, o]) => `<option value="${k}" ${k === ordenKey ? "selected" : ""}>${o.nombre}</option>`).join("")}</select></label>`;
+  const rankHtml = lista.map((r, idx) => {
+    const i = r.puesto - 1;
     const v = r.vehiculo, c = r.costo;
     const enComp = estado.comparar.includes(v.id);
     const variacion = variacionDesdeVisita(v.id, c.precio.ars);
@@ -109,11 +132,12 @@ export function pintarResultados({ animar = false } = {}) {
       const pierde = difs.filter(d => d.d < -0.05).slice(0, 2).map(d => d.x.nombre.toLowerCase()), gana = difs.filter(d => d.d > 0.05).slice(-2).map(d => d.x.nombre.toLowerCase());
       return `Queda ${r.diferencia_con_primero.toFixed(2)} puntos abajo del ${esc(nombre(primero.vehiculo))}${pierde.length ? `, sobre todo por ${pierde.join(" y ")}` : ""}${gana.length ? `; le gana en ${gana.join(" y ")}` : ""}.`;
     })();
-    return `<article class="rank" style="--i:${i}" data-id="${v.id}">
-      <div class="n">${r.puesto}</div>
+    return `<article class="rank" style="--i:${idx}" data-id="${v.id}">
+      <div class="n">${ordenKey === "puntaje" ? r.puesto : idx + 1}${ordenKey !== "puntaje" ? `<small title="Puesto en la recomendación">#${r.puesto}</small>` : ""}</div>
       <div>
         <a class="rank-img" href="#/modelo/${v.id}" tabindex="-1" aria-hidden="true">${imagenAuto(v, "mini")}</a>
         <div class="cab"><h3><a href="#/modelo/${v.id}">${esc(nombre(v))}</a></h3><span class="suave">${esc(v.version)}</span> ${chip(v.tecnologia)} <span class="puntaje" style="margin-left:auto" data-v="${r.puntaje}">${r.puntaje.toFixed(2)}</span></div>
+        ${ordenKey !== "puntaje" ? `<p class="dato-orden">${ORDENES[ordenKey].nombre}: <b>${ORDENES[ordenKey].fmt(r)}</b></p>` : ""}
         <div class="datos">
           <span>${c.precio.fuente === "infoauto" ? "Lista" : "Precio ref."} <b>${formatoUsd(usd(c.precio.ars))}</b> · <b>${formatoArs(c.precio.ars)}</b></span>
           <span>Costo de uso 5 años <b>${formatoArs(c.totales.costo_uso)}</b></span>
@@ -179,6 +203,7 @@ export function pintarResultados({ animar = false } = {}) {
       </div>
       <p style="margin-top:22px"><b>${esc(lecturaBrecha(ranking))}</b> <span class="suave">Entre el primero y el último de la lista hay ${brecha.toFixed(2)} puntos.</span></p>
       ${franja}
+      <div class="ranking-cab">${selOrden}<span class="suave">${ordenKey === "puntaje" ? "El número es el puesto con tus pesos." : "Los 10 mejores en ese dato entre todos los que entran en tu presupuesto; el # chico es su puesto en la recomendación."}</span></div>
       <div class="ranking">${rankHtml}</div>
       ${ranking.length > 10 ? `<p class="suave">Hay ${ranking.length - 10} modelos más que entran en tu presupuesto. Los ves en el <a href="#/catalogo">catálogo</a>.</p>` : ""}
     </section>
@@ -211,6 +236,7 @@ export function pintarResultados({ animar = false } = {}) {
 
   enlazarResumen(cont);
   enlazarPermuta(cont);
+  cont.querySelector("#ordenar")?.addEventListener("change", (e) => { estado.orden = e.target.value; const y = window.scrollY; pintarResultados(); window.scrollTo({ top: y }); });
   cont.querySelector("#incluirTodo").addEventListener("change", (e) => { estado.incluirTodo = e.target.checked; const y = window.scrollY; pintarResultados(); window.scrollTo({ top: y }); });
   cont.querySelector("#pesos").addEventListener("input", (e) => {
     const t = e.target; if (t.type !== "range") return;

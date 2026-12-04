@@ -322,6 +322,12 @@
       "descripcion": "Precio frente a tu presupuesto y al resto de las opciones."
     },
     {
+      "id": "tecnologia",
+      "nombre": "Tecnología para tu uso",
+      "peso": 15,
+      "descripcion": "Qué tan bien encaja la tecnología del auto (nafta, híbrido, enchufable, eléctrico) con tus km, tu posibilidad de cargar y tu provincia. Es la nota del paso 1 aplicada a cada modelo."
+    },
+    {
       "id": "respaldo",
       "nombre": "Marca, red y garantía",
       "peso": 15,
@@ -330,7 +336,7 @@
     {
       "id": "eficiencia",
       "nombre": "Autonomía y eficiencia",
-      "peso": 15,
+      "peso": 10,
       "descripcion": "Consumo de combustible o energía y autonomía real."
     },
     {
@@ -354,7 +360,7 @@
     {
       "id": "afinidad",
       "nombre": "Cómo va con vos",
-      "peso": 20,
+      "peso": 15,
       "descripcion": "Qué tanto coincide con la imagen, el tamaño y el carácter que elegiste. Ponelo en 0 para un ranking puramente racional."
     },
     {

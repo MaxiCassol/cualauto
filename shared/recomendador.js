@@ -135,6 +135,8 @@ export function rankear(vehiculos, perfil, params, pesos, precios = {}) {
   const minKm = Math.min(...base.map(b => b.costoKm));
   const maxKm = Math.max(...base.map(b => b.costoKm));
   const minP = Math.min(...base.map(b => b.precio));
+  // Tecnología: la nota del paso 1 (recomendarTecnologia) aplicada al auto, así el ranking no contradice la recomendación.
+  const notaTec = Object.fromEntries(recomendarTecnologia(perfil).map(t => [t.id, t.puntos]));
 
   const ranking = base.map(({ v, costo, precio, costoKm }) => {
     const puntajes = {};
@@ -144,6 +146,7 @@ export function rankear(vehiculos, perfil, params, pesos, precios = {}) {
     precioScore = Math.max(precioScore, precio === minP ? 9 : 0);
     puntajes.precio = clamp(precioScore);
     puntajes.respaldo = clamp(v.puntajes.respaldo);
+    puntajes.tecnologia = clamp(notaTec[v.tecnologia] ?? 5);
     // Eficiencia: costo por km relativo al grupo (mejor = 10, peor = 3), más un plus por autonomía total.
     const rango = maxKm - minKm || 1;
     const eff = 10 - 7 * ((costoKm - minKm) / rango);

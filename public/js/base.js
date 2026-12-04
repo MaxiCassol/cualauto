@@ -193,7 +193,7 @@ export function revelar(raiz = document) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("visto")); return; }
   observador ??= new IntersectionObserver((entradas) => {
     for (const en of entradas) if (en.isIntersecting) { en.target.classList.add("visto"); observador.unobserve(en.target); }
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  }, { rootMargin: "0px 0px 160px 0px", threshold: 0 });   // se revela apenas se acerca, antes de entrar en pantalla
   els.forEach(e => observador.observe(e));
 }
 

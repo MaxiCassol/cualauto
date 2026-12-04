@@ -608,7 +608,7 @@ h2 { font-size: clamp(24px, 3.6vw, 30px); }
 /* Aparición al hacer scroll */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .8, .2, 1); }
 .reveal.visto { opacity: 1; transform: none; }
-.perfiles .reveal { transition-delay: calc(var(--i, 0) * 60ms); }
+.perfiles .reveal { transition-delay: calc(min(var(--i, 0), 2) * 60ms); }
 
 /* ===== Hero con fotos ===== */
 .hero-fotos { margin: 0 0 22px; }
@@ -832,3 +832,10 @@ body { overflow-x: hidden; }
 /* Provincia: desplegable con la alícuota de patente */
 .fila-jur { max-width: 420px; }
 .select-jur { width: 100%; padding: 11px 14px; border: 1px solid var(--linea); border-radius: 12px; background: var(--superficie); }
+
+/* Ordenar resultados */
+.ranking-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 18px 0 6px; font-size: 14px; }
+.ranking-cab .ordenar { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; white-space: nowrap; }
+.ranking-cab select { padding: 8px 12px; border: 1px solid var(--linea); border-radius: 10px; background: var(--superficie); font-weight: 500; }
+.rank .n small { display: block; font-size: 11px; font-weight: 500; color: var(--tinta-suave); margin-top: 2px; }
+.dato-orden { margin: 2px 0 6px; font-size: 14px; color: var(--acento-tinta); }
