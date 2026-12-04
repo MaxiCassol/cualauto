@@ -1,4 +1,20 @@
 {
+  "baic-bj30": {
+    "archivo": "img/autos/baic-bj30.jpg",
+    "autor": "Nortoncc1",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Beijing_BJ30,_front_1.jpg",
+    "titulo": "File:Beijing BJ30, front 1.jpg"
+  },
+  "baic-eu5-plus": {
+    "archivo": "img/autos/baic-eu5-plus.jpg",
+    "autor": "RL GNZLZ",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:BAIC_EU5_Plus_2026.jpg",
+    "titulo": "File:BAIC EU5 Plus 2026.jpg"
+  },
   "baic-x55": {
     "archivo": "img/autos/baic-x55.jpg",
     "autor": "RL GNZLZ",
@@ -31,6 +47,22 @@
     "fuente": "https://commons.wikimedia.org/wiki/File:BYD_Seal_5_DM-i_Essential_2027_(1).jpg",
     "titulo": "File:BYD Seal 5 DM-i Essential 2027 (1).jpg"
   },
+  "byd-seal-u-dmi": {
+    "archivo": "img/autos/byd-seal-u-dmi.jpg",
+    "autor": "Charles from Port Chester, New York",
+    "licencia": "CC BY 2.0",
+    "licencia_url": "https://creativecommons.org/licenses/by/2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_DM-i_(2025)_(54521910603).jpg",
+    "titulo": "File:BYD Seal U DM-i (2025) (54521910603).jpg"
+  },
+  "byd-song-pro-dmi": {
+    "archivo": "img/autos/byd-song-pro-dmi.jpg",
+    "autor": "Quzhouliulian",
+    "licencia": "CC0",
+    "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "fuente": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_2023_facelift_002.jpg",
+    "titulo": "File:BYD Song Pro DM-i 2023 facelift 002.jpg"
+  },
   "byd-yuan-pro": {
     "archivo": "img/autos/byd-yuan-pro.jpg",
     "autor": "Zotyefan",
@@ -62,6 +94,14 @@
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:Chery_Arrizo_8_front_quarter_view.jpg",
     "titulo": "File:Chery Arrizo 8 front quarter view.jpg"
+  },
+  "chery-tiggo-2-pro": {
+    "archivo": "img/autos/chery-tiggo-2-pro.jpg",
+    "autor": "RL GNZLZ",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Chery_Tiggo2_Pro_Max_2025.jpg",
+    "titulo": "File:Chery Tiggo2 Pro Max 2025.jpg"
   },
   "chery-tiggo-4-pro": {
     "archivo": "img/autos/chery-tiggo-4-pro.jpg",
@@ -103,6 +143,22 @@
     "fuente": "https://commons.wikimedia.org/wiki/File:2022_Chevrolet_Onix_Turbo_LTZ_(Chile)_front_view.jpg",
     "titulo": "File:2022 Chevrolet Onix Turbo LTZ (Chile) front view.jpg"
   },
+  "chevrolet-s10": {
+    "archivo": "img/autos/chevrolet-s10.jpg",
+    "autor": "Raf24~commonswiki",
+    "licencia": "CC BY 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Chevrolet_S10_Bariloche_(1).jpg",
+    "titulo": "File:Chevrolet S10 Bariloche (1).jpg"
+  },
+  "chevrolet-spark-euv": {
+    "archivo": "img/autos/chevrolet-spark-euv.png",
+    "autor": "Autosdeprimera",
+    "licencia": "CC BY 3.0",
+    "licencia_url": "https://creativecommons.org/licenses/by/3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:2025_Chevrolet_Spark_EUV_Activ_(Colombia)_front_view.png",
+    "titulo": "File:2025 Chevrolet Spark EUV Activ (Colombia) front view.png"
+  },
   "chevrolet-spin": {
     "archivo": "img/autos/chevrolet-spin.jpg",
     "autor": "Just a Man",
@@ -118,6 +174,14 @@
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:2024_Chevrolet_Tracker_1.0_LS_in_Sharkskin_Metallic,_front_left,_06-09-2024.jpg",
     "titulo": "File:2024 Chevrolet Tracker 1.0 LS in Sharkskin Metallic, front left, 06-09-2024.jpg"
+  },
+  "citroen-aircross": {
+    "archivo": "img/autos/citroen-aircross.jpg",
+    "autor": "NaBUru38",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_C3_Aircross_2024_Shine_1.0_Turbo_200_in_Montevideo_(front).jpg",
+    "titulo": "File:Citroën C3 Aircross 2024 Shine 1.0 Turbo 200 in Montevideo (front).jpg"
   },
   "citroen-basalt": {
     "archivo": "img/autos/citroen-basalt.jpg",
@@ -143,6 +207,14 @@
     "fuente": "https://commons.wikimedia.org/wiki/File:DFSK_Glory_500_1.5_front_2024.jpg",
     "titulo": "File:DFSK Glory 500 1.5 front 2024.jpg"
   },
+  "fiat-600-hybrid": {
+    "archivo": "img/autos/fiat-600-hybrid.jpg",
+    "autor": "Alexander-93",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Fiat_600_(2023)_IMG_0737.jpg",
+    "titulo": "File:Fiat 600 (2023) IMG 0737.jpg"
+  },
   "fiat-argo": {
     "archivo": "img/autos/fiat-argo.jpg",
     "autor": "NaBUru38",
@@ -158,6 +230,14 @@
     "licencia_url": "https://creativecommons.org/licenses/by/4.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:2022_Fiat_Cronos_1.3_Drive_GSE_(front_view).jpg",
     "titulo": "File:2022 Fiat Cronos 1.3 Drive GSE (front view).jpg"
+  },
+  "fiat-fastback": {
+    "archivo": "img/autos/fiat-fastback.jpg",
+    "autor": "Just a Man",
+    "licencia": "CC BY 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:2024_Fiat_Fastback_1.3_GSE_Turbo_270_(front).jpg",
+    "titulo": "File:2024 Fiat Fastback 1.3 GSE Turbo 270 (front).jpg"
   },
   "fiat-fiorino": {
     "archivo": "img/autos/fiat-fiorino.jpg",
@@ -183,6 +263,22 @@
     "fuente": "https://commons.wikimedia.org/wiki/File:2024_Fiat_Pulse_1.0_Turbo_200_Audace_(front).jpg",
     "titulo": "File:2024 Fiat Pulse 1.0 Turbo 200 Audace (front).jpg"
   },
+  "fiat-strada": {
+    "archivo": "img/autos/fiat-strada.jpg",
+    "autor": "Just a Man",
+    "licencia": "CC BY 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:2025_Fiat_Strada_Ultra_1.0_T200_CVT.jpg",
+    "titulo": "File:2025 Fiat Strada Ultra 1.0 T200 CVT.jpg"
+  },
+  "fiat-titano": {
+    "archivo": "img/autos/fiat-titano.jpg",
+    "autor": "Elcondelvp",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:2026_Fiat_Titano_Ranch_in_Argentina.jpg",
+    "titulo": "File:2026 Fiat Titano Ranch in Argentina.jpg"
+  },
   "fiat-toro": {
     "archivo": "img/autos/fiat-toro.jpg",
     "autor": "NaBUru38",
@@ -190,6 +286,22 @@
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:Fiat_Toro_2024_Volcano_in_Montevideo,_Uruguay_(front).jpg",
     "titulo": "File:Fiat Toro 2024 Volcano in Montevideo, Uruguay (front).jpg"
+  },
+  "ford-bronco-sport": {
+    "archivo": "img/autos/ford-bronco-sport.jpg",
+    "autor": "MercurySable99",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:2023_Ford_Bronco_Sport_Heritage,_front_left,_09-30-2023.jpg",
+    "titulo": "File:2023 Ford Bronco Sport Heritage, front left, 09-30-2023.jpg"
+  },
+  "ford-maverick": {
+    "archivo": "img/autos/ford-maverick.jpg",
+    "autor": "Elise240SX",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:2022_Ford_Maverick_XLT_AWD,_Front_Right,_10-10-2021.jpg",
+    "titulo": "File:2022 Ford Maverick XLT AWD, Front Right, 10-10-2021.jpg"
   },
   "ford-ranger": {
     "archivo": "img/autos/ford-ranger.jpg",
@@ -223,6 +335,14 @@
     "fuente": "https://commons.wikimedia.org/wiki/File:2025_Geely_EX5_Inspire_front.jpg",
     "titulo": "File:2025 Geely EX5 Inspire front.jpg"
   },
+  "haval-h6-hev": {
+    "archivo": "img/autos/haval-h6-hev.jpg",
+    "autor": "RL GNZLZ",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Haval_H6_2.0T_Elite_2026.jpg",
+    "titulo": "File:Haval H6 2.0T Elite 2026.jpg"
+  },
   "haval-jolion-hev": {
     "archivo": "img/autos/haval-jolion-hev.jpg",
     "autor": "Throwawayacc222",
@@ -239,6 +359,22 @@
     "fuente": "https://commons.wikimedia.org/wiki/File:2023_Honda_HR-V_1.5_S_in_Ignite_Red_Metallic,_front_right.jpg",
     "titulo": "File:2023 Honda HR-V 1.5 S in Ignite Red Metallic, front right.jpg"
   },
+  "honda-wrv": {
+    "archivo": "img/autos/honda-wrv.jpg",
+    "autor": "Hulchul TV",
+    "licencia": "CC BY 3.0",
+    "licencia_url": "https://creativecommons.org/licenses/by/3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:2023_Honda_Elevate_VX_(India)_front_view.jpg",
+    "titulo": "File:2023 Honda Elevate VX (India) front view.jpg"
+  },
+  "honda-zrv": {
+    "archivo": "img/autos/honda-zrv.jpg",
+    "autor": "Just a Man",
+    "licencia": "CC BY 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:200km_de_Buenos_Aires_2025._Honda_ZR-V_safety_car.jpg",
+    "titulo": "File:200km de Buenos Aires 2025. Honda ZR-V safety car.jpg"
+  },
   "hyundai-creta": {
     "archivo": "img/autos/hyundai-creta.jpg",
     "autor": "AIMHO'S REBELLION 8490s",
@@ -247,6 +383,14 @@
     "fuente": "https://commons.wikimedia.org/wiki/File:2022_Hyundai_Creta_(SU2)_1.5AT_grey_front_view_in_Brunei.jpg",
     "titulo": "File:2022 Hyundai Creta (SU2) 1.5AT grey front view in Brunei.jpg"
   },
+  "hyundai-tucson": {
+    "archivo": "img/autos/hyundai-tucson.jpg",
+    "autor": "Alexander Migl",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Hyundai_Tucson_(NX5)_N_Line_Auto_Zuerich_2026_IMG_8704.jpg",
+    "titulo": "File:Hyundai Tucson (NX5) N Line Auto Zuerich 2026 IMG 8704.jpg"
+  },
   "jac-js6-phev": {
     "archivo": "img/autos/jac-js6-phev.jpg",
     "autor": "Alexander Migl",
@@ -254,6 +398,14 @@
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:JAC_JS6_PHEV_Auto_Zuerich_2025_DSC_3013.jpg",
     "titulo": "File:JAC JS6 PHEV Auto Zuerich 2025 DSC 3013.jpg"
+  },
+  "jeep-commander": {
+    "archivo": "img/autos/jeep-commander.jpg",
+    "autor": "Autosdeprimera",
+    "licencia": "CC BY 3.0",
+    "licencia_url": "https://creativecommons.org/licenses/by/3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:2023_Jeep_Commander_Overland_T270_(Colombia)_front_view.jpg",
+    "titulo": "File:2023 Jeep Commander Overland T270 (Colombia) front view.jpg"
   },
   "jeep-compass": {
     "archivo": "img/autos/jeep-compass.jpg",
@@ -271,6 +423,14 @@
     "fuente": "https://commons.wikimedia.org/wiki/File:2022_Jeep_Renegade_Trailhawk_in_Bikini_Pearl,_front_right,_2025-09-06.jpg",
     "titulo": "File:2022 Jeep Renegade Trailhawk in Bikini Pearl, front right, 2025-09-06.jpg"
   },
+  "jetour-t1-phev": {
+    "archivo": "img/autos/jetour-t1-phev.jpg",
+    "autor": "M Raisfath",
+    "licencia": "CC BY 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Front_view_of_Jetour_T1_during_GIIAS_2026_in_Bandung_20260911_184050.jpg",
+    "titulo": "File:Front view of Jetour T1 during GIIAS 2026 in Bandung 20260911 184050.jpg"
+  },
   "jetour-x70": {
     "archivo": "img/autos/jetour-x70.jpg",
     "autor": "Jason Lawrence from New York",
@@ -278,6 +438,22 @@
     "licencia_url": "https://creativecommons.org/licenses/by/2.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:Jetour_X70_(54377735372).jpg",
     "titulo": "File:Jetour X70 (54377735372).jpg"
+  },
+  "jmev-easy-3": {
+    "archivo": "img/autos/jmev-easy-3.jpg",
+    "autor": "Randolph1981",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:JMEV_Yi_front.jpg",
+    "titulo": "File:JMEV Yi front.jpg"
+  },
+  "kia-sportage": {
+    "archivo": "img/autos/kia-sportage.jpg",
+    "autor": "Benespit",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:2023_Kia_Sportage_(NQ5)_in_White,_front_left.jpg",
+    "titulo": "File:2023 Kia Sportage (NQ5) in White, front left.jpg"
   },
   "leapmotor-b10-reev": {
     "archivo": "img/autos/leapmotor-b10-reev.jpg",
@@ -303,6 +479,38 @@
     "fuente": "https://commons.wikimedia.org/wiki/File:MG_ZS_Hybrid%2B_Luxury_(II)_%E2%80%93_f_01012025.jpg",
     "titulo": "File:MG ZS Hybrid+ Luxury (II) – f 01012025.jpg"
   },
+  "mg3-hybrid": {
+    "archivo": "img/autos/mg3-hybrid.jpg",
+    "autor": "Charles from Port Chester, New York",
+    "licencia": "CC0",
+    "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "fuente": "https://commons.wikimedia.org/wiki/File:MG_3_Hybrid_(2025)_(54840913307).jpg",
+    "titulo": "File:MG 3 Hybrid (2025) (54840913307).jpg"
+  },
+  "mitsubishi-l200": {
+    "archivo": "img/autos/mitsubishi-l200.jpg",
+    "autor": "Globetrotter19",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Bercs%C3%A9nyi_Stra%C3%9Fe,_Mitsubishi_L200,_2024_Kiskunf%C3%A9legyh%C3%A1za.jpg",
+    "titulo": "File:Bercsényi Straße, Mitsubishi L200, 2024 Kiskunfélegyháza.jpg"
+  },
+  "nissan-frontier": {
+    "archivo": "img/autos/nissan-frontier.jpg",
+    "autor": "Just a Man",
+    "licencia": "CC BY 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:2022_Nissan_Frontier_2.3_X-Gear_4x4_(Argentina).jpg",
+    "titulo": "File:2022 Nissan Frontier 2.3 X-Gear 4x4 (Argentina).jpg"
+  },
+  "nissan-kait": {
+    "archivo": "img/autos/nissan-kait.jpg",
+    "autor": "Just a Man",
+    "licencia": "CC BY 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Nissan_Kait_Sense_2026.jpg",
+    "titulo": "File:Nissan Kait Sense 2026.jpg"
+  },
   "nissan-kicks": {
     "archivo": "img/autos/nissan-kicks.jpg",
     "autor": "Ethan Llamas",
@@ -310,6 +518,14 @@
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:2024_Nissan_Kicks_e-Power_1.2_VL_in_Cayenne_Red,_front_right,_05-11-2024.jpg",
     "titulo": "File:2024 Nissan Kicks e-Power 1.2 VL in Cayenne Red, front right, 05-11-2024.jpg"
+  },
+  "nissan-versa": {
+    "archivo": "img/autos/nissan-versa.jpg",
+    "autor": "Kevauto",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:2020_Nissan_Versa_SV_1.6L,_front_2.29.20.jpg",
+    "titulo": "File:2020 Nissan Versa SV 1.6L, front 2.29.20.jpg"
   },
   "peugeot-2008": {
     "archivo": "img/autos/peugeot-2008.jpg",
@@ -326,6 +542,38 @@
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:Peugeot_208_II_GT_Line_rouge_(avant).jpg",
     "titulo": "File:Peugeot 208 II GT Line rouge (avant).jpg"
+  },
+  "peugeot-partner": {
+    "archivo": "img/autos/peugeot-partner.jpg",
+    "autor": "Vauxford",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:2018_Peugeot_Partner_Tepee_Active_Front.jpg",
+    "titulo": "File:2018 Peugeot Partner Tepee Active Front.jpg"
+  },
+  "ram-rampage": {
+    "archivo": "img/autos/ram-rampage.png",
+    "autor": "Garagem do Jabulas",
+    "licencia": "CC BY 3.0",
+    "licencia_url": "https://creativecommons.org/licenses/by/3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:2024_Ram_Rampage_Rebel_(Brazil)_front_view.png",
+    "titulo": "File:2024 Ram Rampage Rebel (Brazil) front view.png"
+  },
+  "renault-arkana": {
+    "archivo": "img/autos/renault-arkana.jpg",
+    "autor": "Александр Мотин",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Renault_Arkana_%D0%BA%D0%B0%D1%80%D1%88%D0%B5%D1%80%D0%B8%D0%BD%D0%B3%D0%B0_%D0%A1%D0%B8%D1%82%D0%B8%D0%B4%D1%80%D0%B0%D0%B9%D0%B2_%D0%B2_%D0%9B%D1%8E%D0%B1%D0%B5%D1%80%D1%86%D0%B0%D1%85_(%D0%B8%D1%8E%D0%BD%D1%8C_2022).jpg",
+    "titulo": "File:Renault Arkana каршеринга Ситидрайв в Люберцах (июнь 2022).jpg"
+  },
+  "renault-boreal": {
+    "archivo": "img/autos/renault-boreal.png",
+    "autor": "Autosdeprimera",
+    "licencia": "CC BY 3.0",
+    "licencia_url": "https://creativecommons.org/licenses/by/3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:2026_Renault_Boreal_front_view_01.png",
+    "titulo": "File:2026 Renault Boreal front view 01.png"
   },
   "renault-kangoo": {
     "archivo": "img/autos/renault-kangoo.jpg",
@@ -383,6 +631,14 @@
     "fuente": "https://commons.wikimedia.org/wiki/File:Toyota_Corolla_sedan_E210_hydrid.jpg",
     "titulo": "File:Toyota Corolla sedan E210 hydrid.jpg"
   },
+  "toyota-corolla-nafta": {
+    "archivo": "img/autos/toyota-corolla-nafta.jpg",
+    "autor": "Benespit",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:18_Toyota_Corolla_(E210)_backside.jpg",
+    "titulo": "File:18 Toyota Corolla (E210) backside.jpg"
+  },
   "toyota-hilux": {
     "archivo": "img/autos/toyota-hilux.jpg",
     "autor": "Ethan Llamas",
@@ -390,6 +646,14 @@
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:2024_Toyota_Hilux_2.8_GR_Sport_4x4_in_Attitude_Black_Mica,_front_right,_06-27-2024.jpg",
     "titulo": "File:2024 Toyota Hilux 2.8 GR Sport 4x4 in Attitude Black Mica, front right, 06-27-2024.jpg"
+  },
+  "toyota-sw4": {
+    "archivo": "img/autos/toyota-sw4.jpg",
+    "autor": "RL GNZLZ from Chile",
+    "licencia": "CC BY-SA 2.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Toyota_SW4_SRX_2023_(54539868792).jpg",
+    "titulo": "File:Toyota SW4 SRX 2023 (54539868792).jpg"
   },
   "toyota-yaris": {
     "archivo": "img/autos/toyota-yaris.jpg",
@@ -431,6 +695,14 @@
     "fuente": "https://commons.wikimedia.org/wiki/File:Volkswagen_Polo_Track_2024_1.0_MPI_in_Montevideo_(front).jpg",
     "titulo": "File:Volkswagen Polo Track 2024 1.0 MPI in Montevideo (front).jpg"
   },
+  "vw-saveiro": {
+    "archivo": "img/autos/vw-saveiro.jpg",
+    "autor": "Just a Man",
+    "licencia": "CC BY 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:2024_Volkswagen_Saveiro_1.6_MSi_Trendline_(front).jpg",
+    "titulo": "File:2024 Volkswagen Saveiro 1.6 MSi Trendline (front).jpg"
+  },
   "vw-t-cross": {
     "archivo": "img/autos/vw-t-cross.jpg",
     "autor": "Vauxford",
@@ -446,5 +718,21 @@
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:2025_Volkswagen_Taos_Comfortline_Black_Edition_4MOTION_in_Monterey_Blue_Pearl_with_Deep_Black_roof,_front_right,_2025-03-14.jpg",
     "titulo": "File:2025 Volkswagen Taos Comfortline Black Edition 4MOTION in Monterey Blue Pearl with Deep Black roof, front right, 2025-03-14.jpg"
+  },
+  "vw-tera": {
+    "archivo": "img/autos/vw-tera.jpg",
+    "autor": "RL GNZLZ",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Volkswagen_Tera_170_TSi_Comfort_2026_Front.jpg",
+    "titulo": "File:Volkswagen Tera 170 TSi Comfort 2026 Front.jpg"
+  },
+  "vw-virtus": {
+    "archivo": "img/autos/vw-virtus.jpg",
+    "autor": "Dairokkan9",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:2023_Volkswagen_Virtus_Topline_front_20230520.jpg",
+    "titulo": "File:2023 Volkswagen Virtus Topline front 20230520.jpg"
   }
 }
