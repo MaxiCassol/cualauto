@@ -36,8 +36,8 @@ async function cargar() {
     Object.assign(estado, { vehiculos: window.__DATA__.vehiculos, params: window.__DATA__.params, precios: window.__DATA__.precios || {}, fuente: window.__DATA__.fuente || "referencia" });
     await dolarEnVivo();
   } else {
-    const [v, p] = await Promise.all([fetch("/api/vehiculos").then(r => r.json()), fetch("/api/params").then(r => r.json())]);
-    Object.assign(estado, { vehiculos: v.vehiculos, precios: v.precios || {}, fuente: v.fuente, params: p });
+    const [v, p] = await Promise.all([fetch("/data/vehicles.json").then(r => r.json()), fetch("/data/params.json").then(r => r.json())]);
+    Object.assign(estado, { vehiculos: v.vehiculos, precios: v.precios || {}, fuente: v.fuente || "referencia", params: p });
   }
   if (!estado.pesos) estado.pesos = Object.fromEntries(estado.params.criterios.map(c => [c.id, c.peso]));
   const f = document.getElementById("fuentePrecios");
