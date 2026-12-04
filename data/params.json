@@ -360,7 +360,7 @@
     {
       "id": "afinidad",
       "nombre": "Cómo va con vos",
-      "peso": 15,
+      "peso": 10,
       "descripcion": "Qué tanto coincide con la imagen, el tamaño y el carácter que elegiste. Ponelo en 0 para un ranking puramente racional."
     },
     {
