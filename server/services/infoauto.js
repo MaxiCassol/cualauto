@@ -79,23 +79,24 @@ export class InfoAuto {
     const marcas = await this.marcas();
     const objetivoMarca = norm(vehiculo.infoauto?.marca || vehiculo.marca);
     const marca = marcas.find(m => norm(m.name) === objetivoMarca) || marcas.find(m => norm(m.name).includes(objetivoMarca));
-    if (!marca) return null;
+    if (!marca) { this.motivo = `marca "${objetivoMarca}" no está (empiezan igual: ${marcas.filter(m => norm(m.name)[0] === objetivoMarca[0]).map(m => m.name).slice(0, 10).join(", ")})`; return null; }
     const grupos = await this.grupos(marca.id);
     const objetivo = norm(vehiculo.infoauto?.grupo || vehiculo.modelo);
     const grupo = grupos.find(g => norm(g.name) === objetivo) || grupos.find(g => norm(g.name).includes(objetivo));
-    if (!grupo) return null;
+    if (!grupo) { this.motivo = `grupo "${objetivo}" no está en ${marca.name} (hay: ${grupos.filter(g => g.list_price).map(g => g.name).join(", ") || grupos.map(g => g.name).slice(-15).join(", ")})`; return null; }
     const modelos = await this.getTodo(RUTAS.modelos(marca.id, grupo.id));
     if (vehiculo.infoauto?.codia) return modelos.find(m => m.codia === vehiculo.infoauto.codia) || { codia: vehiculo.infoauto.codia, list_price: true, prices: true };
     // Preferimos versiones 0 km (list_price) parecidas a la de referencia; si no, la serie de usados más reciente.
     const cero = modelos.filter(m => m.list_price);
     const candidatos = cero.length ? cero : modelos.filter(m => m.prices).sort((a, b) => (b.prices_to || 0) - (a.prices_to || 0));
-    if (!candidatos.length) return null;
+    if (!candidatos.length) { this.motivo = `${marca.name} ${grupo.name}: ninguna versión con precio`; return null; }
     const palabras = norm(vehiculo.version).match(/[A-Z0-9]{2,}/g) || [];
     const puntaje = (m) => palabras.reduce((a, w) => a + (norm(m.description).includes(w) ? 1 : 0), 0);
     return [...candidatos].sort((a, b) => puntaje(b) - puntaje(a))[0];
   }
 
   async preciosDe(vehiculo) {
+    this.motivo = null;
     const modelo = await this.buscarModelo(vehiculo);
     if (!modelo?.codia) return null;
     const codia = modelo.codia;
@@ -126,7 +127,8 @@ export class InfoAuto {
     for (const v of vehiculos) {
       try {
         const p = await this.preciosDe(v);
-        if (p) { cache[v.id] = p; ok++; }
+        if (p) { cache[v.id] = p; ok++; log.info(`[infoauto] ${v.id} → ${p.descripcion} (${p.codia}): lista ${p.lista_ars ? "$ " + (p.lista_ars / 1e6).toFixed(2) + " M" : "—"}, usados ${Object.keys(p.usados).join("/") || "—"}`); }
+        else log.warn(`[infoauto] ${v.id}: ${this.motivo || "sin precio"}`);
       } catch (e) {
         log.warn(`[infoauto] ${v.id}: ${e.message}`);
         this.estado.ultimo_error = e.message;
