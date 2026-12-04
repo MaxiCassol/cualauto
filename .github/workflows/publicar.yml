@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: "0 9 * * *"     # todos los días 06:00 Argentina: refresca precios, dólar e historial
   workflow_dispatch:
+  # Los commits que hace un workflow con GITHUB_TOKEN no disparan otros workflows: cuando termina la búsqueda
+  # de fotos, publicamos igual para que las fotos nuevas aparezcan en la web sin esperar al próximo push.
+  workflow_run:
+    workflows: ["Buscar fotos de los modelos"]
+    types: [completed]
 
 permissions:
   contents: write
@@ -21,6 +26,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 20
