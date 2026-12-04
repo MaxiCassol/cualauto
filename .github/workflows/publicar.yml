@@ -28,6 +28,12 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm test
+      - name: Diagnóstico de InfoAuto (sólo informa, nunca falla)
+        continue-on-error: true
+        env:
+          INFOAUTO_USER: ${{ secrets.INFOAUTO_USER }}
+          INFOAUTO_PASS: ${{ secrets.INFOAUTO_PASS }}
+        run: node scripts/diagnostico-infoauto.mjs
       - name: Actualizar precios, dólar e historial
         env:
           INFOAUTO_USER: ${{ secrets.INFOAUTO_USER }}
