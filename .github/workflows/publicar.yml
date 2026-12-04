@@ -45,6 +45,22 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      # Hostinger despliega por Git: publicamos el sitio construido en la rama "hostinger" (sólo el contenido de dist/).
+      - name: Publicar dist/ en la rama hostinger
+        if: github.event_name != 'pull_request'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: hostinger
+          publish_dir: ./dist
+          force_orphan: true
+          commit_message: "Sitio construido ${{ github.sha }}"
+      - name: Avisar a Hostinger que hay versión nueva
+        if: github.event_name != 'pull_request'
+        env:
+          WEBHOOK: ${{ secrets.HOSTINGER_DEPLOY_WEBHOOK }}
+        run: |
+          if [ -n "$WEBHOOK" ]; then curl -fsS -X POST "$WEBHOOK" > /dev/null && echo "Hostinger avisado"; else echo "Sin HOSTINGER_DEPLOY_WEBHOOK: desplegá a mano desde hPanel → Git"; fi
 
   publicar:
     if: github.event_name != 'pull_request'

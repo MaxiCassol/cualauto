@@ -56,5 +56,6 @@ writeFileSync("dist/index.html", salida);
 writeFileSync("dist/404.html", salida);          // GitHub Pages: cualquier ruta cae en la app
 writeFileSync("dist/.nojekyll", "");
 if (existsSync("CNAME")) copyFileSync("CNAME", "dist/CNAME");
+if (existsSync("public/.htaccess")) copyFileSync("public/.htaccess", "dist/.htaccess");
 if (existsSync("public/img")) cpSync("public/img", "dist/img", { recursive: true });
 console.log(`dist/index.html: ${(salida.length / 1024).toFixed(0)} KB · ${Object.keys(fotos).length} fotos · precios: ${data.fuente} · dólar: ${dolar?.fuente || "referencia"}`);
