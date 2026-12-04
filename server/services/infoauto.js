@@ -2,8 +2,8 @@
 // y los expone como { [vehiculo_id]: { lista_ars, usados: { [anio]: ars }, actualizado, codia } }.
 // Si no hay credenciales, no hace nada y la app usa los precios de referencia del catálogo.
 //
-// Los endpoints siguen la API pública documentada (api.infoauto.com.ar/cars/pub). Si tu contrato usa otra
-// versión, ajustá las rutas en RUTAS sin tocar el resto.
+// Los endpoints siguen la API documentada de InfoAuto: base https://api.infoauto.com.ar/cars, autenticación en
+// /auth/* y datos públicos en /pub/*. Si tu contrato usa otra versión, ajustá RUTAS o INFOAUTO_BASE_URL.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { DATA_DIR } from "./catalogo.js";
@@ -12,19 +12,19 @@ const CACHE = path.join(DATA_DIR, "prices-cache.json");
 const RUTAS = {
   login: "/auth/login",
   refresh: "/auth/refresh",
-  marcas: "/brands/",
-  grupos: (marcaId) => `/brands/${marcaId}/groups/`,
-  modelos: (marcaId, grupoId) => `/brands/${marcaId}/groups/${grupoId}/models/`,
-  modelo: (codia) => `/models/${codia}/`,
-  precios: (codia) => `/models/${codia}/prices/`,
-  precioLista: (codia) => `/models/${codia}/list_price/`
+  marcas: "/pub/brands/",
+  grupos: (marcaId) => `/pub/brands/${marcaId}/groups/`,
+  modelos: (marcaId, grupoId) => `/pub/brands/${marcaId}/groups/${grupoId}/models/`,
+  modelo: (codia) => `/pub/models/${codia}/`,
+  precios: (codia) => `/pub/models/${codia}/prices/`,
+  precioLista: (codia) => `/pub/models/${codia}/list_price/`
 };
 
 const norm = (s) => (s || "").toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 
 export class InfoAuto {
   constructor(env = process.env) {
-    this.base = (env.INFOAUTO_BASE_URL || "https://api.infoauto.com.ar/cars/pub").replace(/\/$/, "");
+    this.base = (env.INFOAUTO_BASE_URL || "https://api.infoauto.com.ar/cars").replace(/\/(pub\/?)?$/, "");
     this.user = env.INFOAUTO_USER;
     this.pass = env.INFOAUTO_PASS;
     this.token = null;
@@ -53,15 +53,28 @@ export class InfoAuto {
     return res.json();
   }
 
+  // Las listas vienen paginadas (page, page_size); juntamos todas las páginas.
+  async getTodo(ruta) {
+    const todo = [];
+    for (let page = 1; page <= 50; page++) {
+      const sep = ruta.includes("?") ? "&" : "?";
+      const lote = await this.get(`${ruta}${sep}page=${page}&page_size=100`);
+      if (!Array.isArray(lote) || !lote.length) break;
+      todo.push(...lote);
+      if (lote.length < 100) break;
+    }
+    return todo;
+  }
+
   async buscarCodia(vehiculo) {
-    const marcas = await this.get(RUTAS.marcas);
+    const marcas = await this.getTodo(RUTAS.marcas);
     const marca = marcas.find(m => norm(m.name) === norm(vehiculo.infoauto?.marca || vehiculo.marca));
     if (!marca) return null;
-    const grupos = await this.get(RUTAS.grupos(marca.id));
+    const grupos = await this.getTodo(RUTAS.grupos(marca.id));
     const objetivo = norm(vehiculo.infoauto?.grupo || vehiculo.modelo);
     const grupo = grupos.find(g => norm(g.name) === objetivo) || grupos.find(g => norm(g.name).includes(objetivo));
     if (!grupo) return null;
-    const modelos = await this.get(RUTAS.modelos(marca.id, grupo.id));
+    const modelos = await this.getTodo(RUTAS.modelos(marca.id, grupo.id));
     // Elegimos la versión vigente (0km) más parecida a la versión de referencia; si no, la más barata vigente.
     const vigentes = modelos.filter(m => m.list_price || m.prices);
     const ver = norm(vehiculo.version);
