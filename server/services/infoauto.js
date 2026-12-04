@@ -2,8 +2,8 @@
 // y los expone como { [vehiculo_id]: { lista_ars, usados: { [anio]: ars }, foto, descripcion, actualizado, codia } }.
 // Lo que devuelve la API (verificado con el diagnóstico): /pub/brands/, /pub/brands/{id}/groups/,
 // /pub/brands/{b}/groups/{g}/models/ (con codia, description, list_price: bool, prices: bool, prices_from/to, photo_url),
-// /pub/models/{codia}/prices/ ([{year, price}] en MILES de pesos) y /pub/models/{codia}/list_price/ (sólo si list_price es true).
-// /pub/models/{codia}/ no está habilitado en este contrato.
+// /pub/models/{codia}/prices/ ([{year, price}] en MILES de pesos; en versiones 0 km el año en curso es el precio de lista).
+// /pub/models/{codia}/ y /list_price/ no están habilitados en este contrato.
 // Si no hay credenciales, no hace nada y la app usa los precios de referencia del catálogo.
 //
 // Los endpoints siguen la API documentada de InfoAuto: base https://api.infoauto.com.ar/cars, autenticación en
@@ -101,13 +101,15 @@ export class InfoAuto {
     const codia = modelo.codia;
     // Precios de InfoAuto: en miles de pesos.
     const aArs = (x) => { const n = Number(typeof x === "object" && x !== null ? (x.list_price ?? x.price ?? x.value) : x); return n > 0 ? Math.round(n * 1000) : null; };
-    let lista = null;
-    if (modelo.list_price) lista = aArs(await this.get(RUTAS.precioLista(codia)).catch(() => null));
     let usados = {};
     try {
       const precios = await this.get(RUTAS.precios(codia));
       for (const p of precios) if (p.year && p.price) usados[p.year] = aArs(p.price);
-    } catch { /* algunos modelos no tienen serie de usados */ }
+    } catch { /* algunos modelos no tienen serie de precios */ }
+    // /list_price/ no está habilitado: para una versión 0 km (list_price: true) el precio de lista es el del
+    // año más reciente de la serie (p. ej. "CRONOS L/26 1.3 DRIVE CVT" → 2026: 32.100 miles).
+    const anios = Object.keys(usados).map(Number).sort((a, b) => b - a);
+    const lista = modelo.list_price && anios.length ? usados[anios[0]] : null;
     if (!lista && !Object.keys(usados).length) return null;
     return { codia, descripcion: modelo.description || null, lista_ars: lista, usados, foto: modelo.photo_url || null, actualizado: new Date().toISOString() };
   }
