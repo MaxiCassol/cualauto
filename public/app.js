@@ -14,8 +14,13 @@ async function cargar() {
     Object.assign(estado, { vehiculos: D.vehiculos, params: D.params, precios: D.precios || {}, fuente: D.fuente || "referencia", fotos: D.fotos || {}, fotoBase: D.fotoBase || "", construido: D.construido || null, historial: D.historial || null });
     await dolarEnVivo();
   } else {
+<<<<<<< HEAD
     const [v, p] = await Promise.all([fetch("/api/vehiculos").then(r => r.json()), fetch("/api/params").then(r => r.json())]);
     Object.assign(estado, { vehiculos: v.vehiculos, precios: v.precios || {}, fuente: v.fuente, params: p, fotos: v.fotos || {}, fotoBase: "/" });
+=======
+    const [v, p] = await Promise.all([fetch("/data/vehicles.json").then(r => r.json()), fetch("/data/params.json").then(r => r.json())]);
+    Object.assign(estado, { vehiculos: v.vehiculos, precios: v.precios || {}, fuente: v.fuente || "referencia", params: p });
+>>>>>>> e4a72bcbe9dd16426e2fb6579a01bb312727a3b6
   }
   if (!estado.pesos) estado.pesos = Object.fromEntries(estado.params.criterios.map(c => [c.id, c.peso]));
   pintarFuente();
