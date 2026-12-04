@@ -167,7 +167,7 @@ export const fechaCorta = (iso) => new Date(iso + (iso.length === 10 ? "T12:00:0
 export function temaActual() {
   const guardado = leer("tema");
   if (guardado === "dark" || guardado === "light") return guardado;
-  return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return "light"; // arrancamos en claro; el botón de la cabecera cambia y recuerda la elección
 }
 export function aplicarTema(t, persistir = false) {
   document.documentElement.dataset.theme = t;

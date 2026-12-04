@@ -733,3 +733,98 @@ h2 { font-size: clamp(24px, 3.6vw, 30px); }
   .num-grande { font-size: 28px; }
   .top nav { gap: 2px; } .top nav a { padding: 6px 7px; font-size: 13px; }
 }
+
+/* =====================================================================
+   PASADA "APPLE": claro por defecto, mucho aire, tipografía grande y
+   centrada, foto protagonista, secciones a todo lo ancho alternadas
+   ===================================================================== */
+:root { --max: 1040px; }
+main { padding: 44px 20px 80px; }
+.bleed, .bloque.bleed, section.bleed { margin-inline: calc(50% - 50vw) !important; padding-inline: max(20px, calc(50vw - 520px)); width: 100vw; max-width: 100vw; }
+body { overflow-x: hidden; }
+.bloque { margin: 72px 0; }
+.bloque.bleed { padding-top: 72px; padding-bottom: 72px; margin-block: 72px; }
+.cab-sec.centrada { display: block; text-align: center; max-width: 720px; margin: 0 auto 36px; }
+.cab-sec.centrada h2 { font-size: clamp(30px, 4.6vw, 44px); letter-spacing: -0.03em; margin-bottom: 10px; }
+.sub-sec { color: var(--tinta-suave); font-size: 18px; margin: 0; }
+.sub-sec .enlace-flecha { white-space: nowrap; }
+
+/* Hero: texto centrado, foto grande debajo con parallax */
+.hero-apple { margin: 0 0 36px; }
+.hero-apple .banner-pista { border-radius: 0; box-shadow: none; }
+.hero-apple .slide { display: grid; grid-template-columns: 1fr; gap: 30px; padding: 28px 0 0; min-height: 0; background: transparent; color: var(--tinta); align-items: start; }
+.hero-apple .slide-texto { text-align: center; max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+.hero-apple .slide-etq { background: var(--acento-suave); color: var(--acento-tinta); margin-bottom: 16px; }
+.hero-apple .slide-tit { font-size: clamp(38px, 6.4vw, 72px); line-height: 1.02; letter-spacing: -0.035em; margin-bottom: 16px; }
+.hero-apple .slide-texto p:not(.slide-etq) { font-size: clamp(17px, 1.6vw, 21px); color: var(--tinta-suave); max-width: 56ch; }
+.hero-apple .slide-cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+.hero-apple .slide-cta .boton { padding: 14px 28px; font-size: 17px; }
+.hero-apple .slide-foto { position: relative; border-radius: var(--radio-g); overflow: hidden; aspect-ratio: 16 / 8; box-shadow: var(--sombra-2); background: var(--superficie-2); }
+.hero-apple .slide-foto img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); will-change: transform; }
+.hero-apple .slide:not([aria-hidden]) .slide-foto img { animation: none; }
+.hero-apple .slide-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(0, 0, 0, .35)); pointer-events: none; }
+.hero-apple .slide-credito { position: absolute; right: 14px; bottom: 10px; margin: 0; font-size: 11px; color: rgba(255, 255, 255, .75); z-index: 1; }
+.hero-apple .slide-texto > * { opacity: 0; transform: translateY(14px); }
+.hero-apple .slide:not([aria-hidden]) .slide-texto > * { animation: aparece .7s cubic-bezier(.2, .8, .2, 1) forwards; }
+.hero-apple .slide:not([aria-hidden]) .slide-texto > :nth-child(2) { animation-delay: .1s; }
+.hero-apple .slide:not([aria-hidden]) .slide-texto > :nth-child(3) { animation-delay: .2s; }
+.hero-apple .slide:not([aria-hidden]) .slide-texto > :nth-child(4) { animation-delay: .3s; }
+.hero-apple .slide-foto { opacity: 0; transform: translateY(24px) scale(.985); }
+.hero-apple .slide:not([aria-hidden]) .slide-foto { animation: subeFoto .9s .25s cubic-bezier(.2, .8, .2, 1) forwards; }
+@keyframes subeFoto { to { opacity: 1; transform: none; } }
+
+/* Stats centradas y livianas */
+.confianza.stats { grid-template-columns: repeat(4, 1fr); gap: 0; margin: 0 auto 10px; max-width: 900px; }
+.confianza.stats li { background: transparent; border: 0; box-shadow: none; text-align: center; justify-items: center; padding: 10px 8px; }
+.confianza.stats li + li { border-left: 1px solid var(--linea); border-radius: 0; }
+.num-grande { font-size: clamp(30px, 4vw, 44px); }
+@media (max-width: 720px) { .confianza.stats { grid-template-columns: repeat(2, 1fr); } .confianza.stats li:nth-child(3) { border-left: 0; } }
+
+/* Sección oscura (como las de Apple): dentro se redefinen los colores y todo se adapta */
+.seccion-oscura { --fondo: #0B1020; --superficie: #141B30; --superficie-2: #1B2340; --tinta: #E9EDF8; --tinta-suave: #A3ADC6; --linea: #263052; --acento-suave: #12343A; --acento-tinta: #7EEADB; --vidrio: rgba(20, 27, 48, .7); --sombra: 0 14px 40px -22px rgba(0, 0, 0, .7); --sombra-2: 0 24px 60px -30px rgba(0, 0, 0, .8); --ambar: #F5C26B;
+  background: radial-gradient(1200px 600px at 20% 0%, rgba(45, 212, 191, .18), transparent 60%), radial-gradient(900px 500px at 90% 100%, rgba(96, 165, 250, .18), transparent 60%), #0B1020; color: var(--tinta); }
+.seccion-oscura .tarjeta, .seccion-oscura details.tarjeta { background: rgba(20, 27, 48, .72); border-color: rgba(255, 255, 255, .08); backdrop-filter: blur(10px); }
+.seccion-oscura .tec-diag { background: rgba(255, 255, 255, .04); }
+.seccion-oscura .dg-chasis { fill: rgba(255, 255, 255, .03); stroke: rgba(255, 255, 255, .18); }
+.seccion-oscura .dg-rueda rect:first-child { fill: #E9EDF8; opacity: .9; } .seccion-oscura .dg-llanta { fill: #1B2340; }
+.seccion-oscura .dg-eje { stroke: #A3ADC6; }
+.seccion-oscura .dg-enchufe rect, .seccion-oscura .dg-cable, .seccion-oscura .dg-enchufe .dg-icono { fill: #E9EDF8; stroke: #E9EDF8; }
+.seccion-oscura .dg-enchufe .dg-icono, .seccion-oscura .dg-cable { fill: none; }
+.seccion-oscura .tec-card h3, .seccion-oscura .tec-card ul { color: var(--tinta); }
+.seccion-oscura .tec-card .etq { color: var(--acento-tinta); } .seccion-oscura .tec-card .etq.ojo { color: var(--ambar); }
+.seccion-oscura .tecs summary::after { color: var(--tinta-suave); }
+.seccion-suave { background: linear-gradient(180deg, var(--acento-suave), transparent 70%); }
+:root[data-theme="dark"] .seccion-suave { background: linear-gradient(180deg, rgba(45, 212, 191, .08), transparent 70%); }
+
+/* Pasos: más limpios */
+.pasos .tarjeta { padding: 26px 24px; }
+.pasos h3 { font-size: 20px; }
+
+/* Destacados: tarjetas con perspectiva */
+.destacados-sec .destacados { perspective: 1200px; padding-top: 10px; }
+.dest, .pasos .tarjeta { transform-style: preserve-3d; transition: transform .25s ease, box-shadow .25s ease; will-change: transform; }
+.dest { flex-basis: 280px; }
+.dest .media { aspect-ratio: 16 / 11; }
+
+/* Cierre */
+.cierre-cta { padding: 56px 28px 60px; }
+.cierre-cta h2 { font-size: clamp(30px, 4.6vw, 44px); }
+
+/* Pie más prolijo */
+.pie { border-top: 1px solid var(--linea); text-align: center; padding: 28px 20px 48px; font-size: 13px; }
+
+/* Páginas interiores: cabeceras centradas y grandes */
+.cab-pagina { text-align: center; max-width: 760px; margin: 0 auto 36px; }
+.cab-pagina h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -0.03em; }
+.cab-pagina .lead { margin: 0 auto; }
+
+@media (max-width: 560px) {
+  main { padding-top: 24px; }
+  .bloque { margin: 48px 0; } .bloque.bleed { margin-block: 48px; }
+  .bloque.bleed { padding-top: 48px; padding-bottom: 48px; }
+  .hero-apple .slide-foto { aspect-ratio: 4 / 3; border-radius: 18px; }
+  .hero-apple .slide-cta .boton { width: 100%; text-align: center; }
+}
+.bleed > * { max-width: var(--max); margin-left: auto; margin-right: auto; }
+.bleed > .cab-sec.centrada { max-width: 720px; }
+@media (min-width: 721px) { .tecs { grid-template-columns: repeat(2, 1fr); align-items: start; } }

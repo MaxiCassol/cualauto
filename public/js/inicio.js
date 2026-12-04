@@ -53,18 +53,16 @@ export function vistaInicio() {
   const destacados = ["leapmotor-b10-reev", "byd-atto-2-dmi", "toyota-corolla-hev", "peugeot-208", "byd-yuan-pro", "chevrolet-tracker", "fiat-cronos", "toyota-hilux", "jeep-compass", "renault-kardian"].map(V).filter(Boolean);
 
   app.innerHTML = `
-    <section class="banner hero-fotos" aria-roledescription="carrusel" aria-label="Destacados">
+    <section class="banner hero-apple" aria-roledescription="carrusel" aria-label="Destacados">
       <div class="banner-pista" id="bannerPista">
         ${slides.map((sl, i) => `<article class="slide" role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${slides.length}" ${i ? 'aria-hidden="true"' : ""}>
-          <div class="slide-foto">${fotoSlide(sl.foto)}</div>
-          <div class="slide-velo"></div>
           <div class="slide-texto">
             <p class="slide-etq">${sl.etq}</p>
             <${i ? "h2" : "h1"} class="slide-tit">${esc(sl.titulo)}</${i ? "h2" : "h1"}>
             <p>${sl.texto}</p>
-            <div class="slide-cta">${sl.cta}</div>
+            <div class="slide-cta">${sl.cta}<a class="enlace-flecha" href="#/ranking">Ver rankings por uso →</a></div>
           </div>
-          <p class="slide-credito">${esc(nombre(V(sl.foto)))}${estado.fotos[sl.foto] ? ` · foto ${esc(estado.fotos[sl.foto].autor || "")} (${esc(estado.fotos[sl.foto].licencia || "")})` : ""}</p>
+          <div class="slide-foto" data-parallax>${fotoSlide(sl.foto)}<p class="slide-credito">${esc(nombre(V(sl.foto)))}${estado.fotos[sl.foto] ? ` · foto ${esc(estado.fotos[sl.foto].autor || "")} (${esc(estado.fotos[sl.foto].licencia || "")})` : ""}</p></div>
         </article>`).join("")}
       </div>
       <div class="banner-ctrl">
@@ -75,14 +73,6 @@ export function vistaInicio() {
       </div>
     </section>
 
-    <section class="acceso">
-      <div>
-        <h2>Empezá por el asesor</h2>
-        <p class="suave">Tres minutos, sin mail ni teléfono. Al final te llevás un ranking, el costo a 5 años y una lista para ir a la concesionaria.</p>
-      </div>
-      <a class="boton grande" href="#/asesor">Entrar al asesor →</a>
-    </section>
-
     <ul class="confianza stats reveal">
       <li><b class="num-grande" data-contar="${estado.vehiculos.length}">0</b><span>modelos comparados</span></li>
       <li><b class="num-grande" data-contar="${marcas}">0</b><span>marcas, de Toyota a BYD</span></li>
@@ -91,7 +81,7 @@ export function vistaInicio() {
     </ul>
 
     <section class="bloque reveal destacados-sec">
-      <div class="cab-sec"><h2>Algunos de los que vas a encontrar</h2><a href="#/catalogo" class="enlace-flecha">Todo el catálogo →</a></div>
+      <div class="cab-sec centrada"><h2>Algunos de los que vas a encontrar</h2><p class="sub-sec">Fotos reales, precio en dólares y pesos, y una ficha con el costo de tenerlo. <a href="#/catalogo" class="enlace-flecha">Todo el catálogo →</a></p></div>
       <div class="destacados" id="destacados">
         ${destacados.map(v => { const pr = precioArs(v, P, estado.precios).ars; return `<a class="dest" href="#/modelo/${v.id}">${imagenAuto(v, "mini")}<div class="dest-txt"><span class="dest-nom">${esc(nombre(v))}</span>${chip(v.tecnologia)}<span class="dest-precio">${formatoUsd(usd(pr))}</span></div></a>`; }).join("")}
       </div>
@@ -99,7 +89,7 @@ export function vistaInicio() {
     </section>
 
     <section class="bloque reveal">
-      <h2>Cómo funciona</h2>
+      <div class="cab-sec centrada"><h2>Tres pasos. Sin vendedores.</h2><p class="sub-sec">El orden importa: primero cómo lo usás, después qué tecnología te sirve y recién al final qué modelo.</p></div>
       <div class="grilla tres pasos">
         <div class="tarjeta p-1"><span class="paso-ico">${icono("pin")}<span class="num">1</span></span><h3>Contás tu uso</h3><p>Cuántos km hacés, si podés cargar en casa, cuánta gente viaja y qué auto va con vos.</p></div>
         <div class="tarjeta p-2"><span class="paso-ico">${icono("rayo")}<span class="num">2</span></span><h3>Elegimos la tecnología</h3><p>Antes que la marca: si te conviene un naftero, un híbrido, un enchufable o un eléctrico, y por qué.</p></div>
@@ -107,9 +97,8 @@ export function vistaInicio() {
       </div>
     </section>
 
-    <section class="bloque reveal" id="tecnologias">
-      <h2>Las cuatro tecnologías, explicadas sin humo</h2>
-      <p class="suave">Qué mueve las ruedas y de dónde sale la energía. Tocá cada una para ver cuándo te conviene y con qué tener cuidado.</p>
+    <section class="bloque reveal seccion-oscura bleed" id="tecnologias">
+      <div class="cab-sec centrada"><h2>Cuatro tecnologías, explicadas sin humo</h2><p class="sub-sec">Qué mueve las ruedas y de dónde sale la energía. Tocá cada una para ver cuándo te conviene y con qué tener cuidado.</p></div>
       <div class="grilla dos tecs">
         ${tec.map(t => `<details class="tarjeta tec-card t-${t.id}"><summary>
             <span class="cab"><span class="tec-ico t-${t.id}">${icono(ICONO_TEC[t.id])}</span>${chip(t.id)}<h3>${t.titulo}</h3></span>
@@ -122,9 +111,8 @@ export function vistaInicio() {
       </div>
     </section>
 
-    <section class="bloque reveal">
-      <h2>Lo que el precio de lista no muestra</h2>
-      <p class="suave">Alguien que viaja a Capital todos los días (unos ${costos.nafta.km_anio.toLocaleString("es-AR")} km al año), carga en casa y patenta en CABA. Sólo energía y patente, cinco años, valores de hoy.</p>
+    <section class="bloque reveal seccion-suave bleed">
+      <div class="cab-sec centrada"><h2>Lo que el precio de lista no muestra</h2><p class="sub-sec">Alguien que viaja a Capital todos los días (unos ${costos.nafta.km_anio.toLocaleString("es-AR")} km al año), carga en casa y patenta en CABA. Sólo energía y patente, cinco años, valores de hoy.</p></div>
       <div class="tarjeta"><div class="costos-tec">
         ${["nafta", "hev", "phev", "bev"].map(t => { const c = costos[t]; return `<div class="costo-fila">
           <div>${chip(t)} <span class="modelo">${esc(nombre(estado.vehiculos.find(v => v.id === ej[t])))}</span></div>
@@ -145,6 +133,19 @@ export function vistaInicio() {
   // El CSP no permite estilos en línea escritos como atributo: los anchos van por CSSOM.
   app.querySelectorAll("[data-ancho]").forEach(el => { el.style.width = el.dataset.ancho + "%"; });
   app.querySelector('[data-ir="tecnologias"]').addEventListener("click", () => document.getElementById("tecnologias").scrollIntoView({ behavior: "smooth" }));
+  // Parallax suave de la foto del hero y leve inclinación de las tarjetas destacadas al pasar el mouse.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const fotos = [...app.querySelectorAll("[data-parallax] img")];
+    const alScroll = () => { const y = window.scrollY; if (y < 900) fotos.forEach(f => { f.style.transform = `translateY(${y * 0.12}px) scale(${1.04 + y * 0.00008})`; }); };
+    window.addEventListener("scroll", alScroll, { passive: true });
+    app.querySelectorAll(".dest, .pasos .tarjeta").forEach(card => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `translateY(-4px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
+      });
+      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+    });
+  }
   const dest = document.getElementById("destacados");
   app.querySelectorAll("[data-dest]").forEach(b => b.addEventListener("click", () => dest.scrollBy({ left: Number(b.dataset.dest) * (dest.clientWidth * 0.8), behavior: "smooth" })));
   iniciarBanner();
