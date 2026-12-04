@@ -54,6 +54,7 @@ export function imagenAuto(v, clase = "") {
 export function creditoFoto(v) {
   const f = estado.fotos[v.id];
   if (!f) return "";
+  if (f.externa) return `<p class="credito">Foto de catálogo: <a href="${esc(f.fuente)}" rel="noopener" target="_blank">InfoAuto</a></p>`;
   const lic = f.licencia_url ? `<a href="${esc(f.licencia_url)}" rel="noopener" target="_blank">${esc(f.licencia)}</a>` : esc(f.licencia);
   return `<p class="credito">Foto: ${esc(f.autor || "autor desconocido")} · ${lic} · <a href="${esc(f.fuente)}" rel="noopener" target="_blank">Wikimedia Commons</a></p>`;
 }

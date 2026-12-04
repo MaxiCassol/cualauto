@@ -1,5 +1,9 @@
 // Adaptador InfoAuto. Trae precios de lista (0km) y de usados por año, los cachea en data/prices-cache.json
-// y los expone como { [vehiculo_id]: { lista_ars, usados: { [anio]: ars }, actualizado, codia } }.
+// y los expone como { [vehiculo_id]: { lista_ars, usados: { [anio]: ars }, foto, descripcion, actualizado, codia } }.
+// Lo que devuelve la API (verificado con el diagnóstico): /pub/brands/, /pub/brands/{id}/groups/,
+// /pub/brands/{b}/groups/{g}/models/ (con codia, description, list_price: bool, prices: bool, prices_from/to, photo_url),
+// /pub/models/{codia}/prices/ ([{year, price}] en MILES de pesos) y /pub/models/{codia}/list_price/ (sólo si list_price es true).
+// /pub/models/{codia}/ no está habilitado en este contrato.
 // Si no hay credenciales, no hace nada y la app usa los precios de referencia del catálogo.
 //
 // Los endpoints siguen la API documentada de InfoAuto: base https://api.infoauto.com.ar/cars, autenticación en
@@ -66,34 +70,46 @@ export class InfoAuto {
     return todo;
   }
 
-  async buscarCodia(vehiculo) {
-    const marcas = await this.getTodo(RUTAS.marcas);
-    const marca = marcas.find(m => norm(m.name) === norm(vehiculo.infoauto?.marca || vehiculo.marca));
+  // Memoria por corrida: marcas y grupos se piden una sola vez.
+  async marcas() { return this._marcas ??= await this.getTodo(RUTAS.marcas); }
+  async grupos(marcaId) { this._grupos ??= {}; return this._grupos[marcaId] ??= await this.getTodo(RUTAS.grupos(marcaId)); }
+
+  // Devuelve el modelo (versión) de InfoAuto que mejor representa al vehículo, o null.
+  async buscarModelo(vehiculo) {
+    const marcas = await this.marcas();
+    const objetivoMarca = norm(vehiculo.infoauto?.marca || vehiculo.marca);
+    const marca = marcas.find(m => norm(m.name) === objetivoMarca) || marcas.find(m => norm(m.name).includes(objetivoMarca));
     if (!marca) return null;
-    const grupos = await this.getTodo(RUTAS.grupos(marca.id));
+    const grupos = await this.grupos(marca.id);
     const objetivo = norm(vehiculo.infoauto?.grupo || vehiculo.modelo);
     const grupo = grupos.find(g => norm(g.name) === objetivo) || grupos.find(g => norm(g.name).includes(objetivo));
     if (!grupo) return null;
     const modelos = await this.getTodo(RUTAS.modelos(marca.id, grupo.id));
-    // Elegimos la versión vigente (0km) más parecida a la versión de referencia; si no, la más barata vigente.
-    const vigentes = modelos.filter(m => m.list_price || m.prices);
-    const ver = norm(vehiculo.version);
-    const porNombre = vigentes.find(m => norm(m.description).includes(ver.slice(0, 6)));
-    const elegido = porNombre || vigentes.sort((a, b) => (a.list_price || 1e12) - (b.list_price || 1e12))[0];
-    return elegido?.codia || null;
+    if (vehiculo.infoauto?.codia) return modelos.find(m => m.codia === vehiculo.infoauto.codia) || { codia: vehiculo.infoauto.codia, list_price: true, prices: true };
+    // Preferimos versiones 0 km (list_price) parecidas a la de referencia; si no, la serie de usados más reciente.
+    const cero = modelos.filter(m => m.list_price);
+    const candidatos = cero.length ? cero : modelos.filter(m => m.prices).sort((a, b) => (b.prices_to || 0) - (a.prices_to || 0));
+    if (!candidatos.length) return null;
+    const palabras = norm(vehiculo.version).match(/[A-Z0-9]{2,}/g) || [];
+    const puntaje = (m) => palabras.reduce((a, w) => a + (norm(m.description).includes(w) ? 1 : 0), 0);
+    return [...candidatos].sort((a, b) => puntaje(b) - puntaje(a))[0];
   }
 
   async preciosDe(vehiculo) {
-    const codia = vehiculo.infoauto?.codia || await this.buscarCodia(vehiculo);
-    if (!codia) return null;
-    const modelo = await this.get(RUTAS.modelo(codia));
-    const lista = modelo.list_price || (await this.get(RUTAS.precioLista(codia)).catch(() => null))?.price || null;
+    const modelo = await this.buscarModelo(vehiculo);
+    if (!modelo?.codia) return null;
+    const codia = modelo.codia;
+    // Precios de InfoAuto: en miles de pesos.
+    const aArs = (x) => { const n = Number(typeof x === "object" && x !== null ? (x.list_price ?? x.price ?? x.value) : x); return n > 0 ? Math.round(n * 1000) : null; };
+    let lista = null;
+    if (modelo.list_price) lista = aArs(await this.get(RUTAS.precioLista(codia)).catch(() => null));
     let usados = {};
     try {
       const precios = await this.get(RUTAS.precios(codia));
-      for (const p of precios) if (p.year && p.price) usados[p.year] = p.price;
+      for (const p of precios) if (p.year && p.price) usados[p.year] = aArs(p.price);
     } catch { /* algunos modelos no tienen serie de usados */ }
-    return { codia, lista_ars: lista, usados, actualizado: new Date().toISOString() };
+    if (!lista && !Object.keys(usados).length) return null;
+    return { codia, descripcion: modelo.description || null, lista_ars: lista, usados, foto: modelo.photo_url || null, actualizado: new Date().toISOString() };
   }
 
   leerCache() {
