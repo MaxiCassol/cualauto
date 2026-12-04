@@ -41,7 +41,7 @@ const data = {
 
 const ORDEN = ["public/ilustraciones.js", "shared/costos.js", "shared/recomendador.js", "shared/financiacion.js",
   "public/js/base.js", "public/js/inicio.js", "public/js/asesor.js", "public/js/resultados.js",
-  "public/js/catalogo.js", "public/js/ficha.js", "public/js/comparar.js", "public/js/metodo.js", "public/app.js"];
+  "public/js/catalogo.js", "public/js/ficha.js", "public/js/comparar.js", "public/js/metodo.js", "public/js/ranking.js", "public/app.js"];
 const js = ORDEN.map(f => `/* ---- ${f} ---- */\n` + sinModulos(readFileSync(f, "utf8"))).join("\n");
 const css = readFileSync("public/styles.css", "utf8");
 const html = readFileSync("public/index.html", "utf8");

@@ -163,6 +163,55 @@ export function variacionDesdeVisita(id, arsActual) {
 }
 export const fechaCorta = (iso) => new Date(iso + (iso.length === 10 ? "T12:00:00" : "")).toLocaleDateString("es-AR", { day: "numeric", month: "short" });
 
+/* ---------- Tema claro / oscuro ---------- */
+export function temaActual() {
+  const guardado = leer("tema");
+  if (guardado === "dark" || guardado === "light") return guardado;
+  return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+export function aplicarTema(t, persistir = false) {
+  document.documentElement.dataset.theme = t;
+  if (persistir) guardar("tema", t);
+  const b = document.getElementById("tema");
+  if (b) b.setAttribute("aria-label", t === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
+}
+export function iniciarTema() {
+  aplicarTema(temaActual());
+  document.getElementById("tema")?.addEventListener("click", () => {
+    const nuevo = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.classList.add("cambiando-tema");
+    aplicarTema(nuevo, true);
+    setTimeout(() => document.documentElement.classList.remove("cambiando-tema"), 450);
+  });
+}
+
+/* ---------- Aparición al hacer scroll ---------- */
+let observador = null;
+export function revelar(raiz = document) {
+  const els = [...raiz.querySelectorAll(".reveal:not(.visto)")];
+  if (!els.length) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("visto")); return; }
+  observador ??= new IntersectionObserver((entradas) => {
+    for (const en of entradas) if (en.isIntersecting) { en.target.classList.add("visto"); observador.unobserve(en.target); }
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  els.forEach(e => observador.observe(e));
+}
+
+// Cuenta un número de 0 al valor cuando el elemento aparece.
+export function contadores(raiz = document) {
+  raiz.querySelectorAll("[data-contar]").forEach(el => {
+    const fin = Number(el.dataset.contar), suf = el.dataset.sufijo || "";
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = fin + suf; return; }
+    const io = new IntersectionObserver((e) => {
+      if (!e[0].isIntersecting) return; io.disconnect();
+      const t0 = performance.now(), ms = 1100;
+      const paso = (t) => { const k = Math.min(1, (t - t0) / ms), v = Math.round(fin * (1 - Math.pow(1 - k, 3))); el.textContent = v + suf; if (k < 1) requestAnimationFrame(paso); };
+      requestAnimationFrame(paso);
+    }, { threshold: 0.4 });
+    io.observe(el);
+  });
+}
+
 /* ---------- Aviso breve (toast) ---------- */
 export function aviso(texto) {
   let t = document.getElementById("aviso");

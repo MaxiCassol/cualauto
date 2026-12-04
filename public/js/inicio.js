@@ -1,8 +1,8 @@
 // Portada: carrusel, cómo funciona, las cuatro tecnologías y el ejemplo de costo.
-import { app, estado, esc, chip, nombre, formatoArs } from "./base.js";
-import { calcularCosto } from "/shared/costos.js";
+import { app, estado, esc, chip, nombre, formatoArs, formatoUsd, usd, imagenAuto, creditoFoto } from "./base.js";
+import { calcularCosto, precioArs } from "/shared/costos.js";
 import { TECNOLOGIAS } from "/shared/recomendador.js";
-import { icono, ICONO_TEC, escenaAsesor, escenaTecnologias, escenaCostos, escenaCatalogo, escenaCierre } from "/ilustraciones.js";
+import { icono, ICONO_TEC, escenaCierre, diagramaTecnologia } from "/ilustraciones.js";
 
 export function vistaInicio() {
   const P = estado.params;
@@ -29,41 +29,47 @@ export function vistaInicio() {
   ];
 
   const marcas = new Set(estado.vehiculos.map(v => v.marca)).size;
+  const V = (id) => estado.vehiculos.find(v => v.id === id);
   const slides = [
-    { clase: "s-asesor", ilus: escenaAsesor(), etq: "Asesor gratuito",
+    { foto: "leapmotor-b10-reev", etq: "Asesor gratuito e independiente",
       titulo: "¿Qué auto te conviene comprar?",
       texto: "Contanos cómo lo vas a usar y en tres minutos te decimos qué tecnología te sirve, cuánto cuesta tenerlo y qué modelos ir a ver.",
       cta: `<a class="boton" href="#/asesor">Entrar al asesor</a>` },
-    { clase: "s-tec", ilus: escenaTecnologias(), etq: "Primero la tecnología",
+    { foto: "byd-atto-2-dmi", etq: "Primero la tecnología",
       titulo: "Naftero, híbrido, enchufable o eléctrico",
       texto: "No hay una mejor: hay una que encaja con cómo vivís. Te explicamos cada una sin tecnicismos.",
       cta: `<button class="boton" type="button" data-ir="tecnologias">Conocer las cuatro</button>` },
-    { clase: "s-costo", ilus: escenaCostos(["nafta", "hev", "phev", "bev"].map(t => ({ tec: t, etiqueta: TECNOLOGIAS[t].corto, proporcion: costos[t].totales.costo_uso / ref }))), etq: "El costo real",
+    { foto: "byd-yuan-pro", etq: "El costo real",
       titulo: `Un eléctrico puede gastar ${ahorro("bev")} % menos por año`,
       texto: `En energía y patente, frente a un naftero, haciendo ${costos.nafta.km_anio.toLocaleString("es-AR")} km al año en CABA. El asesor hace la cuenta con tus números.`,
       cta: `<a class="boton" href="#/asesor">Calcular para mi uso</a>` },
-    { clase: "s-catalogo", ilus: escenaCatalogo(), etq: "Sin vendedores",
+    { foto: "toyota-corolla-cross-hev", etq: "Sin vendedores",
       titulo: `${estado.vehiculos.length} modelos de ${marcas} marcas, lado a lado`,
       texto: "No vendemos autos ni cobramos comisiones. Mirá fichas, precios en dólares y pesos, y compará hasta tres.",
       cta: `<a class="boton" href="#/catalogo">Ver el catálogo</a>` }
   ];
+  const fotoSlide = (id) => { const f = estado.fotos[id]; return f ? `<img src="${estado.fotoBase}${esc(f.archivo)}" alt="" loading="${id === slides[0].foto ? "eager" : "lazy"}" decoding="async">` : `<div class="slide-dibujo">${imagenAuto(V(id))}</div>`; };
+  // Destacados: el mejor de cada tecnología para el perfil de ejemplo, más algunos con buena reventa.
+  const destacados = ["leapmotor-b10-reev", "byd-atto-2-dmi", "toyota-corolla-hev", "peugeot-208", "byd-yuan-pro", "chevrolet-tracker", "fiat-cronos", "toyota-hilux", "jeep-compass", "renault-kardian"].map(V).filter(Boolean);
 
   app.innerHTML = `
-    <section class="banner" aria-roledescription="carrusel" aria-label="Destacados">
+    <section class="banner hero-fotos" aria-roledescription="carrusel" aria-label="Destacados">
       <div class="banner-pista" id="bannerPista">
-        ${slides.map((s, i) => `<article class="slide ${s.clase}" role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${slides.length}" ${i ? 'aria-hidden="true"' : ""}>
+        ${slides.map((sl, i) => `<article class="slide" role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${slides.length}" ${i ? 'aria-hidden="true"' : ""}>
+          <div class="slide-foto">${fotoSlide(sl.foto)}</div>
+          <div class="slide-velo"></div>
           <div class="slide-texto">
-            <p class="slide-etq">${s.etq}</p>
-            <${i ? "h2" : "h1"} class="slide-tit">${esc(s.titulo)}</${i ? "h2" : "h1"}>
-            <p>${s.texto}</p>
-            <div class="slide-cta">${s.cta}</div>
+            <p class="slide-etq">${sl.etq}</p>
+            <${i ? "h2" : "h1"} class="slide-tit">${esc(sl.titulo)}</${i ? "h2" : "h1"}>
+            <p>${sl.texto}</p>
+            <div class="slide-cta">${sl.cta}</div>
           </div>
-          <div class="slide-ilus" aria-hidden="true">${s.ilus}</div>
+          <p class="slide-credito">${esc(nombre(V(sl.foto)))}${estado.fotos[sl.foto] ? ` · foto ${esc(estado.fotos[sl.foto].autor || "")} (${esc(estado.fotos[sl.foto].licencia || "")})` : ""}</p>
         </article>`).join("")}
       </div>
       <div class="banner-ctrl">
         <button class="banner-btn" type="button" data-paso="-1" aria-label="Anterior">‹</button>
-        <div class="banner-puntos">${slides.map((s, i) => `<button type="button" data-slide="${i}" aria-label="Ir a la diapositiva ${i + 1}" ${i ? "" : 'aria-current="true"'}></button>`).join("")}</div>
+        <div class="banner-puntos">${slides.map((sl, i) => `<button type="button" data-slide="${i}" aria-label="Ir a la diapositiva ${i + 1}" ${i ? "" : 'aria-current="true"'}></button>`).join("")}</div>
         <button class="banner-btn" type="button" data-paso="1" aria-label="Siguiente">›</button>
         <button class="banner-btn pausa" type="button" id="bannerPausa" aria-label="Pausar carrusel"></button>
       </div>
@@ -77,14 +83,22 @@ export function vistaInicio() {
       <a class="boton grande" href="#/asesor">Entrar al asesor →</a>
     </section>
 
-    <ul class="confianza">
-      <li>${icono("etiqueta")}<span><b>Gratis</b> y sin registrarte</span></li>
-      <li>${icono("escudo")}<span><b>Sin vendedores</b> ni comisiones</span></li>
-      <li>${icono("dolar")}<span><b>Dólar del día</b> en todos los precios</span></li>
-      <li>${icono("reloj")}<span><b>3 minutos</b> y tenés tu ranking</span></li>
+    <ul class="confianza stats reveal">
+      <li><b class="num-grande" data-contar="${estado.vehiculos.length}">0</b><span>modelos comparados</span></li>
+      <li><b class="num-grande" data-contar="${marcas}">0</b><span>marcas, de Toyota a BYD</span></li>
+      <li><b class="num-grande" data-contar="4">0</b><span>tecnologías explicadas</span></li>
+      <li><b class="num-grande" data-contar="0">0</b><span>vendedores y comisiones</span></li>
     </ul>
 
-    <section class="bloque">
+    <section class="bloque reveal destacados-sec">
+      <div class="cab-sec"><h2>Algunos de los que vas a encontrar</h2><a href="#/catalogo" class="enlace-flecha">Todo el catálogo →</a></div>
+      <div class="destacados" id="destacados">
+        ${destacados.map(v => { const pr = precioArs(v, P, estado.precios).ars; return `<a class="dest" href="#/modelo/${v.id}">${imagenAuto(v, "mini")}<div class="dest-txt"><span class="dest-nom">${esc(nombre(v))}</span>${chip(v.tecnologia)}<span class="dest-precio">${formatoUsd(usd(pr))}</span></div></a>`; }).join("")}
+      </div>
+      <div class="dest-ctrl"><button type="button" class="banner-btn" data-dest="-1" aria-label="Anteriores">‹</button><button type="button" class="banner-btn" data-dest="1" aria-label="Siguientes">›</button></div>
+    </section>
+
+    <section class="bloque reveal">
       <h2>Cómo funciona</h2>
       <div class="grilla tres pasos">
         <div class="tarjeta p-1"><span class="paso-ico">${icono("pin")}<span class="num">1</span></span><h3>Contás tu uso</h3><p>Cuántos km hacés, si podés cargar en casa, cuánta gente viaja y qué auto va con vos.</p></div>
@@ -93,17 +107,22 @@ export function vistaInicio() {
       </div>
     </section>
 
-    <section class="bloque" id="tecnologias">
+    <section class="bloque reveal" id="tecnologias">
       <h2>Las cuatro tecnologías, explicadas sin humo</h2>
-      <p class="suave">Tocá cada una para ver cuándo te conviene y con qué tener cuidado.</p>
+      <p class="suave">Qué mueve las ruedas y de dónde sale la energía. Tocá cada una para ver cuándo te conviene y con qué tener cuidado.</p>
       <div class="grilla dos tecs">
-        ${tec.map(t => `<details class="tarjeta"><summary><span class="cab"><span class="tec-ico t-${t.id}">${icono(ICONO_TEC[t.id])}</span>${chip(t.id)}<h3>${t.titulo}</h3></span><span class="como">${t.como}</span></summary>
+        ${tec.map(t => `<details class="tarjeta tec-card t-${t.id}"><summary>
+            <span class="cab"><span class="tec-ico t-${t.id}">${icono(ICONO_TEC[t.id])}</span>${chip(t.id)}<h3>${t.titulo}</h3></span>
+            <div class="tec-diag">${diagramaTecnologia(t.id)}</div>
+            <span class="como">${t.como}</span>
+            <span class="tec-leyenda"><span><i class="f-comb"></i>combustible</span><span><i class="f-elec"></i>electricidad</span><span><i class="f-mec"></i>fuerza a las ruedas</span></span>
+          </summary>
           <p class="etq">Te conviene si</p><ul>${t.bien.map(x => `<li>${x}</li>`).join("")}</ul>
           <p class="etq ojo">Ojo con</p><ul>${t.ojo.map(x => `<li>${x}</li>`).join("")}</ul></details>`).join("")}
       </div>
     </section>
 
-    <section class="bloque">
+    <section class="bloque reveal">
       <h2>Lo que el precio de lista no muestra</h2>
       <p class="suave">Alguien que viaja a Capital todos los días (unos ${costos.nafta.km_anio.toLocaleString("es-AR")} km al año), carga en casa y patenta en CABA. Sólo energía y patente, cinco años, valores de hoy.</p>
       <div class="tarjeta"><div class="costos-tec">
@@ -116,7 +135,7 @@ export function vistaInicio() {
       <p class="tras-tarjeta">La diferencia entre tecnologías puede ser mayor que la diferencia de precio entre dos modelos. Por eso el asesor calcula esto para <em>tu</em> uso, no para un promedio.</p>
     </section>
 
-    <section class="cierre-cta">
+    <section class="cierre-cta reveal">
       <div class="cierre-ilus">${escenaCierre()}</div>
       <h2>¿Arrancamos?</h2>
       <p>Ningún ranking reemplaza sentarse en el auto, pero te ahorra ir a ver los que no te sirven.</p>
@@ -126,6 +145,8 @@ export function vistaInicio() {
   // El CSP no permite estilos en línea escritos como atributo: los anchos van por CSSOM.
   app.querySelectorAll("[data-ancho]").forEach(el => { el.style.width = el.dataset.ancho + "%"; });
   app.querySelector('[data-ir="tecnologias"]').addEventListener("click", () => document.getElementById("tecnologias").scrollIntoView({ behavior: "smooth" }));
+  const dest = document.getElementById("destacados");
+  app.querySelectorAll("[data-dest]").forEach(b => b.addEventListener("click", () => dest.scrollBy({ left: Number(b.dataset.dest) * (dest.clientWidth * 0.8), behavior: "smooth" })));
   iniciarBanner();
 }
 

@@ -1,5 +1,5 @@
 // Punto de entrada: carga de datos, dólar en vivo y rutas.
-import { app, estado, esc, textoDolar, actualizarPillComparar, perfilDesdeQuery, guardar, nombre } from "./js/base.js";
+import { app, estado, esc, textoDolar, actualizarPillComparar, perfilDesdeQuery, guardar, nombre, iniciarTema, revelar, contadores } from "./js/base.js";
 import { autoSvg } from "/ilustraciones.js";
 import { vistaInicio, detenerBanner } from "./js/inicio.js";
 import { vistaAsesor } from "./js/asesor.js";
@@ -7,20 +7,17 @@ import { vistaCatalogo } from "./js/catalogo.js";
 import { vistaFicha } from "./js/ficha.js";
 import { vistaComparar } from "./js/comparar.js";
 import { vistaMetodo } from "./js/metodo.js";
+import { vistaRanking } from "./js/ranking.js";
 
 async function cargar() {
+  iniciarTema();
   if (window.__DATA__) {
     const D = window.__DATA__;
     Object.assign(estado, { vehiculos: D.vehiculos, params: D.params, precios: D.precios || {}, fuente: D.fuente || "referencia", fotos: D.fotos || {}, fotoBase: D.fotoBase || "", construido: D.construido || null, historial: D.historial || null });
     await dolarEnVivo();
   } else {
-<<<<<<< HEAD
     const [v, p] = await Promise.all([fetch("/api/vehiculos").then(r => r.json()), fetch("/api/params").then(r => r.json())]);
     Object.assign(estado, { vehiculos: v.vehiculos, precios: v.precios || {}, fuente: v.fuente, params: p, fotos: v.fotos || {}, fotoBase: "/" });
-=======
-    const [v, p] = await Promise.all([fetch("/data/vehicles.json").then(r => r.json()), fetch("/data/params.json").then(r => r.json())]);
-    Object.assign(estado, { vehiculos: v.vehiculos, precios: v.precios || {}, fuente: v.fuente || "referencia", params: p });
->>>>>>> e4a72bcbe9dd16426e2fb6579a01bb312727a3b6
   }
   if (!estado.pesos) estado.pesos = Object.fromEntries(estado.params.criterios.map(c => [c.id, c.peso]));
   pintarFuente();
@@ -56,10 +53,12 @@ function enrutar() {
   document.querySelectorAll(".top nav a").forEach(a => a.classList.toggle("activa", (a.dataset.ruta === (ruta || "inicio"))));
   actualizarPillComparar();
   detenerBanner();
-  if (ruta === "catalogo") return vistaCatalogo();
-  if (ruta === "modelo" && arg) return vistaFicha(arg);
-  if (ruta === "comparar") return vistaComparar();
-  if (ruta === "metodo") return vistaMetodo();
+  const despues = () => { revelar(app); contadores(app); };
+  if (ruta === "ranking") { vistaRanking(); window.scrollTo({ top: 0 }); return despues(); }
+  if (ruta === "catalogo") { vistaCatalogo(); return despues(); }
+  if (ruta === "modelo" && arg) { vistaFicha(arg); return despues(); }
+  if (ruta === "comparar") { vistaComparar(); return despues(); }
+  if (ruta === "metodo") { vistaMetodo(); return despues(); }
   if (ruta === "asesor") {
     // Un link compartido trae el perfil en la URL: lo cargamos y mostramos el resultado directamente.
     const desdeUrl = query ? perfilDesdeQuery(query) : null;
@@ -69,13 +68,14 @@ function enrutar() {
       estado.resultados = { ranking: [] };   // fuerza el cálculo inmediato
       history.replaceState(null, "", location.pathname + location.search + "#/asesor");
       vistaAsesor({ animar: true });
-      return;
+      return despues();
     }
     vistaAsesor();
-    return;
+    return despues();
   }
   vistaInicio();
   window.scrollTo({ top: 0 });
+  despues();
 }
 
 // Sitio estático: pide el dólar del día directo desde el navegador; si no responde en 4 s, queda el valor embebido.
