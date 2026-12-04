@@ -1,0 +1,37 @@
+name: Buscar fotos de los modelos
+# Se corre a mano desde Actions → "Buscar fotos de los modelos" → Run workflow.
+# Busca en Wikimedia Commons una foto con licencia libre para cada modelo que todavía no tiene,
+# genera la miniatura y commitea todo en main (eso dispara la publicación normal).
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Ids de modelos separados por espacio (vacío = todos los que falten)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Buscar fotos en Wikimedia Commons
+        run: node scripts/fotos-commons.mjs ${{ github.event.inputs.ids }}
+      - name: Generar miniaturas
+        run: python3 scripts/miniaturas.py
+      - name: Commitear fotos nuevas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fotos.json public/img/autos
+          git diff --cached --quiet || (git commit -m "Fotos nuevas desde Wikimedia Commons" && git pull --rebase && git push)

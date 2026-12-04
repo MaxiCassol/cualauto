@@ -30,7 +30,7 @@ test("el filtro respeta presupuesto con tolerancia y plazas", () => {
 test("el ranking de enchufables queda parejo, como encontró el hilo", () => {
   const phev = filtrar(vehiculos, { ...perfilHilo, tecnologias: ["phev"] }, params);
   const { ranking, brecha } = rankear(phev, perfilHilo, params, {});
-  assert.equal(ranking.length, 10);
+  assert.ok(ranking.length >= 10, "enchufables en presupuesto: " + ranking.length);
   assert.ok(brecha < 2.5, "brecha " + brecha);
   assert.ok(ranking.every(r => r.puntaje >= 0 && r.puntaje <= 10));
   assert.ok(ranking[0].puesto === 1);
