@@ -3,11 +3,16 @@ RewriteEngine On
 # Raíz → frontend
 RewriteRule ^$ public/public/ [L]
 
-# Requests a /data/ → public/data/ (archivos JSON estáticos)
+# /data/ → archivos JSON estáticos en public/data/
 RewriteCond %{REQUEST_URI} !^/public/data/
 RewriteRule ^data/(.*)$ public/data/$1 [L]
+
+# /shared/ → módulos JS compartidos en public/shared/
+RewriteCond %{REQUEST_URI} !^/public/shared/
+RewriteRule ^shared/(.*)$ public/shared/$1 [L]
 
 # Todo lo demás → frontend en public/public/
 RewriteCond %{REQUEST_URI} !^/public/public/
 RewriteCond %{REQUEST_URI} !^/public/data/
+RewriteCond %{REQUEST_URI} !^/public/shared/
 RewriteRule ^(.*)$ public/public/$1 [L]
