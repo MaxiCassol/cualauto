@@ -104,7 +104,7 @@ export function vistaInicio() {
             <span class="cab"><span class="tec-ico t-${t.id}">${icono(ICONO_TEC[t.id])}</span>${chip(t.id)}<h3>${t.titulo}</h3></span>
             <div class="tec-diag">${diagramaTecnologia(t.id)}</div>
             <span class="como">${t.como}</span>
-            <span class="tec-leyenda"><span><i class="f-comb"></i>combustible</span><span><i class="f-elec"></i>electricidad</span><span><i class="f-mec"></i>fuerza a las ruedas</span></span>
+            <span class="tec-leyenda">${t.id !== "bev" ? `<span><i class="f-comb"></i>combustible</span>` : ""}${t.id !== "nafta" ? `<span><i class="f-elec"></i>electricidad</span>` : ""}<span><i class="f-mec"></i>fuerza a las ruedas</span></span>
           </summary>
           <p class="etq">Te conviene si</p><ul>${t.bien.map(x => `<li>${x}</li>`).join("")}</ul>
           <p class="etq ojo">Ojo con</p><ul>${t.ojo.map(x => `<li>${x}</li>`).join("")}</ul></details>`).join("")}
@@ -113,11 +113,12 @@ export function vistaInicio() {
 
     <section class="bloque reveal seccion-suave bleed">
       <div class="cab-sec centrada"><h2>Lo que el precio de lista no muestra</h2><p class="sub-sec">Alguien que viaja a Capital todos los días (unos ${costos.nafta.km_anio.toLocaleString("es-AR")} km al año), carga en casa y patenta en CABA. Sólo energía y patente, cinco años, valores de hoy.</p></div>
-      <div class="tarjeta"><div class="costos-tec">
+      <div class="tarjeta"><div class="costos-titulo"><span class="ct-grande">Gasto en 5 años</span><span class="ct-sub">combustible o electricidad + patente, en pesos de hoy</span></div>
+      <div class="costos-tec">
         ${["nafta", "hev", "phev", "bev"].map(t => { const c = costos[t]; return `<div class="costo-fila">
           <div>${chip(t)} <span class="modelo">${esc(nombre(estado.vehiculos.find(v => v.id === ej[t])))}</span></div>
           <div class="barra"><i class="c-energia" data-ancho="${(c.totales.energia / ref) * 100}"></i><i class="c-patente" data-ancho="${(c.totales.patente / ref) * 100}"></i></div>
-          <div class="monto">${formatoArs(c.totales.costo_uso)}${t !== "nafta" ? `<small class="suave"> −${ahorro(t)} %</small>` : ""}</div></div>`; }).join("")}
+          <div class="monto">${formatoArs(c.totales.costo_uso)}${t !== "nafta" ? `<small class="ahorro-tag">${ahorro(t)} % menos</small>` : `<small class="suave">referencia</small>`}</div></div>`; }).join("")}
       </div>
       <div class="leyenda"><span><i class="c-energia"></i>Energía o combustible</span><span><i class="c-patente"></i>Patente</span></div></div>
       <p class="tras-tarjeta">La diferencia entre tecnologías puede ser mayor que la diferencia de precio entre dos modelos. Por eso el asesor calcula esto para <em>tu</em> uso, no para un promedio.</p>

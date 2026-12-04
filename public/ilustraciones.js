@@ -129,33 +129,42 @@ export function escenaComparar() {
 }
 
 
-/* ---------- Diagramas de cada tecnología: qué mueve al auto y de dónde sale la energía (320×150) ---------- */
-// Dibujo propio y esquemático: tanque, motor a combustión, batería, motor eléctrico, enchufe y ruedas, con los flujos animados.
+/* ---------- Diagramas de cada tecnología: qué mueve al auto y de dónde sale la energía ---------- */
+// Dibujo propio: el auto visto de costado y "en rayos X", con el frente a la izquierda. Adentro, tanque,
+// motor a combustión, batería, motor eléctrico y toma de carga; las líneas animadas muestran por dónde va la energía.
 const D = {
-  rueda: (x, y) => `<g class="dg-rueda"><rect x="${x - 9}" y="${y - 20}" width="18" height="40" rx="7"/><rect class="dg-llanta" x="${x - 4}" y="${y - 11}" width="8" height="22" rx="3"/></g>`,
-  tanque: (x, y) => `<g class="dg-tanque"><rect x="${x}" y="${y}" width="54" height="34" rx="10"/><path class="dg-icono" d="M${x + 27} ${y + 8}c-5 7-8 11-8 14.5a8 8 0 0 0 16 0c0-3.5-3-7.5-8-14.5z"/></g>`,
-  motorC: (x, y) => `<g class="dg-motor-c"><rect x="${x}" y="${y}" width="62" height="40" rx="8"/><rect x="${x + 8}" y="${y - 7}" width="46" height="10" rx="3"/><path class="dg-icono" d="M${x + 14} ${y + 13}h34M${x + 14} ${y + 20}h34M${x + 14} ${y + 27}h22"/></g>`,
-  bateria: (x, y, ancho = 84) => `<g class="dg-bateria"><rect x="${x}" y="${y}" width="${ancho}" height="30" rx="8"/><rect x="${x + ancho}" y="${y + 9}" width="6" height="12" rx="2"/><path class="dg-rayo" d="M${x + ancho / 2 + 3} ${y + 5}l-9 11h7l-3 9 9-11h-7z"/></g>`,
-  motorE: (x, y) => `<g class="dg-motor-e"><circle cx="${x}" cy="${y}" r="20"/><circle class="dg-icono-f" cx="${x}" cy="${y}" r="7"/><path class="dg-icono" d="M${x - 20} ${y}h-10M${x + 20} ${y}h10"/></g>`,
-  enchufe: (x, y) => `<g class="dg-enchufe"><path class="dg-cable" d="M${x} ${y}c-16 0-16 22-32 22"/><rect x="${x}" y="${y - 10}" width="16" height="20" rx="5"/><path class="dg-icono" d="M${x + 16} ${y - 5}h8M${x + 16} ${y + 5}h8"/></g>`,
+  // Carrocería tipo SUV/hatch con arcos de rueda y ventanas.
+  carroceria: `<path class="dg-carroceria" d="M22 122V98q0-14 14-18l56-10q20-30 58-38l88-2q28 0 52 30l36 10q14 4 14 22v30q0 8-8 8h-31a29 29 0 0 0-58 0H111a29 29 0 0 0-58 0H30q-8 0-8-8z"/>
+    <path class="dg-vidrio" d="M104 70q16-24 48-30l42-1v31zM202 39l34-1q20 1 42 28l1 4h-77z"/>
+    <path class="dg-suelo" d="M12 158h336"/>`,
+  rueda: (x) => `<g class="dg-rueda"><circle class="dg-cubierta" cx="${x}" cy="134" r="22"/><circle class="dg-llanta" cx="${x}" cy="134" r="12"/><circle class="dg-maza" cx="${x}" cy="134" r="4"/></g>`,
+  tanque: (x, y) => `<g class="dg-tanque"><rect x="${x}" y="${y}" width="44" height="20" rx="6"/><path class="dg-icono" d="M${x + 22} ${y + 4}c-3 4-5 6.5-5 8.5a5 5 0 0 0 10 0c0-2-2-4.5-5-8.5z"/></g>`,
+  motorC: (x, y) => `<g class="dg-motor-c"><rect x="${x}" y="${y}" width="52" height="21" rx="5"/><path class="dg-icono" d="M${x + 10} ${y + 7}h32M${x + 10} ${y + 11}h32M${x + 10} ${y + 15}h20"/></g>`,
+  bateria: (x, y, ancho) => `<g class="dg-bateria"><rect x="${x}" y="${y}" width="${ancho}" height="16" rx="5"/><rect x="${x + ancho}" y="${y + 4}" width="4" height="8" rx="1.5"/><path class="dg-rayo" d="M${x + ancho / 2 + 2} ${y + 2.5}l-6 6.5h4l-2 4.5 6-6.5h-4z"/></g>`,
+  motorE: (x, y) => `<g class="dg-motor-e"><circle cx="${x}" cy="${y}" r="12"/><circle class="dg-icono-f" cx="${x}" cy="${y}" r="4.5"/></g>`,
+  // Toma de carga en el guardabarros trasero y cable con la ficha afuera del auto.
+  enchufe: `<g class="dg-enchufe"><rect class="dg-toma" x="312" y="80" width="10" height="14" rx="3"/><path class="dg-cable" d="M322 87c16 0 22 18 19 41"/><rect x="334" y="128" width="14" height="13" rx="3"/><path class="dg-icono" d="M338 141v6M344 141v6"/></g>`,
   flujo: (d, clase) => `<path class="dg-flujo ${clase}" d="${d}"/>`
 };
+// Ruedas delantera (x 82) y trasera (x 272); los motores mandan fuerza a la maza delantera.
 export function diagramaTecnologia(tec) {
-  const chasis = `<rect class="dg-chasis" x="28" y="18" width="264" height="114" rx="26"/>${D.rueda(40, 44)}${D.rueda(280, 44)}${D.rueda(40, 106)}${D.rueda(280, 106)}`;
-  const ejes = `<path class="dg-eje" d="M49 44h22M249 44h22M49 106h22M249 106h22"/>`;
+  const ruedas = D.rueda(82) + D.rueda(272);
   let cuerpo = "";
   if (tec === "nafta" || tec === "diesel") {
-    cuerpo = `${D.tanque(214, 58)}${D.motorC(84, 54)}
-      ${D.flujo("M214 75H146", "f-comb")}${D.flujo("M115 54V44H72M115 94v12H72", "f-mec")}`;
+    cuerpo = `${D.tanque(250, 78)}${D.motorC(36, 80)}
+      ${D.flujo("M250 88H88", "f-comb")}${D.flujo("M62 101L78 128", "f-mec")}`;
   } else if (tec === "hev") {
-    cuerpo = `${D.tanque(228, 50)}${D.motorC(60, 36)}${D.bateria(170, 100, 60)}${D.motorE(140, 72)}
-      ${D.flujo("M228 67H122", "f-comb")}${D.flujo("M170 115H140V92", "f-elec")}${D.flujo("M91 36V44H72M120 72h-28", "f-mec")}${D.flujo("M140 52V44H72", "f-mec")}`;
+    cuerpo = `${D.tanque(250, 78)}${D.motorC(36, 80)}${D.motorE(116, 96)}${D.bateria(178, 108, 46)}
+      ${D.flujo("M250 82H88", "f-comb")}${D.flujo("M178 116H130q-14 0-14-8", "f-elec")}
+      ${D.flujo("M58 101L76 127", "f-mec")}${D.flujo("M108 105L89 127", "f-mec")}`;
   } else if (tec === "phev") {
-    cuerpo = `${D.tanque(236, 36)}${D.motorC(60, 34)}${D.bateria(168, 104, 96)}${D.motorE(136, 72)}${D.enchufe(300, 118)}
-      ${D.flujo("M236 53H122", "f-comb")}${D.flujo("M168 119H136V92", "f-elec")}${D.flujo("M268 118v-3", "f-elec")}${D.flujo("M91 34V44H72M116 72H92", "f-mec")}${D.flujo("M136 52V44H72", "f-mec")}`;
+    cuerpo = `${D.tanque(250, 78)}${D.motorC(36, 80)}${D.motorE(116, 96)}${D.bateria(126, 110, 104)}${D.enchufe}
+      ${D.flujo("M250 82H88", "f-comb")}${D.flujo("M126 118h-10v-10", "f-elec")}${D.flujo("M317 94q0 24-83 24", "f-elec")}
+      ${D.flujo("M58 101L76 127", "f-mec")}${D.flujo("M108 105L89 127", "f-mec")}`;
   } else {
-    cuerpo = `${D.bateria(96, 60, 120)}${D.motorE(236, 75)}${D.enchufe(300, 118)}${D.motorE(84, 106)}
-      ${D.flujo("M216 75H104", "f-elec")}${D.flujo("M222 75v31h-118", "f-elec")}${D.flujo("M256 75h8v-31H249M256 75h8v31H249", "f-mec")}${D.flujo("M64 106H72", "f-mec")}`;
+    cuerpo = `${D.motorE(64, 90)}${D.bateria(116, 110, 124)}${D.enchufe}
+      ${D.flujo("M116 118H96q-18 0-24-18", "f-elec")}${D.flujo("M317 94q0 24-73 24", "f-elec")}
+      ${D.flujo("M60 102L77 127", "f-mec")}`;
   }
-  return `<svg class="diagrama t-${tec}" viewBox="0 0 330 150" aria-hidden="true">${chasis}${ejes}${cuerpo}</svg>`;
+  return `<svg class="diagrama t-${tec}" viewBox="0 0 360 166" aria-hidden="true">${D.carroceria}${cuerpo}${ruedas}</svg>`;
 }

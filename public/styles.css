@@ -673,15 +673,16 @@ h2 { font-size: clamp(24px, 3.6vw, 30px); }
 .tec-card > summary .cab { display: flex; align-items: center; gap: 10px; }
 .tec-diag { margin: 12px 0 6px; border-radius: 14px; background: var(--superficie-2); padding: 8px 6px 2px; }
 .diagrama { width: 100%; height: auto; display: block; }
-.dg-chasis { fill: var(--superficie); stroke: var(--linea); stroke-width: 2; }
-.dg-rueda rect:first-child { fill: var(--tinta); opacity: .85; } .dg-llanta { fill: var(--superficie-2); }
-.dg-eje { stroke: var(--tinta-suave); stroke-width: 3; opacity: .35; }
+.dg-carroceria { fill: var(--superficie); stroke: var(--tinta-suave); stroke-width: 2.5; stroke-linejoin: round; }
+.dg-vidrio { fill: var(--tinta-suave); opacity: .14; }
+.dg-suelo { stroke: var(--linea); stroke-width: 2; stroke-linecap: round; }
+.dg-cubierta { fill: var(--tinta); } .dg-llanta { fill: var(--superficie-2); stroke: var(--tinta-suave); stroke-width: 1.5; } .dg-maza { fill: var(--tinta-suave); }
 .dg-tanque rect { fill: #FFB547; } .dg-tanque .dg-icono { fill: #fff; }
-.dg-motor-c rect { fill: #AEB6C6; } .dg-motor-c .dg-icono { stroke: #fff; stroke-width: 2; stroke-linecap: round; fill: none; }
+.dg-motor-c rect { fill: #AEB6C6; } .dg-motor-c .dg-icono { stroke: #fff; stroke-width: 1.8; stroke-linecap: round; fill: none; }
 .dg-bateria rect { fill: #22B57A; } .dg-rayo { fill: #fff; }
 .dg-motor-e circle:first-child { fill: #3B8CFF; } .dg-icono-f { fill: #fff; } .dg-motor-e .dg-icono { stroke: #3B8CFF; stroke-width: 3; stroke-linecap: round; }
-.dg-enchufe rect { fill: var(--tinta); } .dg-enchufe .dg-icono { stroke: var(--tinta); stroke-width: 2.5; stroke-linecap: round; } .dg-cable { fill: none; stroke: var(--tinta); stroke-width: 2.5; }
-.dg-flujo { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 6 8; animation: fluir 1.2s linear infinite; }
+.dg-enchufe rect { fill: var(--tinta); } .dg-enchufe .dg-toma { fill: #22B57A; } .dg-enchufe .dg-icono { stroke: var(--tinta); stroke-width: 2.5; stroke-linecap: round; } .dg-cable { fill: none; stroke: var(--tinta); stroke-width: 2.5; stroke-linecap: round; }
+.dg-flujo { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 6 8; animation: fluir 1.2s linear infinite; }
 .dg-flujo.f-comb { stroke: #FFB547; } .dg-flujo.f-elec { stroke: #22B57A; } .dg-flujo.f-mec { stroke: var(--tinta-suave); stroke-dasharray: 3 7; animation-duration: .8s; }
 @keyframes fluir { to { stroke-dashoffset: -28; } }
 .tec-leyenda { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; font-size: 12px; color: var(--tinta-suave); margin-top: 6px; }
@@ -785,11 +786,13 @@ body { overflow-x: hidden; }
   background: radial-gradient(1200px 600px at 20% 0%, rgba(45, 212, 191, .18), transparent 60%), radial-gradient(900px 500px at 90% 100%, rgba(96, 165, 250, .18), transparent 60%), #0B1020; color: var(--tinta); }
 .seccion-oscura .tarjeta, .seccion-oscura details.tarjeta { background: rgba(20, 27, 48, .72); border-color: rgba(255, 255, 255, .08); backdrop-filter: blur(10px); }
 .seccion-oscura .tec-diag { background: rgba(255, 255, 255, .04); }
-.seccion-oscura .dg-chasis { fill: rgba(255, 255, 255, .03); stroke: rgba(255, 255, 255, .18); }
-.seccion-oscura .dg-rueda rect:first-child { fill: #E9EDF8; opacity: .9; } .seccion-oscura .dg-llanta { fill: #1B2340; }
-.seccion-oscura .dg-eje { stroke: #A3ADC6; }
+.seccion-oscura .dg-carroceria { fill: rgba(255, 255, 255, .04); stroke: rgba(233, 237, 248, .55); }
+.seccion-oscura .dg-vidrio { fill: #A3ADC6; opacity: .16; }
+.seccion-oscura .dg-suelo { stroke: rgba(255, 255, 255, .14); }
+.seccion-oscura .dg-cubierta { fill: #0B1020; stroke: rgba(233, 237, 248, .7); stroke-width: 2; } .seccion-oscura .dg-llanta { fill: #2A3352; stroke: #A3ADC6; } .seccion-oscura .dg-maza { fill: #E9EDF8; }
 .seccion-oscura .dg-enchufe rect, .seccion-oscura .dg-cable, .seccion-oscura .dg-enchufe .dg-icono { fill: #E9EDF8; stroke: #E9EDF8; }
 .seccion-oscura .dg-enchufe .dg-icono, .seccion-oscura .dg-cable { fill: none; }
+.seccion-oscura .dg-enchufe .dg-toma { fill: #22B57A; stroke: none; }
 .seccion-oscura .tec-card h3, .seccion-oscura .tec-card ul { color: var(--tinta); }
 .seccion-oscura .tec-card .etq { color: var(--acento-tinta); } .seccion-oscura .tec-card .etq.ojo { color: var(--ambar); }
 .seccion-oscura .tecs summary::after { color: var(--tinta-suave); }
@@ -839,3 +842,13 @@ body { overflow-x: hidden; }
 .ranking-cab select { padding: 8px 12px; border: 1px solid var(--linea); border-radius: 10px; background: var(--superficie); font-weight: 500; }
 .rank .n small { display: block; font-size: 11px; font-weight: 500; color: var(--tinta-suave); margin-top: 2px; }
 .dato-orden { margin: 2px 0 6px; font-size: 14px; color: var(--acento-tinta); }
+
+/* Título del gráfico de gasto en la portada */
+.costos-titulo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid var(--linea); }
+.ct-grande { font-family: Sora, Figtree, system-ui, sans-serif; font-size: clamp(22px, 3vw, 30px); font-weight: 800; letter-spacing: -.02em; }
+.ct-sub { color: var(--tinta-suave); font-size: 15px; }
+.costo-fila .monto small { display: block; font-size: 13px; font-weight: 600; }
+.ahorro-tag { color: #22B57A; }
+
+/* El color de tecnología (.t-*) no debe teñir los contornos de las piezas del diagrama */
+svg.diagrama { stroke: none; }
