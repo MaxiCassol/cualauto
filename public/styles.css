@@ -828,3 +828,7 @@ body { overflow-x: hidden; }
 .bleed > * { max-width: var(--max); margin-left: auto; margin-right: auto; }
 .bleed > .cab-sec.centrada { max-width: 720px; }
 @media (min-width: 721px) { .grilla.tecs { grid-template-columns: repeat(2, 1fr); align-items: stretch; max-width: 920px; margin-inline: auto; } }
+
+/* Provincia: desplegable con la alícuota de patente */
+.fila-jur { max-width: 420px; }
+.select-jur { width: 100%; padding: 11px 14px; border: 1px solid var(--linea); border-radius: 12px; background: var(--superficie); }

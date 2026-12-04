@@ -10,10 +10,19 @@ export const PASOS = [
   { id: 4, nombre: "Cómo va con vos" }
 ];
 
+function notaJurisdiccion(j) {
+  if (!j) return "";
+  const pct = (j.alicuota_anual * 100).toFixed(1).replace(".", ",");
+  if (j.id === "caba") return `En CABA la patente ronda el ${pct} % anual del valor, pero híbridos y enchufables no pagan los dos primeros años y los eléctricos, ninguno de los cinco.`;
+  return `En ${j.nombre} la patente ronda el ${pct} % anual del valor del auto${j.municipal ? " (la cobra cada municipio, así que varía según dónde vivas)" : ""}. Es un promedio: si conocés tu alícuota, cargala abajo.`;
+}
+
 export function vistaAsesor(opciones = {}) {
   const p = estado.perfil, P = estado.params;
   const tarifas = P.electricidad.tarifas.map(t => `<option value="${t.id}" ${p.tarifa_id === t.id ? "selected" : ""}>${esc(t.nombre)} · $ ${t.ars_kwh}/kWh</option>`).join("");
-  const jur = P.patente.jurisdicciones.map(j => `<label><input type="radio" name="jurisdiccion" value="${j.id}" ${p.jurisdiccion === j.id ? "checked" : ""}>${esc(j.nombre)}</label>`).join("");
+  const jurs = [...P.patente.jurisdicciones].sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+  const jurActual = P.patente.jurisdicciones.find(j => j.id === p.jurisdiccion) || P.patente.jurisdicciones.find(j => j.id === P.patente.jurisdiccion_default);
+  const jur = `<select name="jurisdiccion" id="jurisdiccion" class="select-jur">${jurs.map(j => `<option value="${j.id}" ${jurActual?.id === j.id ? "selected" : ""}>${esc(j.nombre)} · patente ~${(j.alicuota_anual * 100).toFixed(1).replace(".", ",")} % anual</option>`).join("")}</select>`;
   const opc = (name, valores, actual, etiquetas) => valores.map((v, i) => `<label><input type="radio" name="${name}" value="${v}" ${String(actual) === String(v) ? "checked" : ""}>${etiquetas[i]}</label>`).join("");
   const conResultados = !!estado.resultados && !opciones.editar;
   if (!conResultados) estado.paso = opciones.paso || 1;
@@ -61,8 +70,8 @@ export function vistaAsesor(opciones = {}) {
         </div>
         <div class="pregunta">
           <span class="titulo">¿Dónde lo vas a patentar?</span>
-          <div class="opciones">${jur}</div>
-          <p class="ayuda">En CABA los híbridos y enchufables no pagan patente los dos primeros años y los eléctricos, ninguno de los cinco. En el resto usamos una alícuota aproximada.</p>
+          <div class="fila-jur">${jur}</div>
+          <p class="ayuda" id="ayudaJur">${notaJurisdiccion(jurActual)}</p>
           <details class="detalle-suave" ${p.alicuota_patente != null ? "open" : ""}><summary>Conozco mi alícuota de patente</summary>
             <div class="fila" style="margin-top:8px"><div><label for="alicuota" class="suave" style="font-size:14px">Porcentaje anual sobre el valor del auto</label>
             <input type="number" id="alicuota" name="alicuota_pct" min="0" max="10" step="0.1" placeholder="${(P.patente.jurisdicciones.find(j => j.id === p.jurisdiccion)?.alicuota_anual * 100 || 2).toFixed(1)}" value="${p.alicuota_patente != null ? (p.alicuota_patente * 100).toFixed(1) : ""}"></div>
@@ -97,8 +106,8 @@ export function vistaAsesor(opciones = {}) {
         </div>
         <div class="pregunta">
           <span class="titulo">¿Querés limitar la tecnología?</span>
-          <div class="opciones">${Object.entries(TECNOLOGIAS).map(([id, t]) => `<label><input type="checkbox" name="tecnologias" value="${id}" ${p.tecnologias?.includes(id) ? "checked" : ""}>${t.nombre}</label>`).join("")}</div>
-          <p class="ayuda">Si no marcás nada, comparamos todas.</p>
+          <div class="opciones"><label><input type="checkbox" name="tec_igual" value="1" ${!p.tecnologias?.length ? "checked" : ""}>Me da igual, comparen todas</label>${Object.entries(TECNOLOGIAS).map(([id, t]) => `<label><input type="checkbox" name="tecnologias" value="${id}" ${p.tecnologias?.includes(id) ? "checked" : ""}>${t.nombre}</label>`).join("")}</div>
+          <p class="ayuda">Podés marcar una o varias; con "me da igual" entran todas y te decimos cuál conviene.</p>
         </div>
       </fieldset>
 
@@ -142,7 +151,13 @@ export function vistaAsesor(opciones = {}) {
     if (t.name === "carga_casa") document.getElementById("cargaExtra").hidden = t.value !== "1";
     if (t.name === "condicion") document.getElementById("usadoExtra").hidden = t.value !== "usado";
     if (t.name === "uso") document.getElementById("usoSec").hidden = t.value === "indistinto";
-    if (t.name === "jurisdiccion") document.getElementById("alicuota").placeholder = ((P.patente.jurisdicciones.find(j => j.id === t.value)?.alicuota_anual || 0.02) * 100).toFixed(1);
+    if (t.name === "jurisdiccion") {
+      const j = P.patente.jurisdicciones.find(x => x.id === t.value);
+      document.getElementById("alicuota").placeholder = ((j?.alicuota_anual || 0.02) * 100).toFixed(1);
+      document.getElementById("ayudaJur").textContent = notaJurisdiccion(j);
+    }
+    if (t.name === "tec_igual" && t.checked) form.querySelectorAll('[name="tecnologias"]').forEach(c => { c.checked = false; });
+    if (t.name === "tecnologias") { const alguna = form.querySelectorAll('[name="tecnologias"]:checked').length > 0; form.querySelector('[name="tec_igual"]').checked = !alguna; }
     if (t.name === "caracter") { const marcados = form.querySelectorAll('[name="caracter"]:checked'); if (marcados.length > 3) t.checked = false; }
     document.getElementById("kmAnio").textContent = n(kmAnio(leerPerfil(form)));
   });

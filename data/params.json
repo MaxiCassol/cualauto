@@ -30,12 +30,12 @@
     "solar_reduccion": 0.7
   },
   "patente": {
-    "nota": "Alícuota anual aproximada sobre la valuación del auto. Las provincias usan escalas progresivas y las valuaciones fiscales no coinciden con el precio de lista: tomá estos valores como orden de magnitud y, si conocés tu alícuota, cargala en el asesor.",
+    "nota": "Alícuota anual efectiva aproximada sobre el valor de un 0 km, según el relevamiento del Instituto de Economía de UADE (2026) de la legislación provincial y municipal. Las escalas son progresivas y las valuaciones fiscales no coinciden con el precio de lista: tomá estos valores como orden de magnitud y, si conocés tu alícuota, cargala en el asesor.",
     "jurisdicciones": [
       {
         "id": "caba",
         "nombre": "CABA",
-        "alicuota_anual": 0.027,
+        "alicuota_anual": 0.029,
         "beneficio": {
           "hev": [
             0,
@@ -59,45 +59,195 @@
             0
           ]
         },
-        "fuente": "AGIP, régimen de patente diferencial para híbridos y eléctricos (extendido en septiembre 2026)"
+        "fuente": "AGIP: alícuota efectiva ~2,9 % sobre un 0 km (INECO-UADE 2026). Régimen diferencial para híbridos y eléctricos (extendido en septiembre 2026)."
       },
       {
         "id": "pba",
         "nombre": "Buenos Aires",
-        "alicuota_anual": 0.032,
+        "alicuota_anual": 0.016,
         "beneficio": {},
-        "fuente": "ARBA, escala progresiva (aprox. 3 a 4,5 %). Verificar beneficios vigentes para electrificados."
+        "municipal": false,
+        "fuente": "ARBA, escala progresiva. Alícuota efectiva ~1.6 % sobre un 0 km (INECO-UADE 2026)."
+      },
+      {
+        "id": "catamarca",
+        "nombre": "Catamarca",
+        "alicuota_anual": 0.02,
+        "beneficio": {},
+        "municipal": false,
+        "fuente": "Rentas Catamarca. Alícuota efectiva ~2.0 % sobre un 0 km (INECO-UADE 2026)."
+      },
+      {
+        "id": "chaco",
+        "nombre": "Chaco",
+        "alicuota_anual": 0.02,
+        "beneficio": {},
+        "municipal": true,
+        "fuente": "cobro municipal; promedio estimado. Alícuota efectiva ~2.0 % sobre un 0 km (INECO-UADE 2026)."
+      },
+      {
+        "id": "chubut",
+        "nombre": "Chubut",
+        "alicuota_anual": 0.027,
+        "beneficio": {},
+        "municipal": true,
+        "fuente": "cobro municipal. Alícuota efectiva ~2.7 % sobre un 0 km (INECO-UADE 2026)."
       },
       {
         "id": "cordoba",
         "nombre": "Córdoba",
-        "alicuota_anual": 0.016,
+        "alicuota_anual": 0.011,
         "beneficio": {},
-        "fuente": "Rentas Córdoba (aprox. 1,5 a 2 %). Algunos municipios cobran un adicional."
+        "municipal": false,
+        "fuente": "Rentas Córdoba; la más baja del país. Algunos municipios cobran un adicional. Alícuota efectiva ~1.1 % sobre un 0 km (INECO-UADE 2026)."
       },
       {
-        "id": "santafe",
-        "nombre": "Santa Fe",
-        "alicuota_anual": 0.017,
+        "id": "corrientes",
+        "nombre": "Corrientes",
+        "alicuota_anual": 0.025,
         "beneficio": {},
-        "fuente": "API Santa Fe (aprox. 1,5 a 2 %)."
+        "municipal": true,
+        "fuente": "cobro municipal. Alícuota efectiva ~2.5 % sobre un 0 km (INECO-UADE 2026)."
+      },
+      {
+        "id": "entrerios",
+        "nombre": "Entre Ríos",
+        "alicuota_anual": 0.033,
+        "beneficio": {},
+        "municipal": false,
+        "fuente": "ATER. Alícuota efectiva ~3.3 % sobre un 0 km (INECO-UADE 2026)."
+      },
+      {
+        "id": "formosa",
+        "nombre": "Formosa",
+        "alicuota_anual": 0.02,
+        "beneficio": {},
+        "municipal": true,
+        "fuente": "cobro municipal. Alícuota efectiva ~2.0 % sobre un 0 km (INECO-UADE 2026)."
+      },
+      {
+        "id": "jujuy",
+        "nombre": "Jujuy",
+        "alicuota_anual": 0.02,
+        "beneficio": {},
+        "municipal": true,
+        "fuente": "cobro municipal. Alícuota efectiva ~2.0 % sobre un 0 km (INECO-UADE 2026)."
+      },
+      {
+        "id": "lapampa",
+        "nombre": "La Pampa",
+        "alicuota_anual": 0.024,
+        "beneficio": {},
+        "municipal": false,
+        "fuente": "DGR La Pampa. Alícuota efectiva ~2.4 % sobre un 0 km (INECO-UADE 2026)."
+      },
+      {
+        "id": "larioja",
+        "nombre": "La Rioja",
+        "alicuota_anual": 0.025,
+        "beneficio": {},
+        "municipal": false,
+        "fuente": "DGIP La Rioja. Alícuota efectiva ~2.5 % sobre un 0 km (INECO-UADE 2026)."
       },
       {
         "id": "mendoza",
         "nombre": "Mendoza",
-        "alicuota_anual": 0.015,
+        "alicuota_anual": 0.018,
         "beneficio": {},
-        "fuente": "ATM Mendoza (aprox. 1,5 %)."
+        "municipal": false,
+        "fuente": "ATM Mendoza. Alícuota efectiva ~1.8 % sobre un 0 km (INECO-UADE 2026)."
       },
       {
-        "id": "otra",
-        "nombre": "Otra provincia",
+        "id": "misiones",
+        "nombre": "Misiones",
         "alicuota_anual": 0.02,
         "beneficio": {},
-        "fuente": "Promedio orientativo. Cargá la alícuota de tu provincia."
+        "municipal": true,
+        "fuente": "cobro municipal. Alícuota efectiva ~2.0 % sobre un 0 km (INECO-UADE 2026)."
+      },
+      {
+        "id": "neuquen",
+        "nombre": "Neuquén",
+        "alicuota_anual": 0.02,
+        "beneficio": {},
+        "municipal": true,
+        "fuente": "cobro municipal. Alícuota efectiva ~2.0 % sobre un 0 km (INECO-UADE 2026)."
+      },
+      {
+        "id": "rionegro",
+        "nombre": "Río Negro",
+        "alicuota_anual": 0.035,
+        "beneficio": {},
+        "municipal": false,
+        "fuente": "ART Río Negro; la más alta del país. Alícuota efectiva ~3.5 % sobre un 0 km (INECO-UADE 2026)."
+      },
+      {
+        "id": "salta",
+        "nombre": "Salta",
+        "alicuota_anual": 0.02,
+        "beneficio": {},
+        "municipal": true,
+        "fuente": "cobro municipal. Alícuota efectiva ~2.0 % sobre un 0 km (INECO-UADE 2026)."
+      },
+      {
+        "id": "sanjuan",
+        "nombre": "San Juan",
+        "alicuota_anual": 0.02,
+        "beneficio": {},
+        "municipal": false,
+        "fuente": "DGR San Juan. Alícuota efectiva ~2.0 % sobre un 0 km (INECO-UADE 2026)."
+      },
+      {
+        "id": "sanluis",
+        "nombre": "San Luis",
+        "alicuota_anual": 0.029,
+        "beneficio": {},
+        "municipal": false,
+        "fuente": "DPIP San Luis. Alícuota efectiva ~2.9 % sobre un 0 km (INECO-UADE 2026)."
+      },
+      {
+        "id": "santacruz",
+        "nombre": "Santa Cruz",
+        "alicuota_anual": 0.02,
+        "beneficio": {},
+        "municipal": true,
+        "fuente": "cobro municipal; promedio estimado. Alícuota efectiva ~2.0 % sobre un 0 km (INECO-UADE 2026)."
+      },
+      {
+        "id": "santafe",
+        "nombre": "Santa Fe",
+        "alicuota_anual": 0.02,
+        "beneficio": {},
+        "municipal": false,
+        "fuente": "API Santa Fe. Alícuota efectiva ~2.0 % sobre un 0 km (INECO-UADE 2026)."
+      },
+      {
+        "id": "santiago",
+        "nombre": "Santiago del Estero",
+        "alicuota_anual": 0.02,
+        "beneficio": {},
+        "municipal": true,
+        "fuente": "cobro municipal; promedio estimado. Alícuota efectiva ~2.0 % sobre un 0 km (INECO-UADE 2026)."
+      },
+      {
+        "id": "tierradelfuego",
+        "nombre": "Tierra del Fuego",
+        "alicuota_anual": 0.025,
+        "beneficio": {},
+        "municipal": true,
+        "fuente": "cobro municipal. Alícuota efectiva ~2.5 % sobre un 0 km (INECO-UADE 2026)."
+      },
+      {
+        "id": "tucuman",
+        "nombre": "Tucumán",
+        "alicuota_anual": 0.02,
+        "beneficio": {},
+        "municipal": false,
+        "fuente": "DGR Tucumán. Alícuota efectiva ~2.0 % sobre un 0 km (INECO-UADE 2026)."
       }
     ],
-    "jurisdiccion_default": "caba"
+    "jurisdiccion_default": "caba",
+    "fuente_general": "INECO-UADE, 'Patentar un auto en Argentina: el mapa de las provincias más caras y más baratas' (mayo 2026)"
   },
   "seguro": {
     "nota": "Prima anual aproximada como porcentaje del valor del auto, terceros completo.",
