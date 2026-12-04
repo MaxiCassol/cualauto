@@ -11,7 +11,7 @@ import { vistaMetodo } from "./js/metodo.js";
 async function cargar() {
   if (window.__DATA__) {
     const D = window.__DATA__;
-    Object.assign(estado, { vehiculos: D.vehiculos, params: D.params, precios: D.precios || {}, fuente: D.fuente || "referencia", fotos: D.fotos || {}, fotoBase: D.fotoBase || "", construido: D.construido || null });
+    Object.assign(estado, { vehiculos: D.vehiculos, params: D.params, precios: D.precios || {}, fuente: D.fuente || "referencia", fotos: D.fotos || {}, fotoBase: D.fotoBase || "", construido: D.construido || null, historial: D.historial || null });
     await dolarEnVivo();
   } else {
     const [v, p] = await Promise.all([fetch("/api/vehiculos").then(r => r.json()), fetch("/api/params").then(r => r.json())]);

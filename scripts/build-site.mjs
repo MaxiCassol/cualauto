@@ -25,8 +25,17 @@ for (const [id, f] of Object.entries(leerJson("data/fotos.json") || {})) {
   fotos[id] = { ...f, mini: existsSync(path.join("public", mini)) ? mini : undefined };
 }
 
+// Historial de precios: los últimos 120 días, sólo fechas y valores, para que el HTML no crezca de más.
+const hist = leerJson("data/historial-precios.json");
+let historial = null;
+if (hist?.dias) {
+  const fechas = Object.keys(hist.dias).sort().slice(-120);
+  historial = { fechas, dolar: fechas.map(f => hist.dias[f].dolar), precios: {} };
+  for (const v of cargarVehiculos()) historial.precios[v.id] = fechas.map(f => hist.dias[f].precios?.[v.id] ?? null);
+}
+
 const data = {
-  vehiculos: cargarVehiculos(), params, precios, fotos, fotoBase: "",
+  vehiculos: cargarVehiculos(), params, precios, fotos, fotoBase: "", historial,
   fuente: Object.keys(precios).length ? "infoauto" : "referencia", construido: new Date().toISOString()
 };
 

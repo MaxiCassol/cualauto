@@ -4,11 +4,11 @@ on:
     branches: [main]
   pull_request:
   schedule:
-    - cron: "0 9 * * *"     # todos los días 06:00 Argentina: refresca precios y dólar
+    - cron: "0 9 * * *"     # todos los días 06:00 Argentina: refresca precios, dólar e historial
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -28,12 +28,19 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm test
-      - name: Actualizar precios y dólar
+      - name: Actualizar precios, dólar e historial
         env:
           INFOAUTO_USER: ${{ secrets.INFOAUTO_USER }}
           INFOAUTO_PASS: ${{ secrets.INFOAUTO_PASS }}
           DOLAR_TIPO: ${{ vars.DOLAR_TIPO || 'blue' }}
         run: node scripts/actualizar-datos.mjs
+      - name: Guardar el historial en el repo
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/historial-precios.json
+          git diff --cached --quiet || (git commit -m "Historial de precios $(date -u +%F) [skip ci]" && git push)
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

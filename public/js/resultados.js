@@ -1,5 +1,5 @@
 // Resultados del asesor: barra de resumen, tecnología, costos, ranking y checklist.
-import { estado, esc, n, usd, chip, nombre, leer, guardar, kmAnio, formatoArs, formatoUsd, imagenAuto, toggleComparar, urlCompartir, aviso, textoActualizacion } from "./base.js";
+import { estado, esc, n, usd, chip, nombre, leer, guardar, kmAnio, formatoArs, formatoUsd, imagenAuto, toggleComparar, urlCompartir, aviso, textoActualizacion, variacionDesdeVisita, fechaCorta } from "./base.js";
 import { lecturaBrecha, filtrar } from "/shared/recomendador.js";
 import { calcularCosto, precioArs, curvaDepreciacion } from "/shared/costos.js";
 import { mesesRecupero, valorPermuta } from "/shared/financiacion.js";
@@ -22,6 +22,7 @@ export function pintarResultados({ animar = false } = {}) {
       </div>
       <div class="resumen-acciones">
         <button type="button" class="boton chico secundario" data-editar="1">Editar</button>
+        <button type="button" class="boton chico secundario" id="pdf" title="Guardar o imprimir el resultado">PDF</button>
         <button type="button" class="boton chico" id="compartir">Compartir</button>
       </div>
     </div>`;
@@ -90,9 +91,24 @@ export function pintarResultados({ animar = false } = {}) {
     <span class="escala" style="left:0">${lo}</span><span class="escala" style="left:100%">${hi}</span></div>`;
 
   // 5. Ranking
+  const primero = ranking[0];
+  const sumaPesos = criterios.reduce((a, c) => a + c.peso, 0) || 1;
   const rankHtml = ranking.slice(0, 10).map((r, i) => {
     const v = r.vehiculo, c = r.costo;
     const enComp = estado.comparar.includes(v.id);
+    const variacion = variacionDesdeVisita(v.id, c.precio.ars);
+    // Desglose frente al primero: en qué criterios gana, en cuáles pierde y cuánto pesa cada uno en la nota final.
+    const desglose = criterios.filter(x => x.peso > 0).map(x => {
+      const mio = r.puntajes[x.id], top = primero.puntajes[x.id], dif = (mio - top) * x.peso / sumaPesos;
+      return `<div class="desg-fila"><span class="desg-nom">${esc(x.nombre)} <small>${x.peso} %</small></span>
+        <span class="desg-barras"><i class="b-top" style="--w:${top * 10}%"></i><i class="b-mio" style="--w:${mio * 10}%"></i></span>
+        <span class="desg-val">${mio.toFixed(1)}${i ? ` <small class="${dif > 0.005 ? "bien" : dif < -0.005 ? "regular" : "suave"}">${dif > 0.005 ? "+" : ""}${dif.toFixed(2)}</small>` : ""}</span></div>`;
+    }).join("");
+    const resumenDesg = i === 0 ? "Es el que mejor suma con tus pesos. Las barras muestran su nota en cada criterio." : (() => {
+      const difs = criterios.filter(x => x.peso > 0).map(x => ({ x, d: (r.puntajes[x.id] - primero.puntajes[x.id]) * x.peso / sumaPesos })).sort((a, b) => a.d - b.d);
+      const pierde = difs.filter(d => d.d < -0.05).slice(0, 2).map(d => d.x.nombre.toLowerCase()), gana = difs.filter(d => d.d > 0.05).slice(-2).map(d => d.x.nombre.toLowerCase());
+      return `Queda ${r.diferencia_con_primero.toFixed(2)} puntos abajo del ${esc(nombre(primero.vehiculo))}${pierde.length ? `, sobre todo por ${pierde.join(" y ")}` : ""}${gana.length ? `; le gana en ${gana.join(" y ")}` : ""}.`;
+    })();
     return `<article class="rank" style="--i:${i}" data-id="${v.id}">
       <div class="n">${r.puesto}</div>
       <div>
@@ -104,10 +120,15 @@ export function pintarResultados({ animar = false } = {}) {
           <span>Todo incluido <b class="por-mes" data-v="${c.totales.por_mes}">${formatoArs(c.totales.por_mes)}</b>/mes</span>
           ${v.seguridad_ncap != null ? `<span>Latin NCAP <b>${v.seguridad_ncap} ★</b></span>` : ""}
           ${p.condicion === "usado" ? `<span>Modelo ${c.precio.anio}</span>` : ""}
+          ${variacion ? `<span class="var ${variacion.pct > 0 ? "sube" : "baja"}">${variacion.pct > 0 ? "↑" : "↓"} ${Math.abs(variacion.pct)} % desde tu visita del ${fechaCorta(variacion.fecha)}</span>` : ""}
         </div>
         ${r.va_con_vos?.length ? `<p class="vavos">Va con vos: ${esc(r.va_con_vos.join(" · "))}.</p>` : ""}
         <div class="pc"><ul>${v.pros.map(x => `<li>${esc(x)}</li>`).join("")}</ul><ul class="ojo">${v.contras.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
-        <div class="criterios-mini">${criterios.filter(x => x.peso > 0).map(x => `<span>${esc(x.nombre.split(",")[0])} ${r.puntajes[x.id].toFixed(1)}</span>`).join("")}</div>
+        <details class="desglose"><summary>¿Por qué está ${i === 0 ? "primero" : "acá"}?</summary>
+          <p class="suave" style="font-size:14px;margin:8px 0 10px">${resumenDesg}</p>
+          <div class="desg">${desglose}</div>
+          ${i ? `<p class="desg-ley"><span class="sw sw-top"></span> ${esc(nombre(primero.vehiculo))} &nbsp; <span class="sw sw-mio"></span> ${esc(nombre(v))} &nbsp; · el número chico es cuánto suma o resta ese criterio en la nota final</p>` : ""}
+        </details>
         <div class="acciones">
           <button type="button" class="boton chico secundario" data-comparar="${v.id}">${enComp ? "Quitar de comparar" : "Comparar"}</button>
           <a class="boton chico secundario" href="#/modelo/${v.id}">Ver ficha y costos año por año</a>
@@ -305,6 +326,7 @@ function enlazarPermuta(cont) {
 function enlazarResumen(cont) {
   cont.querySelectorAll("[data-editar]").forEach(b => b.addEventListener("click", () => editarPerfil(Number(b.dataset.editar))));
   cont.querySelector("#compartir")?.addEventListener("click", compartir);
+  cont.querySelector("#pdf")?.addEventListener("click", () => { document.querySelectorAll("#resultados details").forEach(d => d.open = true); window.print(); });
 }
 
 // Al recalcular (pesos, seguro): las barras parten del ancho anterior y las cifras cuentan hasta el valor nuevo.

@@ -13,7 +13,7 @@ export const PERFIL_DEFAULT = {
 };
 
 export const estado = {
-  vehiculos: [], params: null, precios: {}, fuente: "referencia", fotos: {}, fotoBase: "",
+  vehiculos: [], params: null, precios: {}, fuente: "referencia", fotos: {}, fotoBase: "", historial: null,
   perfil: leer("perfil") || { ...PERFIL_DEFAULT },
   pesos: leer("pesos") || null,
   comparar: leer("comparar") || [],
@@ -128,6 +128,40 @@ export function textoActualizacion() {
   if (estado.construido) partes.push(`sitio actualizado ${fecha(estado.construido)}`);
   return partes.join(" · ") + ".";
 }
+
+/* ---------- Historial de precios y "desde tu última visita" ---------- */
+export function historialDe(id) {
+  const h = estado.historial;
+  if (!h?.fechas?.length || !h.precios[id]) return null;
+  const puntos = h.fechas.map((f, i) => ({ fecha: f, ars: h.precios[id][i], usd: h.precios[id][i] && h.dolar[i] ? Math.round(h.precios[id][i] / h.dolar[i]) : null })).filter(p => p.ars);
+  return puntos.length >= 2 ? puntos : null;
+}
+
+// SVG chiquito con la serie; sin ejes, sólo la forma y el primer y último valor.
+export function sparkline(valores, { ancho = 260, alto = 56 } = {}) {
+  const xs = valores.filter(v => v != null);
+  if (xs.length < 2) return "";
+  const min = Math.min(...xs), max = Math.max(...xs), rango = max - min || max * 0.02 || 1;
+  const pts = valores.map((v, i) => v == null ? null : [(i / (valores.length - 1)) * ancho, alto - 4 - ((v - min) / rango) * (alto - 8)]).filter(Boolean);
+  const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+  const ult = pts[pts.length - 1];
+  return `<svg class="spark" viewBox="0 0 ${ancho} ${alto}" width="${ancho}" height="${alto}" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--acento)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${ult[0].toFixed(1)}" cy="${ult[1].toFixed(1)}" r="3" fill="var(--acento)"/></svg>`;
+}
+
+export function registrarVisita(id, ars) {
+  const v = leer("visto") || {};
+  const previa = v[id];
+  v[id] = { ars, fecha: new Date().toISOString().slice(0, 10) };
+  guardar("visto", v);
+  return previa && previa.fecha !== v[id].fecha ? previa : null;
+}
+export function variacionDesdeVisita(id, arsActual) {
+  const previa = (leer("visto") || {})[id];
+  if (!previa?.ars || !arsActual) return null;
+  const pct = Math.round((arsActual / previa.ars - 1) * 100);
+  return Math.abs(pct) >= 1 ? { pct, fecha: previa.fecha } : null;
+}
+export const fechaCorta = (iso) => new Date(iso + (iso.length === 10 ? "T12:00:00" : "")).toLocaleDateString("es-AR", { day: "numeric", month: "short" });
 
 /* ---------- Aviso breve (toast) ---------- */
 export function aviso(texto) {

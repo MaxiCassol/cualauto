@@ -2,7 +2,7 @@
 import { app, estado, esc, q, usd, chip, nombre, formatoArs, formatoUsd, imagenAuto, creditoFoto, toggleComparar } from "./base.js";
 import { calcularCosto, precioUsadoArs } from "/shared/costos.js";
 import { simularFinanciacion } from "/shared/financiacion.js";
-import { leer, guardar } from "./base.js";
+import { leer, guardar, historialDe, sparkline, registrarVisita, variacionDesdeVisita, fechaCorta } from "./base.js";
 
 export function vistaFicha(id) {
   const v = estado.vehiculos.find(x => x.id === id);
@@ -15,6 +15,26 @@ export function vistaFicha(id) {
   const filas = c.filas.map(f => `<tr><td>Año ${f.anio}</td><td>${formatoArs(f.energia)}</td><td>${formatoArs(f.patente)}${f.patente_proporcion < 1 ? ` <small class="suave">(${Math.round(f.patente_proporcion * 100)} %)</small>` : ""}</td><td>${formatoArs(f.seguro)}</td><td>${formatoArs(f.mantenimiento)}</td><td>${formatoArs(f.depreciacion)}</td><td>${formatoArs(f.valor_fin)}</td></tr>`).join("");
   const T = c.totales;
   const fin = { anticipoPct: 30, meses: 36, tnaPct: 60, inflacionPct: 30, ...(leer("fin") || {}) };
+  // Qué pasó con el precio desde la última vez que viste esta ficha, y cómo se movió en los últimos meses.
+  const variacion = variacionDesdeVisita(v.id, c0.precio.ars);
+  registrarVisita(v.id, c0.precio.ars);
+  const hist = historialDe(v.id);
+  let htmlHist = "";
+  if (hist) {
+    const ini = hist[0], fin0 = hist[hist.length - 1];
+    const varArs = Math.round((fin0.ars / ini.ars - 1) * 100), varUsd = ini.usd && fin0.usd ? Math.round((fin0.usd / ini.usd - 1) * 100) : null;
+    htmlHist = `<section class="bloque"><h2>Cómo se movió el precio</h2>
+      <div class="tarjeta hist">
+        <div class="hist-graf">${sparkline(hist.map(p => p.ars))}<div class="hist-ejes"><span>${fechaCorta(ini.fecha)}</span><span>${fechaCorta(fin0.fecha)}</span></div></div>
+        <div class="hist-datos">
+          <div><small>En pesos</small><b>${varArs > 0 ? "+" : ""}${varArs} %</b><small>${formatoArs(ini.ars)} → ${formatoArs(fin0.ars)}</small></div>
+          ${varUsd != null ? `<div><small>En dólares</small><b>${varUsd > 0 ? "+" : ""}${varUsd} %</b><small>${formatoUsd(ini.usd)} → ${formatoUsd(fin0.usd)}</small></div>` : ""}
+          <div><small>Días con datos</small><b>${hist.length}</b><small>${estado.fuente === "infoauto" ? "precio de lista InfoAuto" : "precio de referencia al dólar del día"}</small></div>
+        </div>
+      </div>
+      <p class="suave" style="font-size:13px">${estado.fuente === "infoauto" ? "El precio de lista es el que publica la marca; el de concesionaria puede tener bonificaciones." : "Mientras no haya conexión con InfoAuto, la variación en pesos refleja sobre todo el movimiento del dólar."}</p>
+    </section>`;
+  }
 
   // Cada dato con su referencia: frente al segmento y frente a tu presupuesto. Un número solo no le dice nada a quien no sabe de autos.
   const pares = estado.vehiculos.filter(x => x.segmento === v.segmento && x.id !== v.id);
@@ -36,6 +56,7 @@ export function vistaFicha(id) {
     <p><a href="#/catalogo">← Catálogo</a></p>
     <div class="ficha-cab"><h1 style="margin:0">${esc(nombre(v))}</h1><span class="suave">${esc(v.version)}</span>${chip(v.tecnologia)}</div>
     <div class="ficha-media">${imagenAuto(v, "grande")}${creditoFoto(v)}</div>
+    ${variacion ? `<p class="nota" style="margin:0 0 14px">Desde tu última visita (${fechaCorta(variacion.fecha)}) el precio ${variacion.pct > 0 ? "subió" : "bajó"} un ${Math.abs(variacion.pct)} %.</p>` : ""}
     <p class="suave">${esc(v.segmento)} · fabricado en ${esc(v.origen)} · en venta desde ${v.anio_desde} · garantía ${esc(v.garantia)}</p>
     <div class="specs">
       <div><small>${c0.precio.fuente === "infoauto" ? "Precio de lista" : "Precio de referencia"}</small><b>${formatoUsd(usd(c0.precio.ars))}</b><small>${formatoArs(c0.precio.ars)}</small><small class="ctx">${ctxPrecio}${ctxPrecioSeg ? "; " + ctxPrecioSeg : ""}</small></div>
@@ -64,6 +85,8 @@ export function vistaFicha(id) {
         <tfoot><tr><td>5 años</td><td>${formatoArs(T.energia)}</td><td>${formatoArs(T.patente)}</td><td>${formatoArs(T.seguro)}</td><td>${formatoArs(T.mantenimiento)}</td><td>${formatoArs(T.depreciacion)}</td><td></td></tr></tfoot>
       </table></div>
     </section>
+
+    ${htmlHist}
 
     <section class="bloque" id="financiacion">
       <h2>Si lo financiás</h2>
