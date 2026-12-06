@@ -9,7 +9,7 @@ on:
   # Los commits que hace un workflow con GITHUB_TOKEN no disparan otros workflows: cuando termina la búsqueda
   # de fotos, publicamos igual para que las fotos nuevas aparezcan en la web sin esperar al próximo push.
   workflow_run:
-    workflows: ["Buscar fotos de los modelos"]
+    workflows: ["Buscar fotos de los modelos", "Actualizar usados de InfoAuto"]
     types: [completed]
 
 permissions:

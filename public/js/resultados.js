@@ -291,37 +291,82 @@ function sugerenciasVacio(p) {
 }
 
 /* ---------- Tu auto actual: valor de permuta y diferencia mensual ---------- */
+// Usados de InfoAuto (data/usados.json): marca → modelo → { v: versión de referencia, a: { año: miles de pesos } }.
+// Se baja una sola vez y sólo cuando hace falta; si no está, el formulario usa los modelos del catálogo.
+let cargaUsados = null;
+function usadosIA() {
+  if (estado.usados !== undefined) return Promise.resolve(estado.usados);
+  return cargaUsados ??= fetch("data/usados.json").then(r => r.ok ? r.json() : null).catch(() => null).then(u => (estado.usados = u?.marcas ? u : null));
+}
+const opcionesAnios = (anios, actual) => anios.map(y => `<option ${Number(actual) === Number(y) ? "selected" : ""}>${y}</option>`).join("");
+
+function valorUsadoIA(a, P) {
+  const g = estado.usados?.marcas?.[a.marca]?.[a.grupo];
+  const miles = g?.a?.[a.anio];
+  if (!miles) return null;
+  const anios = Math.max(0, new Date().getFullYear() - Number(a.anio));
+  const excedente = (Number(a.km) || 0) - 15000 * Math.max(1, anios);
+  const ajuste = Math.max(-0.25, Math.min(0.1, -0.02 * excedente / 10000));
+  const particular = Math.round(miles * 1000 * (1 + ajuste));
+  return { particular, agencia: Math.round(particular * 0.87), ajuste_km: Math.round(ajuste * 100), version: g.v, anios };
+}
+
 function htmlPermuta(ranking) {
   const a = estado.perfil.auto_actual || {};
   const anioHoy = new Date().getFullYear();
-  const marcas = [...new Set(estado.vehiculos.map(v => v.marca))].sort();
-  const opciones = marcas.map(m => `<optgroup label="${esc(m)}">${estado.vehiculos.filter(v => v.marca === m).map(v => `<option value="${v.id}" ${a.id === v.id ? "selected" : ""}>${esc(v.modelo)} ${esc(v.version)}</option>`).join("")}</optgroup>`).join("");
+  const U = estado.usados?.marcas;
+  let campos;
+  if (U) {
+    // Todas las marcas y modelos de InfoAuto.
+    const marcas = Object.keys(U).sort((x, y) => x.localeCompare(y, "es"));
+    const grupos = a.marca && U[a.marca] ? Object.keys(U[a.marca]) : [];
+    const anios = a.marca && a.grupo && U[a.marca]?.[a.grupo] ? Object.keys(U[a.marca][a.grupo].a).sort((x, y) => y - x) : [];
+    campos = `
+        <div><label class="suave" for="pa-marca">Marca</label><select id="pa-marca" name="marca"><option value="">Elegí la marca</option>${marcas.map(m => `<option ${a.marca === m ? "selected" : ""}>${esc(m)}</option>`).join("")}<option value="otra" ${a.valor_usd ? "selected" : ""}>Otra / no la encuentro</option></select></div>
+        <div><label class="suave" for="pa-grupo">Modelo</label><select id="pa-grupo" name="grupo" ${grupos.length ? "" : "disabled"}><option value="">${grupos.length ? "Elegí el modelo" : "Primero la marca"}</option>${grupos.map(g => `<option ${a.grupo === g ? "selected" : ""}>${esc(g)}</option>`).join("")}</select></div>
+        <div><label class="suave" for="pa-anio">Año</label><select id="pa-anio" name="anio" ${anios.length ? "" : "disabled"}>${anios.length ? opcionesAnios(anios, a.anio) : `<option value="">—</option>`}</select></div>`;
+  } else {
+    const marcas = [...new Set(estado.vehiculos.map(v => v.marca))].sort();
+    const opciones = marcas.map(m => `<optgroup label="${esc(m)}">${estado.vehiculos.filter(v => v.marca === m).map(v => `<option value="${v.id}" ${a.id === v.id ? "selected" : ""}>${esc(v.modelo)} ${esc(v.version)}</option>`).join("")}</optgroup>`).join("");
+    campos = `
+        <div><label class="suave" for="pa-id">Modelo</label><select id="pa-id" name="id"><option value="">No tengo auto / no está en la lista</option>${opciones}</select></div>
+        <div><label class="suave" for="pa-anio">Año</label><select id="pa-anio" name="anio">${opcionesAnios(Array.from({ length: 16 }, (_, i) => anioHoy - i), a.anio || anioHoy - 4)}</select></div>`;
+  }
+  const manualVisible = U ? a.valor_usd || a.marca === "otra" : !a.id;
   const form = `
     <form class="tarjeta permuta-form" id="formPermuta">
-      <div class="fila">
-        <div><label class="suave" for="pa-id">Modelo</label><select id="pa-id" name="id"><option value="">No tengo auto / no está en la lista</option>${opciones}</select></div>
-        <div><label class="suave" for="pa-anio">Año</label><select id="pa-anio" name="anio">${Array.from({ length: 16 }, (_, i) => anioHoy - i).map(y => `<option ${Number(a.anio || anioHoy - 4) === y ? "selected" : ""}>${y}</option>`).join("")}</select></div>
+      <div class="fila">${campos}
         <div><label class="suave" for="pa-km">Kilómetros</label><input id="pa-km" name="km" type="number" inputmode="numeric" min="0" step="1000" value="${a.km ?? 60000}"></div>
-        <div id="pa-manual" ${a.id ? "hidden" : ""}><label class="suave" for="pa-valor">Lo que creés que vale (USD)</label><input id="pa-valor" name="valor_usd" type="number" inputmode="numeric" min="0" step="500" value="${a.valor_usd ?? ""}" placeholder="opcional"></div>
+        <div id="pa-manual" ${manualVisible ? "" : "hidden"}><label class="suave" for="pa-valor">Lo que creés que vale (USD)</label><input id="pa-valor" name="valor_usd" type="number" inputmode="numeric" min="0" step="500" value="${a.valor_usd ?? ""}" placeholder="opcional"></div>
       </div>
-      <div class="fila" style="margin-top:10px"><button class="boton chico" type="submit">Calcular</button>${a.id || a.valor_usd ? `<button class="boton chico secundario" type="button" id="pa-quitar">Quitar</button>` : ""}</div>
+      <div class="fila" style="margin-top:10px"><button class="boton chico" type="submit">Calcular</button>${a.id || a.grupo || a.valor_usd ? `<button class="boton chico secundario" type="button" id="pa-quitar">Quitar</button>` : ""}
+        ${U ? `<span class="suave" style="font-size:13px;align-self:center">Valores de usados de InfoAuto, ${Object.values(U).reduce((n, m) => n + Object.keys(m).length, 0).toLocaleString("es-AR")} modelos.</span>` : ""}</div>
     </form>`;
-  if (!a.id && !a.valor_usd) return form;
+  if (!a.id && !a.grupo && !a.valor_usd) return form;
 
   const P = estado.params, perfil = estado.perfil;
   let valorUsd, valorArs, costoActualMes = null, nombreActual, detalle = "";
-  if (a.id) {
-    const v = estado.vehiculos.find(x => x.id === a.id);
+  // Si el auto actual también está en nuestro catálogo, podemos calcular cuánto te cuesta tenerlo por mes.
+  const enCatalogo = a.id ? estado.vehiculos.find(x => x.id === a.id)
+    : a.grupo ? estado.vehiculos.find(v => norm2(v.infoauto?.marca || v.marca) === norm2(a.marca) && norm2(v.infoauto?.grupo || v.modelo) === norm2(a.grupo)) : null;
+  const costoMes = (v, anios) => calcularCosto(v, { ...perfil, condicion: "usado", anios_uso: Math.min(4, Math.max(1, anios)) }, P, estado.precios).totales.por_mes;
+  if (a.grupo && estado.usados) {
+    const val = valorUsadoIA(a, P);
+    if (!val) return form + `<p class="suave">No tenemos precio de ${esc(a.grupo)} ${esc(a.anio)} en InfoAuto. Probá con otro año o cargá el valor a mano.</p>`;
+    valorArs = val.particular; valorUsd = usd(val.particular); nombreActual = `${a.marca} ${a.grupo} ${a.anio}`;
+    if (enCatalogo) costoActualMes = costoMes(enCatalogo, val.anios);
+    detalle = `Un <b>${esc(nombreActual)}</b> vale unos <b>${formatoUsd(valorUsd)}</b> (${formatoArs(valorArs)}) entre particulares según InfoAuto; una concesionaria lo toma alrededor de <b>${formatoUsd(usd(val.agencia))}</b>.${val.ajuste_km ? ` Los km ${val.ajuste_km < 0 ? "le restan" : "le suman"} un ${Math.abs(val.ajuste_km)} %.` : ""} <span class="suave">Referencia: ${esc(val.version)}; tu versión puede valer más o menos.</span>${costoActualMes != null ? ` Tenerlo te cuesta hoy unos <b>${formatoArs(costoActualMes)}/mes</b> con todo incluido.` : ""}`;
+  } else if (a.id && enCatalogo) {
+    const v = enCatalogo;
     const anios = Math.max(0, anioHoy - Number(a.anio));
     const val = valorPermuta({ precio0km: precioArs(v, P, estado.precios).ars, curva: curvaDepreciacion(v, P), anios, km: Number(a.km) || 0 });
     valorArs = val.particular; valorUsd = usd(val.particular); nombreActual = `${nombre(v)} ${a.anio}`;
-    const costoActual = calcularCosto(v, { ...perfil, condicion: "usado", anios_uso: Math.min(4, Math.max(1, anios)) }, P, estado.precios);
-    costoActualMes = costoActual.totales.por_mes;
+    costoActualMes = costoMes(v, anios);
     detalle = `Entre particulares vale unos <b>${formatoUsd(valorUsd)}</b> (${formatoArs(valorArs)}); una concesionaria lo toma alrededor de <b>${formatoUsd(usd(val.agencia))}</b>.${val.ajuste_km ? ` Los km ${val.ajuste_km < 0 ? "le restan" : "le suman"} un ${Math.abs(val.ajuste_km)} %.` : ""} Tenerlo te cuesta hoy unos <b>${formatoArs(costoActualMes)}/mes</b> con todo incluido${anios > 5 ? " (en autos de más de 5 años la estimación es más gruesa)" : ""}.`;
-  } else {
+  } else if (a.valor_usd) {
     valorUsd = Number(a.valor_usd); valorArs = valorUsd * P.tipo_cambio_ars_usd; nombreActual = "tu auto";
     detalle = `Tomamos los <b>${formatoUsd(valorUsd)}</b> que indicaste como valor de entrega.`;
-  }
+  } else return form;
   const filas = ranking.slice(0, 3).map(r => {
     const dif = r.costo.precio.ars - valorArs;
     const difMes = costoActualMes != null ? r.costo.totales.por_mes - costoActualMes : null;
@@ -332,21 +377,42 @@ function htmlPermuta(ranking) {
     <div class="tarjeta" style="margin-top:12px">
       <p>${detalle}</p>
       <div class="tabla-scroll"><table class="tabla permuta-tabla"><thead><tr><th>Para pasar a</th><th>Precio</th><th>Te falta poner</th><th>Tu gasto mensual cambia</th></tr></thead><tbody>${filas}</tbody></table></div>
-      <p class="suave" style="font-size:13px;margin:10px 0 0">El gasto mensual incluye energía, patente, seguro, mantenimiento y pérdida de valor de cada auto, con tu uso. Un auto nuevo pierde más valor por año que uno usado: por eso cambiar casi siempre cuesta más por mes, y la pregunta es cuánto.</p>
+      <p class="suave" style="font-size:13px;margin:10px 0 0">El gasto mensual incluye energía, patente, seguro, mantenimiento y pérdida de valor de cada auto, con tu uso.${costoActualMes == null ? " Tu auto actual no está en nuestro catálogo, así que no calculamos su gasto mensual." : " Un auto nuevo pierde más valor por año que uno usado: por eso cambiar casi siempre cuesta más por mes, y la pregunta es cuánto."}</p>
     </div>`;
 }
+const norm2 = (s) => (s || "").toString().normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+
 function enlazarPermuta(cont) {
   const f = cont.querySelector("#formPermuta"); if (!f) return;
-  f.querySelector("#pa-id").addEventListener("change", (e) => { f.querySelector("#pa-manual").hidden = !!e.target.value; });
+  const repintar = () => { const y = window.scrollY; pintarResultados(); window.scrollTo({ top: y }); };
+  // La primera vez que se ve el formulario, bajamos los usados y lo rehacemos con todas las marcas.
+  if (estado.usados === undefined) usadosIA().then(u => { if (u && document.contains(f)) repintar(); });
+  const U = () => estado.usados?.marcas;
+  f.querySelector("#pa-id")?.addEventListener("change", (e) => { f.querySelector("#pa-manual").hidden = !!e.target.value; });
+  f.querySelector("#pa-marca")?.addEventListener("change", (e) => {
+    const m = e.target.value, sel = f.querySelector("#pa-grupo"), anio = f.querySelector("#pa-anio");
+    f.querySelector("#pa-manual").hidden = m !== "otra";
+    const gs = U()?.[m] ? Object.keys(U()[m]) : [];
+    sel.innerHTML = `<option value="">${gs.length ? "Elegí el modelo" : "—"}</option>` + gs.map(g => `<option>${esc(g)}</option>`).join("");
+    sel.disabled = !gs.length; anio.innerHTML = `<option value="">—</option>`; anio.disabled = true;
+  });
+  f.querySelector("#pa-grupo")?.addEventListener("change", (e) => {
+    const m = f.querySelector("#pa-marca").value, g = U()?.[m]?.[e.target.value], anio = f.querySelector("#pa-anio");
+    const anios = g ? Object.keys(g.a).sort((x, y) => y - x) : [];
+    anio.innerHTML = anios.length ? opcionesAnios(anios, anios[Math.min(4, anios.length - 1)]) : `<option value="">—</option>`;
+    anio.disabled = !anios.length;
+  });
   f.addEventListener("submit", (e) => {
     e.preventDefault();
     const d = new FormData(f);
-    const id = d.get("id");
-    estado.perfil.auto_actual = id ? { id, anio: Number(d.get("anio")), km: Number(d.get("km")) || 0 } : (d.get("valor_usd") ? { valor_usd: Number(d.get("valor_usd")) } : null);
+    const km = Number(d.get("km")) || 0, valor = d.get("valor_usd") ? Number(d.get("valor_usd")) : null;
+    if (d.get("grupo")) estado.perfil.auto_actual = { marca: d.get("marca"), grupo: d.get("grupo"), anio: Number(d.get("anio")), km };
+    else if (d.get("id")) estado.perfil.auto_actual = { id: d.get("id"), anio: Number(d.get("anio")), km };
+    else estado.perfil.auto_actual = valor ? { valor_usd: valor } : null;
     guardar("perfil", estado.perfil);
-    const y = window.scrollY; pintarResultados(); window.scrollTo({ top: y });
+    repintar();
   });
-  f.querySelector("#pa-quitar")?.addEventListener("click", () => { estado.perfil.auto_actual = null; guardar("perfil", estado.perfil); const y = window.scrollY; pintarResultados(); window.scrollTo({ top: y }); });
+  f.querySelector("#pa-quitar")?.addEventListener("click", () => { estado.perfil.auto_actual = null; guardar("perfil", estado.perfil); repintar(); });
 }
 
 function enlazarResumen(cont) {

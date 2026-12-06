@@ -62,4 +62,6 @@ writeFileSync("dist/.nojekyll", "");
 if (existsSync("CNAME")) copyFileSync("CNAME", "dist/CNAME");
 if (existsSync("public/.htaccess")) copyFileSync("public/.htaccess", "dist/.htaccess");
 if (existsSync("public/img")) cpSync("public/img", "dist/img", { recursive: true });
+// Usados de InfoAuto (todas las marcas y modelos): se baja aparte, sólo cuando alguien abre "tu auto actual".
+if (existsSync("data/usados.json")) { mkdirSync("dist/data", { recursive: true }); copyFileSync("data/usados.json", "dist/data/usados.json"); }
 console.log(`dist/index.html: ${(salida.length / 1024).toFixed(0)} KB · ${Object.keys(fotos).length} fotos · precios: ${data.fuente} · dólar: ${dolar?.fuente || "referencia"}`);

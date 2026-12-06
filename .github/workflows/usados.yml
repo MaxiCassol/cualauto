@@ -1,0 +1,30 @@
+name: Actualizar usados de InfoAuto
+# Una vez por semana arma data/usados.json (marca → modelo → precio por año) para el paso "tu auto actual".
+on:
+  schedule:
+    - cron: "20 10 * * 1"     # lunes 07:20 Argentina
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  usados:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Bajar precios de usados
+        env:
+          INFOAUTO_USER: ${{ secrets.INFOAUTO_USER }}
+          INFOAUTO_PASS: ${{ secrets.INFOAUTO_PASS }}
+        run: node scripts/infoauto-usados.mjs
+      - name: Commitear
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/usados.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Usados de InfoAuto $(date -u +%F)" && git pull --rebase && git push)
