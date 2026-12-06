@@ -1,7 +1,7 @@
 // Portada: carrusel, cómo funciona, las cuatro tecnologías y el ejemplo de costo.
 import { app, estado, esc, chip, nombre, formatoArs, formatoUsd, usd, imagenAuto, creditoFoto } from "./base.js";
 import { calcularCosto, precioArs } from "/shared/costos.js";
-import { TECNOLOGIAS } from "/shared/recomendador.js";
+import { TECNOLOGIAS, recomendarTecnologia } from "/shared/recomendador.js";
 import { icono, ICONO_TEC, escenaCierre, diagramaTecnologia } from "/ilustraciones.js";
 
 export function vistaInicio() {
@@ -49,8 +49,7 @@ export function vistaInicio() {
       cta: `<a class="boton" href="#/catalogo">Ver el catálogo</a>` }
   ];
   const fotoSlide = (id) => { const f = estado.fotos[id]; return f ? `<img src="${estado.fotoBase}${esc(f.archivo)}" alt="" loading="${id === slides[0].foto ? "eager" : "lazy"}" decoding="async">` : `<div class="slide-dibujo">${imagenAuto(V(id))}</div>`; };
-  // Destacados: el mejor de cada tecnología para el perfil de ejemplo, más algunos con buena reventa.
-  const destacados = ["leapmotor-b10-reev", "byd-atto-2-dmi", "toyota-corolla-hev", "peugeot-208", "byd-yuan-pro", "chevrolet-tracker", "fiat-cronos", "toyota-hilux", "jeep-compass", "renault-kardian"].map(V).filter(Boolean);
+
 
   app.innerHTML = `
     <section class="banner hero-apple" aria-roledescription="carrusel" aria-label="Destacados">
@@ -80,48 +79,41 @@ export function vistaInicio() {
       <li><b class="num-grande" data-contar="0">0</b><span>vendedores y comisiones</span></li>
     </ul>
 
-    <section class="bloque reveal destacados-sec">
-      <div class="cab-sec centrada"><h2>Algunos de los que vas a encontrar</h2><p class="sub-sec">Fotos reales, precio en dólares y pesos, y una ficha con el costo de tenerlo. <a href="#/catalogo" class="enlace-flecha">Todo el catálogo →</a></p></div>
-      <div class="destacados" id="destacados">
-        ${destacados.map(v => { const pr = precioArs(v, P, estado.precios).ars; return `<a class="dest" href="#/modelo/${v.id}">${imagenAuto(v, "mini")}<div class="dest-txt"><span class="dest-nom">${esc(nombre(v))}</span>${chip(v.tecnologia)}<span class="dest-precio">${formatoUsd(usd(pr))}</span></div></a>`; }).join("")}
-      </div>
-      <div class="dest-ctrl"><button type="button" class="banner-btn" data-dest="-1" aria-label="Anteriores">‹</button><button type="button" class="banner-btn" data-dest="1" aria-label="Siguientes">›</button></div>
-    </section>
-
-    <section class="bloque reveal">
-      <div class="cab-sec centrada"><h2>Tres pasos. Sin vendedores.</h2><p class="sub-sec">El orden importa: primero cómo lo usás, después qué tecnología te sirve y recién al final qué modelo.</p></div>
-      <div class="grilla tres pasos">
-        <div class="tarjeta p-1"><span class="paso-ico">${icono("pin")}<span class="num">1</span></span><h3>Contás tu uso</h3><p>Cuántos km hacés, si podés cargar en casa, cuánta gente viaja y qué auto va con vos.</p></div>
-        <div class="tarjeta p-2"><span class="paso-ico">${icono("rayo")}<span class="num">2</span></span><h3>Elegimos la tecnología</h3><p>Antes que la marca: si te conviene un naftero, un híbrido, un enchufable o un eléctrico, y por qué.</p></div>
-        <div class="tarjeta p-3"><span class="paso-ico">${icono("grafico")}<span class="num">3</span></span><h3>Ves modelos y costos</h3><p>Lo que cuesta tenerlo cinco años y un ranking con pesos que movés vos.</p></div>
+    <section class="bloque reveal sim-sec" id="simulador">
+      <div class="cab-sec centrada"><p class="slide-etq">Probalo en 10 segundos</p><h2>¿Cuánto te costaría cada tecnología?</h2><p class="sub-sec">Mové los controles: el gasto de cinco años y la recomendación se recalculan en el momento, con el mismo motor que usa el asesor.</p></div>
+      <div class="sim">
+        <form class="sim-ctrl tarjeta" id="sim" onsubmit="return false">
+          <label class="sim-campo"><span>Kilómetros por día <b id="simKmTxt">${perfil.km_dia} km</b></span><input type="range" name="km_dia" min="5" max="200" step="5" value="${perfil.km_dia}"></label>
+          <fieldset class="sim-campo"><legend>¿Podés cargar en casa o en el trabajo?</legend><div class="seg"><label><input type="radio" name="carga" value="1" checked><span>Sí</span></label><label><input type="radio" name="carga" value="0"><span>No</span></label></div></fieldset>
+          <fieldset class="sim-campo"><legend>¿Viajás lejos seguido?</legend><div class="seg"><label><input type="radio" name="viajes" value="1500"><span>Casi nunca</span></label><label><input type="radio" name="viajes" value="4000" checked><span>A veces</span></label><label><input type="radio" name="viajes" value="10000"><span>Mucho</span></label></div></fieldset>
+          <label class="sim-campo"><span>Dónde patentás</span><select name="jurisdiccion">${[...P.patente.jurisdicciones].sort((a, b) => a.nombre.localeCompare(b.nombre, "es")).map(j => `<option value="${j.id}" ${j.id === "caba" ? "selected" : ""}>${esc(j.nombre)}</option>`).join("")}</select></label>
+        </form>
+        <div class="sim-res">
+          <div class="sim-reco tarjeta" id="simReco" aria-live="polite"></div>
+          <div class="tarjeta"><div class="costos-titulo"><span class="ct-grande">Gasto en 5 años</span><span class="ct-sub">combustible o electricidad + patente, en pesos de hoy</span></div>
+            <div class="costos-tec" id="simCostos"></div>
+            <div class="leyenda"><span><i class="c-energia"></i>Energía o combustible</span><span><i class="c-patente"></i>Patente</span></div>
+          </div>
+          <a class="boton" id="simSeguir" href="#/asesor">Seguir en el asesor con estos datos →</a>
+        </div>
       </div>
     </section>
 
     <section class="bloque reveal seccion-oscura bleed" id="tecnologias">
-      <div class="cab-sec centrada"><h2>Cuatro tecnologías, explicadas sin humo</h2><p class="sub-sec">Qué mueve las ruedas y de dónde sale la energía. Tocá cada una para ver cuándo te conviene y con qué tener cuidado.</p></div>
-      <div class="grilla dos tecs">
-        ${tec.map(t => `<details class="tarjeta tec-card t-${t.id}"><summary>
-            <span class="cab"><span class="tec-ico t-${t.id}">${icono(ICONO_TEC[t.id])}</span>${chip(t.id)}<h3>${t.titulo}</h3></span>
-            <div class="tec-diag">${diagramaTecnologia(t.id)}</div>
-            <span class="como">${t.como}</span>
-            <span class="tec-leyenda">${t.id !== "bev" ? `<span><i class="f-comb"></i>combustible</span>` : ""}${t.id !== "nafta" ? `<span><i class="f-elec"></i>electricidad</span>` : ""}<span><i class="f-mec"></i>fuerza a las ruedas</span></span>
-          </summary>
-          <p class="etq">Te conviene si</p><ul>${t.bien.map(x => `<li>${x}</li>`).join("")}</ul>
-          <p class="etq ojo">Ojo con</p><ul>${t.ojo.map(x => `<li>${x}</li>`).join("")}</ul></details>`).join("")}
+      <div class="cab-sec centrada"><h2>Cuatro tecnologías, explicadas sin humo</h2><p class="sub-sec">Elegí una y mirá qué mueve las ruedas y de dónde sale la energía.</p></div>
+      <div class="tec-tabs" role="tablist" aria-label="Tecnologías">
+        ${tec.map((t, i) => `<button type="button" role="tab" id="tab-${t.id}" aria-controls="panel-tec" aria-selected="${i ? "false" : "true"}" data-tec="${t.id}" class="tec-tab t-${t.id}"><span class="tec-ico t-${t.id}">${icono(ICONO_TEC[t.id])}</span>${t.titulo}</button>`).join("")}
       </div>
+      <div class="tec-panel tarjeta" id="panel-tec" role="tabpanel" aria-live="polite"></div>
     </section>
 
-    <section class="bloque reveal seccion-suave bleed">
-      <div class="cab-sec centrada"><h2>Lo que el precio de lista no muestra</h2><p class="sub-sec">Alguien que viaja a Capital todos los días (unos ${costos.nafta.km_anio.toLocaleString("es-AR")} km al año), carga en casa y patenta en CABA. Sólo energía y patente, cinco años, valores de hoy.</p></div>
-      <div class="tarjeta"><div class="costos-titulo"><span class="ct-grande">Gasto en 5 años</span><span class="ct-sub">combustible o electricidad + patente, en pesos de hoy</span></div>
-      <div class="costos-tec">
-        ${["nafta", "hev", "phev", "bev"].map(t => { const c = costos[t]; return `<div class="costo-fila">
-          <div>${chip(t)} <span class="modelo">${esc(nombre(estado.vehiculos.find(v => v.id === ej[t])))}</span></div>
-          <div class="barra"><i class="c-energia" data-ancho="${(c.totales.energia / ref) * 100}"></i><i class="c-patente" data-ancho="${(c.totales.patente / ref) * 100}"></i></div>
-          <div class="monto">${formatoArs(c.totales.costo_uso)}${t !== "nafta" ? `<small class="ahorro-tag">${ahorro(t)} % menos</small>` : `<small class="suave">referencia</small>`}</div></div>`; }).join("")}
+    <section class="bloque reveal destacados-sec">
+      <div class="cab-sec centrada"><h2>Algunos de los que vas a encontrar</h2><p class="sub-sec">Filtrá y deslizá. Cada uno tiene su ficha con el costo de tenerlo. <a href="#/catalogo" class="enlace-flecha">Todo el catálogo →</a></p></div>
+      <div class="dest-filtros" role="group" aria-label="Filtrar">
+        ${FILTROS.map((f, i) => `<button type="button" class="chip-filtro" data-filtro="${f.id}" aria-pressed="${i ? "false" : "true"}">${f.nombre}</button>`).join("")}
       </div>
-      <div class="leyenda"><span><i class="c-energia"></i>Energía o combustible</span><span><i class="c-patente"></i>Patente</span></div></div>
-      <p class="tras-tarjeta">La diferencia entre tecnologías puede ser mayor que la diferencia de precio entre dos modelos. Por eso el asesor calcula esto para <em>tu</em> uso, no para un promedio.</p>
+      <div class="destacados" id="destacados"></div>
+      <div class="dest-ctrl"><button type="button" class="banner-btn" data-dest="-1" aria-label="Anteriores">‹</button><button type="button" class="banner-btn" data-dest="1" aria-label="Siguientes">›</button></div>
     </section>
 
     <section class="cierre-cta reveal">
@@ -131,25 +123,126 @@ export function vistaInicio() {
       <a class="boton grande claro" href="#/asesor">Entrar al asesor</a>
     </section>`;
 
-  // El CSP no permite estilos en línea escritos como atributo: los anchos van por CSSOM.
-  app.querySelectorAll("[data-ancho]").forEach(el => { el.style.width = el.dataset.ancho + "%"; });
+  enlazarSimulador(perfil, ej);
+  enlazarTecnologias(tec);
+  enlazarDestacados();
   app.querySelector('[data-ir="tecnologias"]').addEventListener("click", () => document.getElementById("tecnologias").scrollIntoView({ behavior: "smooth" }));
   // Parallax suave de la foto del hero y leve inclinación de las tarjetas destacadas al pasar el mouse.
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const fotos = [...app.querySelectorAll("[data-parallax] img")];
     const alScroll = () => { const y = window.scrollY; if (y < 900) fotos.forEach(f => { f.style.transform = `translateY(${y * 0.12}px) scale(${1.04 + y * 0.00008})`; }); };
     window.addEventListener("scroll", alScroll, { passive: true });
-    app.querySelectorAll(".dest, .pasos .tarjeta").forEach(card => {
-      card.addEventListener("pointermove", (e) => {
-        const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `translateY(-4px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
-      });
-      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
-    });
+    app.querySelectorAll(".destacados").forEach(cont => cont.addEventListener("pointermove", (e) => {
+      const card = e.target.closest(".dest"); if (!card) return;
+      const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `translateY(-4px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
+      card.onpointerleave = () => { card.style.transform = ""; };
+    }));
   }
   const dest = document.getElementById("destacados");
   app.querySelectorAll("[data-dest]").forEach(b => b.addEventListener("click", () => dest.scrollBy({ left: Number(b.dataset.dest) * (dest.clientWidth * 0.8), behavior: "smooth" })));
   iniciarBanner();
+}
+
+/* ---------- Simulador rápido: mismo motor que el asesor, cuatro tecnologías, en vivo ---------- */
+function enlazarSimulador(base, ej) {
+  const P = estado.params, form = document.getElementById("sim");
+  const V = (id) => estado.vehiculos.find(v => v.id === id);
+  const previos = {};
+  const pintar = () => {
+    const d = new FormData(form);
+    const perfil = { ...base, km_dia: Number(d.get("km_dia")), carga_casa: d.get("carga") === "1", viajes_largos_km_anio: Number(d.get("viajes")), jurisdiccion: d.get("jurisdiccion") };
+    document.getElementById("simKmTxt").textContent = `${perfil.km_dia} km`;
+    const costos = Object.fromEntries(Object.entries(ej).map(([t, id]) => [t, calcularCosto(V(id), perfil, P, estado.precios)]));
+    const max = Math.max(...Object.values(costos).map(c => c.totales.costo_uso)) || 1;
+    const ref = costos.nafta.totales.costo_uso;
+    const reco = recomendarTecnologia(perfil).filter(t => t.id !== "diesel");
+    const mejor = reco[0];
+    const cont = document.getElementById("simCostos");
+    if (!cont.children.length) cont.innerHTML = ["nafta", "hev", "phev", "bev"].map(t => `<div class="costo-fila" data-t="${t}">
+        <div>${chip(t)} <span class="modelo">${esc(nombre(V(ej[t])))}</span></div>
+        <div class="barra"><i class="c-energia"></i><i class="c-patente"></i></div>
+        <div class="monto"><span class="m"></span><small></small></div></div>`).join("");
+    for (const t of ["nafta", "hev", "phev", "bev"]) {
+      const c = costos[t], fila = cont.querySelector(`[data-t="${t}"]`);
+      fila.classList.toggle("es-mejor", t === mejor.id);
+      fila.querySelector(".c-energia").style.width = (c.totales.energia / max) * 100 + "%";
+      fila.querySelector(".c-patente").style.width = (c.totales.patente / max) * 100 + "%";
+      contarHasta(fila.querySelector(".m"), previos[t] ?? 0, c.totales.costo_uso);
+      previos[t] = c.totales.costo_uso;
+      const ah = Math.round((1 - c.totales.costo_uso / ref) * 100);
+      const sm = fila.querySelector("small");
+      sm.className = t === "nafta" ? "suave" : ah > 0 ? "ahorro-tag" : "regular";
+      sm.textContent = t === "nafta" ? "referencia" : ah > 0 ? `${ah} % menos` : `${-ah} % más`;
+      if (!perfil.carga_casa && t === "bev") { sm.className = "regular"; sm.textContent = `${ah} % menos, pero sin cargar en casa es difícil`; }
+    }
+    document.getElementById("simReco").innerHTML = `<span class="sim-reco-etq">Para ese uso te conviene</span>
+      <span class="sim-reco-tec">${chip(mejor.id)} <b>${esc(mejor.nombre)}</b></span>
+      <span class="sim-reco-pq">${esc(mejor.razones[0] || "")}${mejor.razones[1] ? ". " + esc(mejor.razones[1]) : ""}.</span>
+      <span class="sim-puntos">${reco.map(t => `<span class="sp t-${t.id}"><i style="--w:${t.puntos * 10}%"></i><small>${esc(TECNOLOGIAS[t.id].corto)} ${t.puntos}/10</small></span>`).join("")}</span>`;
+    const q = new URLSearchParams({ km: perfil.km_dia, d: 5, v: perfil.viajes_largos_km_anio, c: perfil.carga_casa ? 1 : 0, j: perfil.jurisdiccion });
+    document.getElementById("simSeguir").href = `#/asesor?${q}`;
+  };
+  form.addEventListener("input", pintar);
+  pintar();
+}
+function contarHasta(el, desde, hasta) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !desde) { el.textContent = formatoArs(hasta); return; }
+  const t0 = performance.now(), ms = 380;
+  cancelAnimationFrame(el._raf);
+  const paso = (t) => { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = formatoArs(desde + (hasta - desde) * e); if (k < 1) el._raf = requestAnimationFrame(paso); };
+  el._raf = requestAnimationFrame(paso);
+}
+
+/* ---------- Tecnologías en pestañas ---------- */
+function enlazarTecnologias(tec) {
+  const panel = document.getElementById("panel-tec"), tabs = [...document.querySelectorAll(".tec-tab")];
+  const modelos = (id) => estado.vehiculos.filter(v => v.tecnologia === id).sort((a, b) => a.precio_ref_usd - b.precio_ref_usd).slice(0, 3);
+  const mostrar = (id) => {
+    const t = tec.find(x => x.id === id);
+    tabs.forEach(b => b.setAttribute("aria-selected", String(b.dataset.tec === id)));
+    panel.className = `tec-panel tarjeta t-${id} cambia`;
+    panel.innerHTML = `<div class="tec-panel-diag">${diagramaTecnologia(id)}
+        <span class="tec-leyenda">${id !== "bev" ? `<span><i class="f-comb"></i>combustible</span>` : ""}${id !== "nafta" ? `<span><i class="f-elec"></i>electricidad</span>` : ""}<span><i class="f-mec"></i>fuerza a las ruedas</span></span></div>
+      <div class="tec-panel-txt"><h3>${chip(id)} ${t.titulo}</h3><p class="como">${t.como}</p>
+        <div class="tec-bo"><div><p class="etq">Te conviene si</p><ul>${t.bien.map(x => `<li>${x}</li>`).join("")}</ul></div>
+        <div><p class="etq ojo">Ojo con</p><ul>${t.ojo.map(x => `<li>${x}</li>`).join("")}</ul></div></div>
+        <p class="tec-ej">Los más accesibles: ${modelos(id).map(v => `<a href="#/modelo/${v.id}">${esc(nombre(v))}</a>`).join(" · ")}</p></div>`;
+    requestAnimationFrame(() => panel.classList.remove("cambia"));
+  };
+  tabs.forEach((b, i) => {
+    b.addEventListener("click", () => mostrar(b.dataset.tec));
+    b.addEventListener("keydown", (e) => {
+      const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return;
+      const n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); mostrar(n.dataset.tec);
+    });
+  });
+  mostrar(tec[0].id);
+}
+
+/* ---------- Destacados con filtros ---------- */
+const FILTROS = [
+  { id: "todos", nombre: "Destacados", f: () => true },
+  { id: "bev", nombre: "Eléctricos", f: v => v.tecnologia === "bev" },
+  { id: "hib", nombre: "Híbridos", f: v => v.tecnologia === "hev" || v.tecnologia === "phev" },
+  { id: "barato", nombre: "Hasta USD 22.000", f: v => v.precio_ref_usd <= 22000 },
+  { id: "suv", nombre: "SUV", f: v => /SUV/.test(v.segmento) },
+  { id: "familia", nombre: "Para la familia", f: v => v.plazas >= 7 || (v.baul_l >= 450 && v.plazas >= 5 && v.usos.includes("familia")) },
+  { id: "pickup", nombre: "Pickups", f: v => v.segmento === "pickup" }
+];
+const DESTACADOS = ["leapmotor-b10-reev", "byd-atto-2-dmi", "vw-tera", "toyota-corolla-cross-hev", "peugeot-208", "byd-yuan-pro", "chevrolet-tracker", "fiat-cronos", "toyota-hilux", "renault-boreal", "byd-song-pro-dmi", "fiat-strada"];
+function enlazarDestacados() {
+  const P = estado.params, cont = document.getElementById("destacados");
+  const pintar = (id) => {
+    const filtro = FILTROS.find(f => f.id === id);
+    const lista = id === "todos" ? DESTACADOS.map(x => estado.vehiculos.find(v => v.id === x)).filter(Boolean)
+      : estado.vehiculos.filter(filtro.f).sort((a, b) => (estado.fotos[b.id] ? 1 : 0) - (estado.fotos[a.id] ? 1 : 0) || a.precio_ref_usd - b.precio_ref_usd).slice(0, 14);
+    cont.innerHTML = lista.map((v, i) => { const pr = precioArs(v, P, estado.precios).ars; return `<a class="dest entra" style="--i:${i}" href="#/modelo/${v.id}">${imagenAuto(v, "mini")}<div class="dest-txt"><span class="dest-nom">${esc(nombre(v))}</span>${chip(v.tecnologia)}<span class="dest-precio">${formatoUsd(usd(pr))}</span></div></a>`; }).join("");
+    cont.scrollTo({ left: 0 });
+    document.querySelectorAll("[data-filtro]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filtro === id)));
+  };
+  document.querySelector(".dest-filtros").addEventListener("click", (e) => { const b = e.target.closest("[data-filtro]"); if (b) pintar(b.dataset.filtro); });
+  pintar("todos");
 }
 
 /* ---------- Carrusel de la portada ---------- */
