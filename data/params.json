@@ -449,5 +449,13 @@
         "afinidad": 20
       }
     }
-  ]
+  ],
+  "contacto": {
+    "email": null,
+    "whatsapp": null
+  },
+  "adsense": {
+    "client": null,
+    "_nota": "ID de editor de AdSense (ca-pub-...). Vacío = sin publicidad."
+  }
 }

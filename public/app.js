@@ -8,6 +8,7 @@ import { vistaFicha } from "./js/ficha.js";
 import { vistaComparar } from "./js/comparar.js";
 import { vistaMetodo } from "./js/metodo.js";
 import { vistaRanking } from "./js/ranking.js";
+import { vistaPrivacidad, iniciarConsentimiento } from "./js/privacidad.js";
 
 async function cargar() {
   iniciarTema();
@@ -30,6 +31,7 @@ async function cargar() {
   }, true);
   window.addEventListener("hashchange", enrutar);
   enrutar();
+  iniciarConsentimiento();
 }
 
 function pintarFuente() {
@@ -59,6 +61,7 @@ function enrutar() {
   if (ruta === "modelo" && arg) { vistaFicha(arg); return despues(); }
   if (ruta === "comparar") { vistaComparar(); return despues(); }
   if (ruta === "metodo") { vistaMetodo(); return despues(); }
+  if (ruta === "privacidad") { vistaPrivacidad(); window.scrollTo({ top: 0 }); return despues(); }
   if (ruta === "asesor") {
     // Un link compartido trae el perfil en la URL: lo cargamos y mostramos el resultado directamente.
     const desdeUrl = query ? perfilDesdeQuery(query) : null;
