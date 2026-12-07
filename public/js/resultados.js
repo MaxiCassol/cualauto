@@ -1,5 +1,5 @@
 // Resultados del asesor: barra de resumen, tecnología, costos, ranking y checklist.
-import { estado, esc, n, usd, chip, nombre, leer, guardar, kmAnio, formatoArs, formatoUsd, imagenAuto, toggleComparar, urlCompartir, aviso, textoActualizacion, variacionDesdeVisita, fechaCorta, htmlDonar, enlazarDonar } from "./base.js";
+import { estado, esc, n, usd, chip, nombre, leer, guardar, kmAnio, formatoArs, formatoUsd, imagenAuto, toggleComparar, urlCompartir, aviso, textoActualizacion, variacionDesdeVisita, fechaCorta, htmlDonar, enlazarDonar, medirEvento } from "./base.js";
 import { lecturaBrecha, filtrar } from "/shared/recomendador.js";
 import { calcularCosto, precioArs, curvaDepreciacion } from "/shared/costos.js";
 import { mesesRecupero, valorPermuta } from "/shared/financiacion.js";
@@ -453,6 +453,7 @@ function contar(el, desde, hasta, fmt, ms = 450) {
 }
 
 export async function compartir() {
+  medirEvento("compartir-resultado");
   const url = urlCompartir();
   const top = estado.resultados?.ranking?.slice(0, 3).map((r, i) => `${i + 1}. ${nombre(r.vehiculo)}`).join(", ");
   const texto = top ? `Mi ranking en cuálauto: ${top}.` : "Mi perfil en cuálauto";

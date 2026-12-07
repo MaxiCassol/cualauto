@@ -34,7 +34,7 @@ export function vistaAnunciar() {
 // Agencias patrocinadas que venden la marca del modelo (params.patrocinios), marcadas como tales.
 export function htmlDondeVerlo(v) {
   const lista = (estado.params.patrocinios || []).filter(p => !p.marcas?.length || p.marcas.some(m => m.toLowerCase() === v.marca.toLowerCase()));
-  const items = lista.map(p => `<a class="agencia" href="${esc(p.url || (p.whatsapp ? "https://wa.me/" + String(p.whatsapp).replace(/\D/g, "") : "#"))}" rel="noopener sponsored" target="_blank">
+  const items = lista.map(p => `<a class="agencia" href="${esc(p.url || (p.whatsapp ? "https://wa.me/" + String(p.whatsapp).replace(/\D/g, "") : "#"))}" rel="noopener sponsored" target="_blank" data-patro="${esc(p.nombre)}">
       <b>${esc(p.nombre)}</b><span class="suave">${esc(p.zona || "")}</span><span class="patro">Patrocinado</span></a>`).join("");
   return `<section class="bloque donde-ver"><h2>Dónde verlo</h2>
     ${items ? `<div class="agencias">${items}</div>` : `<p class="suave">Todavía no hay agencias asociadas para ${esc(nombre(v))}. Cualquier concesionaria oficial de ${esc(v.marca)} lo tiene.</p>`}

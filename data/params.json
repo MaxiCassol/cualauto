@@ -462,5 +462,9 @@
     "alias": "c.auto.mp",
     "plataforma": "Mercado Pago"
   },
-  "patrocinios": []
+  "patrocinios": [],
+  "analitica": {
+    "goatcounter": null,
+    "_nota": "Código de GoatCounter (el subdominio de <codigo>.goatcounter.com). Vacío = sin medición. No usa cookies."
+  }
 }

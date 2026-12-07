@@ -233,6 +233,33 @@ export function htmlDonar(variante = "") {
 }
 export function enlazarDonar(raiz = document) {
   raiz.querySelectorAll("[data-alias]").forEach(b => b.addEventListener("click", async () => {
+    medirEvento("donar-copiar-alias");
     try { await navigator.clipboard.writeText(b.dataset.alias); aviso(`Alias copiado: ${b.dataset.alias}. ¡Gracias!`); } catch { prompt("Copiá el alias:", b.dataset.alias); }
   }));
+}
+
+// Medición de visitas sin cookies (GoatCounter). Si no está configurada, no hace nada.
+// Cuenta cada "página" de la app (rutas con #) y algunos eventos: resultado del asesor, compartir, donar, patrocinados.
+let gcListo = null;
+function goat() {
+  const codigo = estado.params?.analitica?.goatcounter;
+  if (!codigo) return null;
+  return gcListo ??= new Promise((ok) => {
+    window.goatcounter = { no_onload: true, allow_local: false };
+    const s = document.createElement("script");
+    s.async = true; s.src = "https://gc.zgo.at/count.js";
+    s.dataset.goatcounter = `https://${codigo}.goatcounter.com/count`;
+    s.onload = () => ok(window.goatcounter); s.onerror = () => ok(null);
+    document.head.appendChild(s);
+  });
+}
+export function medirPagina() {
+  const p = goat(); if (!p) return;
+  // Las rutas con datos del perfil (?km=…) se cuentan sin la parte de la consulta.
+  const ruta = "/" + (location.hash.replace(/^#\/?/, "").split("?")[0] || "");
+  p.then(gc => { try { gc?.count?.({ path: ruta, title: document.title }); } catch { /* sin medición */ } });
+}
+export function medirEvento(nombreEvento) {
+  const p = goat(); if (!p) return;
+  p.then(gc => { try { gc?.count?.({ path: "evento/" + nombreEvento, title: nombreEvento, event: true }); } catch { /* sin medición */ } });
 }

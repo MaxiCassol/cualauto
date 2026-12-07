@@ -25,6 +25,7 @@ export function vistaPrivacidad() {
       <ul>
         <li><b>Alojamiento</b>: el sitio se sirve desde GitHub Pages y Hostinger, que registran datos técnicos de cada visita (dirección IP, navegador, fecha) por seguridad y operación.</li>
         <li><b>Cotización del dólar</b>: tu navegador consulta DolarAPI (dolarapi.com) para mostrar el valor del día.</li>
+        <li><b>Medición de visitas</b>: si está activa, usamos GoatCounter, que cuenta qué páginas se ven sin cookies, sin identificarte y sin seguirte entre sitios. Sirve para saber qué fichas interesan y si el sitio funciona.</li>
         <li><b>Fotos</b>: provienen de Wikimedia Commons y de InfoAuto; tu navegador las descarga de esos servidores.</li>
         <li><b>Publicidad (si está activa)</b>: usamos Google AdSense. Google y sus socios pueden usar cookies para mostrar anuncios según tus visitas a este y otros sitios. Podés desactivar la publicidad personalizada en <a href="https://adssettings.google.com" rel="noopener" target="_blank">la configuración de anuncios de Google</a> y ver cómo usa Google los datos en <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">policies.google.com/technologies/partner-sites</a>. Si elegís "Sólo necesarias", pedimos anuncios no personalizados.</li>
       </ul>

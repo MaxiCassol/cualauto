@@ -1,5 +1,5 @@
 // Punto de entrada: carga de datos, dólar en vivo y rutas.
-import { app, estado, esc, textoDolar, actualizarPillComparar, perfilDesdeQuery, guardar, nombre, iniciarTema, revelar, contadores, htmlDonar, enlazarDonar } from "./js/base.js";
+import { app, estado, esc, textoDolar, actualizarPillComparar, perfilDesdeQuery, guardar, nombre, iniciarTema, revelar, contadores, htmlDonar, enlazarDonar, medirPagina, medirEvento } from "./js/base.js";
 import { autoSvg } from "/ilustraciones.js";
 import { vistaInicio, detenerBanner } from "./js/inicio.js";
 import { vistaAsesor } from "./js/asesor.js";
@@ -37,6 +37,7 @@ async function cargar() {
     const abierto = document.body.classList.toggle("menu-abierto");
     e.currentTarget.setAttribute("aria-expanded", String(abierto));
   });
+  document.addEventListener("click", (e) => { const a = e.target.closest("[data-patro]"); if (a) medirEvento("patrocinado-" + a.dataset.patro); });
   window.addEventListener("hashchange", enrutar);
   enrutar();
   iniciarConsentimiento();
@@ -61,6 +62,7 @@ function enrutar() {
   const [camino, query] = h.split("?");
   const [ruta, arg] = camino.split("/");
   document.querySelectorAll(".top nav a").forEach(a => a.classList.toggle("activa", (a.dataset.ruta === (ruta || "inicio"))));
+  medirPagina();
   document.body.classList.remove("menu-abierto"); document.getElementById("btnMenu")?.setAttribute("aria-expanded", "false");
   actualizarPillComparar();
   detenerBanner();

@@ -1,5 +1,5 @@
 // Asesor: el cuestionario en cuatro pasos y el disparo del cálculo.
-import { app, estado, esc, n, guardar, kmAnio, PERFIL_DEFAULT } from "./base.js";
+import { app, estado, esc, n, guardar, kmAnio, PERFIL_DEFAULT, medirEvento } from "./base.js";
 import { TECNOLOGIAS, CARACTERES, recomendarTecnologia, filtrar, rankear } from "/shared/recomendador.js";
 import { pintarResultados } from "./resultados.js";
 
@@ -217,6 +217,7 @@ export function leerPerfil(form) {
 }
 
 export function calcular({ animar = false, desplazar = false } = {}) {
+  if (animar) medirEvento("asesor-resultado");
   const { perfil, params, vehiculos, precios } = estado;
   if (!estado.pesos) estado.pesos = Object.fromEntries(params.criterios.map(c => [c.id, c.peso]));
   const tecnologias = recomendarTecnologia(perfil);
