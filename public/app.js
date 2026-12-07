@@ -9,6 +9,7 @@ import { vistaComparar } from "./js/comparar.js";
 import { vistaMetodo } from "./js/metodo.js";
 import { vistaRanking } from "./js/ranking.js";
 import { vistaPrivacidad, iniciarConsentimiento } from "./js/privacidad.js";
+import { vistaAnunciar } from "./js/anunciar.js";
 
 async function cargar() {
   iniciarTema();
@@ -32,6 +33,10 @@ async function cargar() {
     if (v && caja.nextElementSibling?.classList.contains("credito")) caja.nextElementSibling.remove();
     if (v) caja.outerHTML = `<div class="media dibujo t-${v.tecnologia} ${[...caja.classList].filter(c => c !== "media").join(" ")}">${autoSvg(v)}</div>`;
   }, true);
+  document.getElementById("btnMenu")?.addEventListener("click", (e) => {
+    const abierto = document.body.classList.toggle("menu-abierto");
+    e.currentTarget.setAttribute("aria-expanded", String(abierto));
+  });
   window.addEventListener("hashchange", enrutar);
   enrutar();
   iniciarConsentimiento();
@@ -56,6 +61,7 @@ function enrutar() {
   const [camino, query] = h.split("?");
   const [ruta, arg] = camino.split("/");
   document.querySelectorAll(".top nav a").forEach(a => a.classList.toggle("activa", (a.dataset.ruta === (ruta || "inicio"))));
+  document.body.classList.remove("menu-abierto"); document.getElementById("btnMenu")?.setAttribute("aria-expanded", "false");
   actualizarPillComparar();
   detenerBanner();
   const despues = () => { revelar(app); contadores(app); };
@@ -64,6 +70,7 @@ function enrutar() {
   if (ruta === "modelo" && arg) { vistaFicha(arg); return despues(); }
   if (ruta === "comparar") { vistaComparar(); return despues(); }
   if (ruta === "metodo") { vistaMetodo(); return despues(); }
+  if (ruta === "anunciar") { vistaAnunciar(); window.scrollTo({ top: 0 }); return despues(); }
   if (ruta === "privacidad") { vistaPrivacidad(); window.scrollTo({ top: 0 }); return despues(); }
   if (ruta === "asesor") {
     // Un link compartido trae el perfil en la URL: lo cargamos y mostramos el resultado directamente.

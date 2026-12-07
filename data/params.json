@@ -461,5 +461,6 @@
   "donaciones": {
     "alias": "c.auto.mp",
     "plataforma": "Mercado Pago"
-  }
+  },
+  "patrocinios": []
 }

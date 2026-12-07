@@ -2,6 +2,7 @@
 import { app, estado, esc, q, usd, chip, nombre, formatoArs, formatoUsd, imagenAuto, creditoFoto, toggleComparar, aviso } from "./base.js";
 import { calcularCosto, precioUsadoArs } from "/shared/costos.js";
 import { simularFinanciacion } from "/shared/financiacion.js";
+import { htmlDondeVerlo } from "./anunciar.js";
 import { leer, guardar, historialDe, sparkline, registrarVisita, variacionDesdeVisita, fechaCorta } from "./base.js";
 
 export function vistaFicha(id) {
@@ -107,6 +108,8 @@ export function vistaFicha(id) {
       <p class="suave">${usados[0].fuente === "infoauto" ? "Precios de InfoAuto por año." : "Estimación con la curva de depreciación del modelo; con InfoAuto se reemplazan por los precios reales por año."}</p>
       <div class="grilla" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">${usados.map(u => `<div class="tarjeta"><small class="suave">${u.a} ${u.a === 1 ? "año" : "años"} · modelo ${u.anio}</small><br><b>${formatoUsd(usd(u.ars))}</b><br><small class="suave">${formatoArs(u.ars)}</small></div>`).join("")}</div>
     </section>
+
+    ${htmlDondeVerlo(v)}
 
     <div class="fila" style="margin-top:20px">
       <button class="boton ${enComp ? "secundario" : ""}" id="btnComp">${enComp ? "Quitar de comparar" : "Agregar a comparar"}</button>
