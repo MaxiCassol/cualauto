@@ -457,5 +457,9 @@
   "adsense": {
     "client": null,
     "_nota": "ID de editor de AdSense (ca-pub-...). Vacío = sin publicidad."
+  },
+  "donaciones": {
+    "alias": "c.auto.mp",
+    "plataforma": "Mercado Pago"
   }
 }

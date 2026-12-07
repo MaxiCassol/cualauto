@@ -1,5 +1,5 @@
 // Resultados del asesor: barra de resumen, tecnología, costos, ranking y checklist.
-import { estado, esc, n, usd, chip, nombre, leer, guardar, kmAnio, formatoArs, formatoUsd, imagenAuto, toggleComparar, urlCompartir, aviso, textoActualizacion, variacionDesdeVisita, fechaCorta } from "./base.js";
+import { estado, esc, n, usd, chip, nombre, leer, guardar, kmAnio, formatoArs, formatoUsd, imagenAuto, toggleComparar, urlCompartir, aviso, textoActualizacion, variacionDesdeVisita, fechaCorta, htmlDonar, enlazarDonar } from "./base.js";
 import { lecturaBrecha, filtrar } from "/shared/recomendador.js";
 import { calcularCosto, precioArs, curvaDepreciacion } from "/shared/costos.js";
 import { mesesRecupero, valorPermuta } from "/shared/financiacion.js";
@@ -227,6 +227,7 @@ export function pintarResultados({ animar = false } = {}) {
       <details><summary>Para prestar atención en el test drive</summary>
         <div class="check">${["Posición de manejo y confort de marcha en calle rota", "Espacio atrás y baúl con lo que cargás de verdad", "Comportamiento en autopista a velocidad de crucero", "Ruido, calidad percibida y terminaciones", "Pantalla y comandos: ¿se entienden sin manual?", "En un enchufable o eléctrico: cómo carga, cuánto tarda, qué cable trae", "La sensación general. Manejalo; los números terminan acá"].map((t, i) => `<label><input type="checkbox" data-check="t${i}" ${leer("check")?.["t" + i] ? "checked" : ""}><span>${t}</span></label>`).join("")}</div>
       </details>
+      ${htmlDonar()}
       <p class="suave" style="margin-top:18px"><button type="button" class="enlace" id="reiniciar">Empezar de nuevo con otro perfil</button></p>
     </section>`;
 
@@ -256,6 +257,7 @@ export function pintarResultados({ animar = false } = {}) {
   }));
   cont.querySelectorAll("[data-check]").forEach(c => c.addEventListener("change", () => { const s = leer("check") || {}; s[c.dataset.check] = c.checked; guardar("check", s); }));
   cont.querySelector("#reiniciar").addEventListener("click", reiniciarPerfil);
+  enlazarDonar(cont);
 }
 
 // Qué cambio mínimo haría aparecer al menos cinco modelos: primero un solo ajuste, después combinaciones.

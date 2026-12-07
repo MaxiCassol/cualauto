@@ -929,3 +929,14 @@ svg.diagrama { stroke: none; }
 .aviso-cookies a { color: var(--acento-tinta); }
 .aviso-cookies-btn { display: flex; gap: 8px; }
 @media print { .aviso-cookies { display: none; } }
+
+/* Donaciones */
+.donar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 26px 0 0; padding: 16px 18px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--acento) 35%, var(--linea)); background: color-mix(in srgb, var(--acento) 7%, var(--superficie)); }
+.donar-txt { flex: 1 1 280px; font-size: 15px; }
+.donar-alias { display: inline-grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 14px; align-items: center; padding: 8px 14px; border-radius: 14px; border: 1px dashed var(--acento); background: var(--superficie); color: var(--tinta); font: inherit; cursor: pointer; text-align: left; transition: transform .15s; }
+.donar-alias:hover { transform: translateY(-1px); }
+.donar-alias span.suave { font-size: 12px; grid-column: 1; }
+.donar-alias b { font-size: 18px; letter-spacing: .02em; grid-column: 1; }
+.donar-copiar { grid-column: 2; grid-row: 1 / 3; font-weight: 700; font-size: 13px; color: var(--sobre-acento, #fff); background: var(--grad, var(--acento)); border-radius: 999px; padding: 6px 12px; }
+.donar.en-pie { margin: 0 0 16px; }
+@media print { .donar { display: none; } }

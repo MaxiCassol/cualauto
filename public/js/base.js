@@ -222,3 +222,16 @@ export function aviso(texto) {
 }
 
 export { kmAnio, formatoArs, formatoUsd };
+
+// Tarjeta "Bancá el proyecto": alias de Mercado Pago con botón para copiarlo.
+export function htmlDonar(variante = "") {
+  const d = estado.params?.donaciones;
+  if (!d?.alias) return "";
+  return `<aside class="donar ${variante}"><div class="donar-txt"><b>¿Te sirvió?</b> cuálauto es gratis, sin vendedores ni comisiones. Si querés bancarlo, cualquier aporte suma.</div>
+    <button type="button" class="donar-alias" data-alias="${esc(d.alias)}" title="Copiar alias"><span class="suave">Alias ${esc(d.plataforma || "")}</span><b>${esc(d.alias)}</b><span class="donar-copiar">Copiar</span></button></aside>`;
+}
+export function enlazarDonar(raiz = document) {
+  raiz.querySelectorAll("[data-alias]").forEach(b => b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(b.dataset.alias); aviso(`Alias copiado: ${b.dataset.alias}. ¡Gracias!`); } catch { prompt("Copiá el alias:", b.dataset.alias); }
+  }));
+}

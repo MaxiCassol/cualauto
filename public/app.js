@@ -1,5 +1,5 @@
 // Punto de entrada: carga de datos, dólar en vivo y rutas.
-import { app, estado, esc, textoDolar, actualizarPillComparar, perfilDesdeQuery, guardar, nombre, iniciarTema, revelar, contadores } from "./js/base.js";
+import { app, estado, esc, textoDolar, actualizarPillComparar, perfilDesdeQuery, guardar, nombre, iniciarTema, revelar, contadores, htmlDonar, enlazarDonar } from "./js/base.js";
 import { autoSvg } from "/ilustraciones.js";
 import { vistaInicio, detenerBanner } from "./js/inicio.js";
 import { vistaAsesor } from "./js/asesor.js";
@@ -22,6 +22,9 @@ async function cargar() {
   }
   if (!estado.pesos) estado.pesos = Object.fromEntries(estado.params.criterios.map(c => [c.id, c.peso]));
   pintarFuente();
+  // Pie: alias para donaciones.
+  const pie = document.querySelector(".pie");
+  if (pie && !pie.querySelector(".donar")) { pie.insertAdjacentHTML("afterbegin", htmlDonar("en-pie")); enlazarDonar(pie); }
   // Si una foto no carga, queda el dibujo (sin onerror en línea).
   document.addEventListener("error", (e) => {
     const img = e.target, caja = img.closest?.(".media");
