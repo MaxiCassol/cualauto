@@ -155,11 +155,11 @@ export function diagramaTecnologia(tec) {
       ${D.flujo("M250 88H88", "f-comb")}${D.flujo("M62 101L78 128", "f-mec")}`;
   } else if (tec === "hev") {
     cuerpo = `${D.tanque(250, 78)}${D.motorC(36, 80)}${D.motorE(116, 96)}${D.bateria(178, 108, 46)}
-      ${D.flujo("M250 82H88", "f-comb")}${D.flujo("M178 116H130q-14 0-14-8", "f-elec")}
+      ${D.flujo("M250 82H88", "f-comb")}${D.flujo("M88 95H104", "f-elec f-carga")}${D.flujo("M178 116H130q-14 0-14-8", "f-elec f-ambos")}
       ${D.flujo("M58 101L76 127", "f-mec")}${D.flujo("M108 105L89 127", "f-mec")}`;
   } else if (tec === "phev") {
     cuerpo = `${D.tanque(250, 78)}${D.motorC(36, 80)}${D.motorE(116, 96)}${D.bateria(126, 110, 104)}${D.enchufe}
-      ${D.flujo("M250 82H88", "f-comb")}${D.flujo("M126 118h-10v-10", "f-elec")}${D.flujo("M317 94q0 24-83 24", "f-elec")}
+      ${D.flujo("M250 82H88", "f-comb")}${D.flujo("M88 95H104", "f-elec f-carga")}${D.flujo("M126 118h-10v-10", "f-elec f-ambos")}${D.flujo("M317 94q0 24-83 24", "f-elec")}
       ${D.flujo("M58 101L76 127", "f-mec")}${D.flujo("M108 105L89 127", "f-mec")}`;
   } else {
     cuerpo = `${D.motorE(64, 90)}${D.bateria(116, 110, 124)}${D.enchufe}

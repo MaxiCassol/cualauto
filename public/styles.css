@@ -968,3 +968,6 @@ svg.diagrama { stroke: none; }
 /* Fotos oficiales (InfoAuto): vienen recortadas sobre blanco, así que se muestran enteras sobre fondo claro */
 .media.oficial { background: #fff; }
 .media.oficial img { object-fit: contain; padding: 4%; }
+/* Diagramas: la batería del híbrido va y viene (carga desde el motor a nafta y al frenar, descarga al motor eléctrico) */
+.dg-flujo.f-ambos { animation-direction: alternate; animation-duration: 1.6s; }
+.dg-flujo.f-carga { stroke-dasharray: 4 5; }
