@@ -82,16 +82,30 @@ export class InfoAuto {
     if (!marca) { this.motivo = `marca "${objetivoMarca}" no está (empiezan igual: ${marcas.filter(m => norm(m.name)[0] === objetivoMarca[0]).map(m => m.name).slice(0, 10).join(", ")})`; return null; }
     const grupos = await this.grupos(marca.id);
     const objetivo = norm(vehiculo.infoauto?.grupo || vehiculo.modelo);
-    const grupo = grupos.find(g => norm(g.name) === objetivo) || grupos.find(g => norm(g.name).includes(objetivo));
+    // InfoAuto a veces agrupa varios modelos bajo un nombre genérico ("TIGGO" para Tiggo 4 y 7, "SEAL", "ATTO"):
+    // si no hay grupo exacto, probamos el grupo cuyo nombre es el comienzo del modelo y filtramos por descripción.
+    let grupo = grupos.find(g => norm(g.name) === objetivo) || grupos.find(g => norm(g.name).includes(objetivo));
+    let exigir = [...(vehiculo.infoauto?.contiene || [])].map(norm);
+    if (!grupo) {
+      grupo = grupos.filter(g => norm(g.name).length >= 3 && objetivo.startsWith(norm(g.name))).sort((a, b) => norm(b.name).length - norm(a.name).length)[0];
+      if (grupo && !exigir.length) exigir = [objetivo];
+    }
     if (!grupo) { this.motivo = `grupo "${objetivo}" no está en ${marca.name} (hay: ${grupos.filter(g => g.list_price).map(g => g.name).join(", ") || grupos.map(g => g.name).slice(-15).join(", ")})`; return null; }
     const modelos = await this.getTodo(RUTAS.modelos(marca.id, grupo.id));
     if (vehiculo.infoauto?.codia) return modelos.find(m => m.codia === vehiculo.infoauto.codia) || { codia: vehiculo.infoauto.codia, list_price: true, prices: true };
     // Preferimos versiones 0 km (list_price) parecidas a la de referencia; si no, la serie de usados más reciente.
-    const cero = modelos.filter(m => m.list_price);
-    const candidatos = cero.length ? cero : modelos.filter(m => m.prices).sort((a, b) => (b.prices_to || 0) - (a.prices_to || 0));
+    const pasa = (m) => exigir.every(w => norm(m.description).includes(w));
+    const filtrados = modelos.filter(pasa);
+    if (!filtrados.length) { this.motivo = `${marca.name} ${grupo.name}: ninguna versión contiene ${exigir.join(" + ")}`; return null; }
+    const cero = filtrados.filter(m => m.list_price);
+    const candidatos = cero.length ? cero : filtrados.filter(m => m.prices).sort((a, b) => (b.prices_to || 0) - (a.prices_to || 0));
     if (!candidatos.length) { this.motivo = `${marca.name} ${grupo.name}: ninguna versión con precio`; return null; }
     const palabras = norm(vehiculo.version).match(/[A-Z0-9]{2,}/g) || [];
-    const puntaje = (m) => palabras.reduce((a, w) => a + (norm(m.description).includes(w) ? 1 : 0), 0);
+    // Además de las palabras de la versión, premiamos que la descripción coincida con la tecnología.
+    const TEC = { hev: ["HYBRID", "HEV", "HIBRID"], phev: ["PHEV", "DMI", "DM", "REEV", "PLUGIN"], bev: ["EV", "ELECTRIC", "ETECH"], diesel: ["TD", "TDI", "DIESEL", "CRDI", "HDI", "D4D"], nafta: [] };
+    const NO = { nafta: ["HYBRID", "HEV", "PHEV", "EV", "ETECH", "TD", "TDI", "DIESEL"], hev: ["PHEV"], phev: [], bev: [], diesel: [] };
+    const puntaje = (m) => { const d = norm(m.description), toks = (m.description || "").toUpperCase().split(/[^A-Z0-9]+/);
+      return palabras.reduce((a, w) => a + (d.includes(w) ? 1 : 0), 0) + ((TEC[vehiculo.tecnologia] || []).some(w => toks.includes(w) || d.includes(w + "")) ? 3 : 0) - ((NO[vehiculo.tecnologia] || []).some(w => toks.includes(w)) ? 5 : 0); };
     return [...candidatos].sort((a, b) => puntaje(b) - puntaje(a))[0];
   }
 

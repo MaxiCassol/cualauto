@@ -122,8 +122,11 @@
       ],
       "infoauto": {
         "marca": "BYD",
-        "grupo": "ATTO 2",
-        "codia": null
+        "grupo": "ATTO",
+        "codia": null,
+        "contiene": [
+          "ATTO2"
+        ]
       },
       "estilo": {
         "presencia": 6,
@@ -296,8 +299,11 @@
       ],
       "infoauto": {
         "marca": "CHERY",
-        "grupo": "ARRIZO 8",
-        "codia": null
+        "grupo": "ARRIZO",
+        "codia": null,
+        "contiene": [
+          "ARRIZO8"
+        ]
       },
       "estilo": {
         "presencia": 7,
@@ -353,8 +359,11 @@
       ],
       "infoauto": {
         "marca": "CHERY",
-        "grupo": "TIGGO 7",
-        "codia": null
+        "grupo": "TIGGO",
+        "codia": null,
+        "contiene": [
+          "TIGGO7"
+        ]
       },
       "estilo": {
         "presencia": 6,
@@ -585,8 +594,11 @@
       ],
       "infoauto": {
         "marca": "BYD",
-        "grupo": "SEAL 5",
-        "codia": null
+        "grupo": "SEAL",
+        "codia": null,
+        "contiene": [
+          "SEAL5"
+        ]
       },
       "estilo": {
         "presencia": 6,
@@ -758,7 +770,10 @@
       "infoauto": {
         "marca": "RENAULT",
         "grupo": "KWID",
-        "codia": null
+        "codia": null,
+        "contiene": [
+          "ETECH"
+        ]
       },
       "estilo": {
         "presencia": 3,
@@ -2128,8 +2143,11 @@
       ],
       "infoauto": {
         "marca": "CHERY",
-        "grupo": "TIGGO 4",
-        "codia": null
+        "grupo": "TIGGO",
+        "codia": null,
+        "contiene": [
+          "TIGGO4"
+        ]
       },
       "estilo": {
         "presencia": 5,
@@ -2294,8 +2312,11 @@
       ],
       "infoauto": {
         "marca": "DFSK",
-        "grupo": "GLORY 500",
-        "codia": null
+        "grupo": "GLORY",
+        "codia": null,
+        "contiene": [
+          "500"
+        ]
       },
       "estilo": {
         "presencia": 4,
@@ -4224,8 +4245,11 @@
       ],
       "infoauto": {
         "marca": "CHERY",
-        "grupo": "TIGGO 2",
-        "codia": null
+        "grupo": "TIGGO",
+        "codia": null,
+        "contiene": [
+          "TIGGO2"
+        ]
       },
       "estilo": {
         "presencia": 5,
@@ -4854,7 +4878,7 @@
       ],
       "infoauto": {
         "marca": "BYD",
-        "grupo": "SONG PRO",
+        "grupo": "SONG PRO DMI",
         "codia": null
       },
       "estilo": {
@@ -4910,8 +4934,11 @@
       ],
       "infoauto": {
         "marca": "BYD",
-        "grupo": "SEAL U",
-        "codia": null
+        "grupo": "SEAL",
+        "codia": null,
+        "contiene": [
+          "SEALU"
+        ]
       },
       "estilo": {
         "presencia": 7,
