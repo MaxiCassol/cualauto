@@ -1,5 +1,5 @@
 // Ficha de un modelo: datos, foto, costo año por año y precio como usado.
-import { app, estado, esc, q, usd, chip, nombre, formatoArs, formatoUsd, imagenAuto, creditoFoto, toggleComparar } from "./base.js";
+import { app, estado, esc, q, usd, chip, nombre, formatoArs, formatoUsd, imagenAuto, creditoFoto, toggleComparar, aviso } from "./base.js";
 import { calcularCosto, precioUsadoArs } from "/shared/costos.js";
 import { simularFinanciacion } from "/shared/financiacion.js";
 import { leer, guardar, historialDe, sparkline, registrarVisita, variacionDesdeVisita, fechaCorta } from "./base.js";
@@ -110,9 +110,16 @@ export function vistaFicha(id) {
 
     <div class="fila" style="margin-top:20px">
       <button class="boton ${enComp ? "secundario" : ""}" id="btnComp">${enComp ? "Quitar de comparar" : "Agregar a comparar"}</button>
+      <button class="boton secundario" id="btnCompartirFicha" type="button">Compartir</button>
       <a class="boton secundario" href="#/comparar">Ver comparación (${estado.comparar.length})</a>
     </div>`;
   q("#btnComp").addEventListener("click", () => { toggleComparar(v.id); vistaFicha(id); });
+  // Link "lindo" del modelo: es una página estática con foto, precio y título para WhatsApp y redes, que abre la ficha.
+  q("#btnCompartirFicha").addEventListener("click", async () => {
+    const url = `${location.origin}/modelo/${v.id}/`, texto = `${nombre(v)} en cuálauto: precio y lo que cuesta tenerlo 5 años`;
+    try { if (navigator.share) { await navigator.share({ title: nombre(v), text: texto, url }); return; } } catch { return; }
+    try { await navigator.clipboard.writeText(url); aviso("Link copiado: al pegarlo se ve con foto y precio."); } catch { prompt("Copiá el link:", url); }
+  });
 
   const formFin = q("#formFin");
   const pintarFin = () => {

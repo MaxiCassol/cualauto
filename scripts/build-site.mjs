@@ -64,4 +64,39 @@ if (existsSync("public/.htaccess")) copyFileSync("public/.htaccess", "dist/.htac
 if (existsSync("public/img")) cpSync("public/img", "dist/img", { recursive: true });
 // Usados de InfoAuto (todas las marcas y modelos): se baja aparte, sólo cuando alguien abre "tu auto actual".
 if (existsSync("data/usados.json")) { mkdirSync("dist/data", { recursive: true }); copyFileSync("data/usados.json", "dist/data/usados.json"); }
+// Páginas para compartir y para buscadores: /modelo/<id>/ con título, descripción y foto propios (Open Graph).
+// Las redes y WhatsApp no ejecutan JavaScript ni leen lo que va después de "#", así que cada modelo necesita su HTML.
+// La página redirige al instante a la ficha dentro de la app.
+const SITIO = "https://" + (existsSync("CNAME") ? readFileSync("CNAME", "utf8").trim() : "cualauto.com.ar");
+const escH = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const dolarHoy = params.tipo_cambio_ars_usd;
+const urls = [`${SITIO}/`];
+for (const v of data.vehiculos) {
+  const nom = `${v.marca} ${v.modelo}`;
+  const ars = precios[v.id]?.lista_ars || Math.round(v.precio_ref_usd * dolarHoy);
+  const usdTxt = "USD " + Math.round(ars / dolarHoy).toLocaleString("es-AR");
+  const arsTxt = "$ " + (ars / 1e6).toLocaleString("es-AR", { maximumFractionDigits: 1 }) + " M";
+  const tec = { nafta: "naftero", diesel: "diésel", hev: "híbrido", phev: "híbrido enchufable", bev: "eléctrico" }[v.tecnologia];
+  const titulo = `${nom} ${v.version}: ${usdTxt} (${arsTxt}) · cuálauto`;
+  const desc = `${nom}, ${tec}, ${v.segmento}. Cuánto cuesta tenerlo 5 años en energía, patente, seguro y mantenimiento, comparado con otros de su segmento. ${v.pros?.[0] || ""}`.trim();
+  const f = fotos[v.id];
+  const img = f ? (f.externa ? f.archivo : `${SITIO}/${f.archivo}`) : `${SITIO}/img/og.png`;
+  const destino = `/#/modelo/${v.id}`;
+  const pag = `<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escH(titulo)}</title><meta name="description" content="${escH(desc)}"><link rel="canonical" href="${SITIO}/modelo/${v.id}/">
+<meta property="og:type" content="product"><meta property="og:site_name" content="cuálauto"><meta property="og:locale" content="es_AR">
+<meta property="og:title" content="${escH(titulo)}"><meta property="og:description" content="${escH(desc)}">
+<meta property="og:url" content="${SITIO}/modelo/${v.id}/"><meta property="og:image" content="${escH(img)}"><meta property="og:image:alt" content="${escH(nom)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escH(titulo)}"><meta name="twitter:description" content="${escH(desc)}"><meta name="twitter:image" content="${escH(img)}">
+<meta http-equiv="refresh" content="0; url=${destino}"><script>location.replace(${JSON.stringify(destino)});</script>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#111}img{max-width:100%;border-radius:12px}</style></head>
+<body><h1>${escH(nom)} ${escH(v.version)}</h1><p>${escH(usdTxt)} · ${escH(arsTxt)}</p>${f ? `<img src="${escH(img)}" alt="${escH(nom)}">` : ""}<p>${escH(desc)}</p><p><a href="${destino}">Ver la ficha completa en cuálauto</a></p></body></html>`;
+  mkdirSync(`dist/modelo/${v.id}`, { recursive: true });
+  writeFileSync(`dist/modelo/${v.id}/index.html`, pag);
+  urls.push(`${SITIO}/modelo/${v.id}/`);
+}
+const hoyIso = new Date().toISOString().slice(0, 10);
+writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc><lastmod>${hoyIso}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITIO}/sitemap.xml\n`);
+
 console.log(`dist/index.html: ${(salida.length / 1024).toFixed(0)} KB · ${Object.keys(fotos).length} fotos · precios: ${data.fuente} · dólar: ${dolar?.fuente || "referencia"}`);
