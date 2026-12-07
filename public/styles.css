@@ -965,9 +965,8 @@ svg.diagrama { stroke: none; }
 .agencia .patro { position: absolute; top: 10px; right: 12px; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--tinta-suave); }
 .anunciar-opc h3 { margin-top: 0; }
 
-/* Fotos oficiales (InfoAuto): vienen recortadas sobre blanco, así que se muestran enteras sobre fondo claro */
-.media.oficial { background: #fff; }
-.media.oficial img { object-fit: contain; padding: 4%; }
+/* Fotos oficiales (InfoAuto): son fotos ambientadas, se muestran igual que las demás, llenando el recuadro */
+.media.oficial img { object-fit: cover; }
 /* Diagramas: la batería del híbrido va y viene (carga desde el motor a nafta y al frenar, descarga al motor eléctrico) */
 .dg-flujo.f-ambos { animation-direction: alternate; animation-duration: 1.6s; }
 .dg-flujo.f-carga { stroke-dasharray: 4 5; }
