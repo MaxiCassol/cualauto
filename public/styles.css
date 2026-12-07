@@ -964,3 +964,7 @@ svg.diagrama { stroke: none; }
 .agencia:hover { border-color: var(--acento); }
 .agencia .patro { position: absolute; top: 10px; right: 12px; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--tinta-suave); }
 .anunciar-opc h3 { margin-top: 0; }
+
+/* Fotos oficiales (InfoAuto): vienen recortadas sobre blanco, así que se muestran enteras sobre fondo claro */
+.media.oficial { background: #fff; }
+.media.oficial img { object-fit: contain; padding: 4%; }

@@ -49,12 +49,13 @@ export function imagenAuto(v, clase = "") {
   if (!f) return `<div class="media dibujo t-${v.tecnologia} ${clase}">${autoSvg(v)}</div>`;
   const chica = /mini|thumb/.test(clase);
   const src = chica && f.mini ? f.mini : f.archivo;
-  return `<div class="media ${clase}"><img src="${estado.fotoBase}${esc(src)}" alt="${esc(nombre(v))}" loading="lazy" decoding="async" width="${chica ? 320 : 960}" height="${chica ? 200 : 600}"></div>`;
+  const url = f.externa ? f.archivo : estado.fotoBase + src;
+  return `<div class="media ${clase}${f.externa ? " oficial" : ""}"><img src="${esc(url)}" alt="${esc(nombre(v))}" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="${chica ? 320 : 960}" height="${chica ? 200 : 600}"></div>`;
 }
 export function creditoFoto(v) {
   const f = estado.fotos[v.id];
   if (!f) return "";
-  if (f.externa) return `<p class="credito">Foto de catálogo: <a href="${esc(f.fuente)}" rel="noopener" target="_blank">InfoAuto</a></p>`;
+  if (f.externa) return `<p class="credito">Foto oficial de catálogo vía <a href="${esc(f.fuente)}" rel="noopener" target="_blank">InfoAuto</a></p>`;
   const lic = f.licencia_url ? `<a href="${esc(f.licencia_url)}" rel="noopener" target="_blank">${esc(f.licencia)}</a>` : esc(f.licencia);
   return `<p class="credito">Foto: ${esc(f.autor || "autor desconocido")} · ${lic} · <a href="${esc(f.fuente)}" rel="noopener" target="_blank">Wikimedia Commons</a></p>`;
 }

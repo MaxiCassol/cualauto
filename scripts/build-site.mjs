@@ -24,9 +24,12 @@ for (const [id, f] of Object.entries(leerJson("data/fotos.json") || {})) {
   const mini = f.archivo.replace("img/autos/", "img/autos/mini/").replace(/\.(png|jpeg)$/i, ".jpg");
   fotos[id] = { ...f, mini: existsSync(path.join("public", mini)) ? mini : undefined };
 }
-// Sin foto propia: usamos la foto oficial de la versión que publica InfoAuto (URL externa).
+// Foto oficial de la versión que publica InfoAuto (catálogo de las marcas): tiene prioridad sobre Commons,
+// porque es exactamente el modelo y la versión que cotizamos. Commons queda como respaldo.
+// data/fotos-preferir-commons.json (lista de ids) permite quedarse con la de Commons si la oficial no sirve.
+const preferirCommons = new Set(leerJson("data/fotos-preferir-commons.json") || []);
 for (const [id, pr] of Object.entries(precios)) {
-  if (!fotos[id] && pr?.foto) fotos[id] = { archivo: pr.foto, externa: true, autor: "InfoAuto", licencia: "foto de catálogo", fuente: "https://www.infoauto.com.ar/" };
+  if (pr?.foto && !preferirCommons.has(id)) fotos[id] = { archivo: pr.foto, externa: true, autor: "InfoAuto", licencia: "foto oficial de catálogo", fuente: "https://www.infoauto.com.ar/", respaldo: fotos[id] ? { archivo: fotos[id].archivo, autor: fotos[id].autor, licencia: fotos[id].licencia } : undefined };
 }
 
 // Historial de precios: los últimos 120 días, sólo fechas y valores, para que el HTML no crezca de más.

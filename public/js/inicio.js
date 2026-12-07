@@ -48,7 +48,9 @@ export function vistaInicio() {
       texto: "No vendemos autos ni cobramos comisiones. Mirá fichas, precios en dólares y pesos, y compará hasta tres.",
       cta: `<a class="boton" href="#/catalogo">Ver el catálogo</a>` }
   ];
-  const fotoSlide = (id) => { const f = estado.fotos[id]; return f ? `<img src="${estado.fotoBase}${esc(f.archivo)}" alt="" loading="${id === slides[0].foto ? "eager" : "lazy"}" decoding="async">` : `<div class="slide-dibujo">${imagenAuto(V(id))}</div>`; };
+  // En el hero va la foto ambientada (Commons) si existe; la oficial recortada sobre blanco queda para fichas y tarjetas.
+  const fotoSlide = (id) => { const f = estado.fotos[id]; const src = f?.respaldo ? estado.fotoBase + f.respaldo.archivo : f?.externa ? f.archivo : f ? estado.fotoBase + f.archivo : null;
+    return src ? `<img src="${esc(src)}" alt="" loading="${id === slides[0].foto ? "eager" : "lazy"}" decoding="async" referrerpolicy="no-referrer">` : `<div class="slide-dibujo">${imagenAuto(V(id))}</div>`; };
 
 
   app.innerHTML = `
@@ -61,7 +63,7 @@ export function vistaInicio() {
             <p>${sl.texto}</p>
             <div class="slide-cta">${sl.cta}<a class="enlace-flecha" href="#/ranking">Ver rankings por uso →</a></div>
           </div>
-          <div class="slide-foto" data-parallax>${fotoSlide(sl.foto)}<p class="slide-credito">${esc(nombre(V(sl.foto)))}${estado.fotos[sl.foto] ? ` · foto ${esc(estado.fotos[sl.foto].autor || "")} (${esc(estado.fotos[sl.foto].licencia || "")})` : ""}</p></div>
+          <div class="slide-foto" data-parallax>${fotoSlide(sl.foto)}<p class="slide-credito">${esc(nombre(V(sl.foto)))}${(() => { const f = estado.fotos[sl.foto], c = f?.respaldo || (f && !f.externa ? f : null); return c ? ` · foto ${esc(c.autor || "")} (${esc(c.licencia || "")})` : ""; })()}</p></div>
         </article>`).join("")}
       </div>
       <div class="banner-ctrl">
