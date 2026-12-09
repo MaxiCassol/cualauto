@@ -13,12 +13,12 @@ export const PERFILES = [
   { id: "trabajo", nombre: "Trabajo con carga", desc: "Pickups y utilitarios para llevar mercadería o herramientas: capacidad de carga, kilómetros y que no se rompa.",
     perfil: { km_dia: 120, dias_semana: 6, viajes_largos_km_anio: 6000, carga_casa: false, jurisdiccion: "pba", presupuesto_usd: 35000, plazas: 2, uso: "trabajo", momento: "empresa" },
     segmentos: ["pickup", "utilitario"] },
-  { id: "apps", nombre: "Para manejar en apps (Uber, Cabify, DiDi)", desc: "Muchos km por día en ciudad, pasajeros atrás y baúl para valijas. Manda el costo por km y el mantenimiento: cada peso que ahorrás es ganancia.",
-    perfil: { km_dia: 180, dias_semana: 6, viajes_largos_km_anio: 0, carga_casa: false, jurisdiccion: "pba", presupuesto_usd: 26000, plazas: 5, uso: "ciudad" },
-    pesos: { eficiencia: 25, mantenimiento: 20, precio: 20, respaldo: 15, practicidad: 10, tecnologia: 10, equipamiento: 0, afinidad: 0, reventa: 0 },
-    segmentos: ["sedán chico", "sedán mediano", "hatch chico", "SUV chica", "SUV mediana", "monovolumen"],
-    // Sin carga en casa y con 180 km por día, un eléctrico de poca autonomía no aguanta la jornada.
-    excluir: (v) => v.tecnologia === "bev" && (v.consumo?.autonomia_total_km || 0) < 350,
+  { id: "apps", nombre: "Para manejar en apps (Uber, Cabify, DiDi)", desc: "Los que eligen los choferes: los más baratos del mercado, con baúl para valijas y repuestos en cualquier lado. Muchos km por día en ciudad, así que también pesa el costo por km.",
+    perfil: { km_dia: 180, dias_semana: 6, viajes_largos_km_anio: 0, carga_casa: false, jurisdiccion: "pba", presupuesto_usd: 21000, plazas: 5, uso: "ciudad" },
+    pesos: { precio: 35, mantenimiento: 20, eficiencia: 20, practicidad: 15, respaldo: 10, tecnologia: 0, equipamiento: 0, afinidad: 0, reventa: 0 },
+    segmentos: ["sedán chico", "hatch chico"],
+    // Afuera: baúles donde no entra una valija grande (Kwid, Mobi) y eléctricos que no aguantan 180 km sin cargar en casa.
+    excluir: (v) => (v.baul_l || 0) < 300 || (v.tecnologia === "bev" && (v.consumo?.autonomia_total_km || 0) < 350),
     nota: "Las apps piden auto de 4 puertas, con aire y, según la ciudad, de no más de 10 a 15 años: chequeá los requisitos de cada una." },
   { id: "ruta", nombre: "Ruta y vacaciones", desc: "Mucha autopista, viajes largos varias veces al año y confort a 130. La autonomía manda.",
     perfil: { km_dia: 50, dias_semana: 5, viajes_largos_km_anio: 12000, carga_casa: true, jurisdiccion: "cordoba", presupuesto_usd: 36000, plazas: 4, uso: "ruta", caracter: ["aventurero"] } },
