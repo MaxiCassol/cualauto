@@ -15,6 +15,8 @@
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://cualauto.com.ar/">
+  <meta name="robots" content="index,follow">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://cualauto.com.ar/#web","url":"https://cualauto.com.ar/","name":"cuálauto","alternateName":"cualauto","inLanguage":"es-AR","description":"Asesor independiente para elegir auto en Argentina: tecnología, costo real a 5 años y ranking de modelos 0 km."},{"@type":"Organization","@id":"https://cualauto.com.ar/#org","name":"cuálauto","url":"https://cualauto.com.ar/","logo":"https://cualauto.com.ar/img/og.png","email":"contacto@cualauto.com.ar"}]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
@@ -44,13 +46,30 @@
   </header>
 
   <main id="app" aria-live="polite">
-    <p class="cargando">Cargando catálogo…</p>
+    <!-- Contenido de respaldo para buscadores y para quien no tiene JavaScript: la app lo reemplaza al cargar. -->
+    <section class="seo-respaldo">
+      <h1>¿Qué auto te conviene comprar en Argentina?</h1>
+      <p>cuálauto es un asesor independiente y gratuito: contás cómo vas a usar el auto y te decimos qué tecnología te conviene (naftero, híbrido, híbrido enchufable o eléctrico), cuánto cuesta tenerlo en 5 años con energía, patente, seguro y mantenimiento, y qué modelos 0 km ir a ver. Sin vendedores ni comisiones.</p>
+      <h2>Rankings por uso</h2>
+      <ul>
+        <li><a href="/ranking/apps/">Mejores autos para trabajar en Uber, Cabify y DiDi</a></li>
+        <li><a href="/ranking/familia/">Mejores autos para una familia con chicos</a></li>
+        <li><a href="/ranking/primer-auto/">Mejor primer auto para la ciudad</a></li>
+        <li><a href="/ranking/capital/">Mejor auto para viajar todos los días a Capital</a></li>
+        <li><a href="/ranking/electrico/">Mejores autos eléctricos para la ciudad</a></li>
+        <li><a href="/ranking/trabajo/">Mejores pickups y utilitarios para trabajar</a></li>
+        <li><a href="/ranking/ruta/">Mejores autos para ruta y vacaciones</a></li>
+        <li><a href="/ranking/">Todos los rankings</a></li>
+      </ul>
+      <p><a href="/catalogo/">Precios de todos los autos 0 km en Argentina</a> · <a href="/#/asesor">Usar el asesor</a></p>
+      <p class="cargando">Cargando…</p>
+    </section>
   </main>
 
   <footer class="pie">
     <p>cuálauto no vende autos ni cobra comisiones. Los precios de lista, la patente y las tarifas cambian: usá los números como orden de magnitud y confirmalos antes de firmar.</p>
     <p id="fuentePrecios"></p>
-    <p class="pie-links"><a href="#/metodo">Cómo calculamos</a> · <a href="#/privacidad">Privacidad y términos</a> · <a href="#/anunciar">Anunciá en cuálauto</a></p>
+    <p class="pie-links"><a href="#/metodo">Cómo calculamos</a> · <a href="#/privacidad">Privacidad y términos</a> · <a href="#/anunciar">Anunciá en cuálauto</a> · <a href="/ranking/">Rankings</a> · <a href="/catalogo/">Precios 0 km</a></p>
   </footer>
 
   <script type="module" src="/app.js"></script>

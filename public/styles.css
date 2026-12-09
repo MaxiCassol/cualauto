@@ -993,3 +993,7 @@ svg.diagrama { stroke: none; }
 :root[data-theme="dark"] .sim-sec .slide-etq { background: rgba(47, 211, 193, .14); color: #7FF0E2; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sim-sec .slide-etq { background: rgba(47, 211, 193, .14); color: #7FF0E2; } }
 #tecnologias.bleed { padding-left: max(16px, calc(50vw - 636px)) !important; padding-right: max(16px, calc(50vw - 636px)) !important; }
+
+/* Contenido de respaldo para buscadores (se ve sólo un instante antes de que cargue la app) */
+.seo-respaldo { max-width: 760px; margin: 40px auto; }
+.seo-respaldo h1 { font-size: 32px; }
