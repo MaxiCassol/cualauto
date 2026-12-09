@@ -102,11 +102,8 @@ export function vistaInicio() {
     </section>
 
     <section class="bloque reveal seccion-oscura bleed" id="tecnologias">
-      <div class="cab-sec centrada"><h2>Cuatro tecnologías, explicadas sin humo</h2><p class="sub-sec">Elegí una y mirá qué mueve las ruedas y de dónde sale la energía.</p></div>
-      <div class="tec-tabs" role="tablist" aria-label="Tecnologías">
-        ${tec.map((t, i) => `<button type="button" role="tab" id="tab-${t.id}" aria-controls="panel-tec" aria-selected="${i ? "false" : "true"}" data-tec="${t.id}" class="tec-tab t-${t.id}"><span class="tec-ico t-${t.id}">${icono(ICONO_TEC[t.id])}</span>${t.titulo}</button>`).join("")}
-      </div>
-      <div class="tec-panel tarjeta" id="panel-tec" role="tabpanel" aria-live="polite"></div>
+      <div class="cab-sec centrada"><h2>Cuatro tecnologías, explicadas sin humo</h2><p class="sub-sec">Qué mueve las ruedas y de dónde sale la energía en cada una, lado a lado.</p></div>
+      <div class="tec-grilla" id="tecGrilla"></div>
     </section>
 
     <section class="bloque reveal destacados-sec">
@@ -196,30 +193,19 @@ function contarHasta(el, desde, hasta) {
   el._raf = requestAnimationFrame(paso);
 }
 
-/* ---------- Tecnologías en pestañas ---------- */
+/* ---------- Las cuatro tecnologías, lado a lado ---------- */
 function enlazarTecnologias(tec) {
-  const panel = document.getElementById("panel-tec"), tabs = [...document.querySelectorAll(".tec-tab")];
+  const cont = document.getElementById("tecGrilla");
   const modelos = (id) => estado.vehiculos.filter(v => v.tecnologia === id).sort((a, b) => a.precio_ref_usd - b.precio_ref_usd).slice(0, 3);
-  const mostrar = (id) => {
-    const t = tec.find(x => x.id === id);
-    tabs.forEach(b => b.setAttribute("aria-selected", String(b.dataset.tec === id)));
-    panel.className = `tec-panel tarjeta t-${id} cambia`;
-    panel.innerHTML = `<div class="tec-panel-diag">${diagramaTecnologia(id)}
-        <span class="tec-leyenda">${id !== "bev" ? `<span><i class="f-comb"></i>combustible</span>` : ""}${id !== "nafta" ? `<span><i class="f-elec"></i>electricidad</span>` : ""}<span><i class="f-mec"></i>fuerza a las ruedas</span></span></div>
-      <div class="tec-panel-txt"><h3>${chip(id)} ${t.titulo}</h3><p class="como">${t.como}</p>
-        <div class="tec-bo"><div><p class="etq">Te conviene si</p><ul>${t.bien.map(x => `<li>${x}</li>`).join("")}</ul></div>
+  cont.innerHTML = tec.map((t, i) => `<article class="tec-card2 tarjeta t-${t.id}" style="--i:${i}">
+      <header class="tec-card2-cab"><span class="tec-ico t-${t.id}">${icono(ICONO_TEC[t.id])}</span><h3>${t.titulo}</h3>${chip(t.id)}</header>
+      <div class="tec-card2-diag">${diagramaTecnologia(t.id)}</div>
+      <span class="tec-leyenda">${t.id !== "bev" ? `<span><i class="f-comb"></i>combustible</span>` : ""}${t.id !== "nafta" ? `<span><i class="f-elec"></i>electricidad</span>` : ""}<span><i class="f-mec"></i>fuerza a las ruedas</span></span>
+      <p class="como">${t.como}</p>
+      <div class="tec-bo"><div><p class="etq">Te conviene si</p><ul>${t.bien.map(x => `<li>${x}</li>`).join("")}</ul></div>
         <div><p class="etq ojo">Ojo con</p><ul>${t.ojo.map(x => `<li>${x}</li>`).join("")}</ul></div></div>
-        <p class="tec-ej">Los más accesibles: ${modelos(id).map(v => `<a href="#/modelo/${v.id}">${esc(nombre(v))}</a>`).join(" · ")}</p></div>`;
-    requestAnimationFrame(() => panel.classList.remove("cambia"));
-  };
-  tabs.forEach((b, i) => {
-    b.addEventListener("click", () => mostrar(b.dataset.tec));
-    b.addEventListener("keydown", (e) => {
-      const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return;
-      const n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); mostrar(n.dataset.tec);
-    });
-  });
-  mostrar(tec[0].id);
+      <p class="tec-ej">Los más accesibles: ${modelos(t.id).map(v => `<a href="#/modelo/${v.id}">${esc(nombre(v))}</a>`).join(" · ")}</p>
+    </article>`).join("");
 }
 
 /* ---------- Destacados con filtros ---------- */

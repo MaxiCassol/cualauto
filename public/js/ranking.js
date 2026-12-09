@@ -10,8 +10,16 @@ export const PERFILES = [
   { id: "primer-auto", nombre: "Mi primer auto, para la ciudad", desc: "Poca plata, pocos km, que sea fácil de estacionar y barato de mantener.",
     perfil: { km_dia: 25, dias_semana: 5, viajes_largos_km_anio: 1000, carga_casa: false, jurisdiccion: "pba", presupuesto_usd: 18000, plazas: 2, uso: "ciudad", tamano: 1, imagen: 1 },
     pesos: { precio: 30, mantenimiento: 20, respaldo: 20, afinidad: 10, practicidad: 5, equipamiento: 5, eficiencia: 10 } },
-  { id: "trabajo", nombre: "Herramienta de trabajo", desc: "Carga, kilómetros y que no se rompa. Lo que importa es el costo por km y la red de service.",
-    perfil: { km_dia: 120, dias_semana: 6, viajes_largos_km_anio: 6000, carga_casa: false, jurisdiccion: "pba", presupuesto_usd: 32000, plazas: 2, uso: "trabajo", momento: "empresa" } },
+  { id: "trabajo", nombre: "Trabajo con carga", desc: "Pickups y utilitarios para llevar mercadería o herramientas: capacidad de carga, kilómetros y que no se rompa.",
+    perfil: { km_dia: 120, dias_semana: 6, viajes_largos_km_anio: 6000, carga_casa: false, jurisdiccion: "pba", presupuesto_usd: 35000, plazas: 2, uso: "trabajo", momento: "empresa" },
+    segmentos: ["pickup", "utilitario"] },
+  { id: "apps", nombre: "Para manejar en apps (Uber, Cabify, DiDi)", desc: "Muchos km por día en ciudad, pasajeros atrás y baúl para valijas. Manda el costo por km y el mantenimiento: cada peso que ahorrás es ganancia.",
+    perfil: { km_dia: 180, dias_semana: 6, viajes_largos_km_anio: 0, carga_casa: false, jurisdiccion: "pba", presupuesto_usd: 26000, plazas: 5, uso: "ciudad" },
+    pesos: { eficiencia: 25, mantenimiento: 20, precio: 20, respaldo: 15, practicidad: 10, tecnologia: 10, equipamiento: 0, afinidad: 0, reventa: 0 },
+    segmentos: ["sedán chico", "sedán mediano", "hatch chico", "SUV chica", "SUV mediana", "monovolumen"],
+    // Sin carga en casa y con 180 km por día, un eléctrico de poca autonomía no aguanta la jornada.
+    excluir: (v) => v.tecnologia === "bev" && (v.consumo?.autonomia_total_km || 0) < 350,
+    nota: "Las apps piden auto de 4 puertas, con aire y, según la ciudad, de no más de 10 a 15 años: chequeá los requisitos de cada una." },
   { id: "ruta", nombre: "Ruta y vacaciones", desc: "Mucha autopista, viajes largos varias veces al año y confort a 130. La autonomía manda.",
     perfil: { km_dia: 50, dias_semana: 5, viajes_largos_km_anio: 12000, carga_casa: true, jurisdiccion: "cordoba", presupuesto_usd: 36000, plazas: 4, uso: "ruta", caracter: ["aventurero"] } },
   { id: "electrico", nombre: "Eléctrico para la ciudad", desc: "Tenés dónde cargar de noche, hacés ciudad y querés olvidarte de la estación de servicio.",
@@ -29,7 +37,9 @@ export function rankingDe(def) {
   const pesosBase = Object.fromEntries(P.criterios.map(c => [c.id, c.peso]));
   const momento = P.momentos.find(m => m.id === perfil.momento);
   const pesos = { ...pesosBase, ...(momento?.pesos || {}), ...(def.pesos || {}) };
-  const candidatos = filtrar(estado.vehiculos, perfil, P, estado.precios);
+  let candidatos = filtrar(estado.vehiculos, perfil, P, estado.precios);
+  if (def.segmentos) candidatos = candidatos.filter(v => def.segmentos.includes(v.segmento));
+  if (def.excluir) candidatos = candidatos.filter(v => !def.excluir(v));
   const { ranking } = rankear(candidatos, perfil, P, pesos, estado.precios);
   return { perfil, pesos, ranking };
 }
@@ -41,7 +51,7 @@ export function vistaRanking() {
     const link = `#/asesor?${perfilAQuery(perfil, pesos)}`;
     return `<article class="perfil-card reveal" style="--i:${i}">
       <header class="perfil-cab">
-        <div><h2>${esc(def.nombre)}</h2><p class="suave">${esc(def.desc)}</p></div>
+        <div><h2>${esc(def.nombre)}</h2><p class="suave">${esc(def.desc)}</p>${def.nota ? `<p class="suave" style="font-size:13px;margin-top:4px">${esc(def.nota)}</p>` : ""}</div>
         <a class="boton chico secundario" href="${link}">Ajustar a mi caso</a>
       </header>
       <div class="podio">
@@ -58,7 +68,7 @@ export function vistaRanking() {
   app.innerHTML = `
     <section class="cab-pagina">
       <h1>Los más recomendados, según para qué lo querés</h1>
-      <p class="lead">Ocho formas típicas de usar un auto en Argentina, con los tres modelos que mejor puntúan en cada una con nuestro método. Si te ves en alguna, entrá y ajustala a tu caso: el ranking se recalcula con tus números.</p>
+      <p class="lead">Nueve formas típicas de usar un auto en Argentina, con los tres modelos que mejor puntúan en cada una con nuestro método. Si te ves en alguna, entrá y ajustala a tu caso: el ranking se recalcula con tus números.</p>
     </section>
     <div class="perfiles">${tarjetas}</div>
     <p class="suave" style="margin-top:24px">Los puestos salen del mismo motor que el asesor: costo de uso a 5 años con el dólar de hoy, respaldo de marca, eficiencia, practicidad, equipamiento, mantenimiento y afinidad con el perfil. Nadie paga por aparecer.</p>`;

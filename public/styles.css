@@ -970,3 +970,26 @@ svg.diagrama { stroke: none; }
 /* Diagramas: la batería del híbrido va y viene (carga desde el motor a nafta y al frenar, descarga al motor eléctrico) */
 .dg-flujo.f-ambos { animation-direction: alternate; animation-duration: 1.6s; }
 .dg-flujo.f-carga { stroke-dasharray: 4 5; }
+
+/* Las cuatro tecnologías lado a lado (2 × 2, más grandes) */
+#tecnologias > .tec-grilla { max-width: 1240px !important; width: 100%; }
+.tec-grilla { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+@media (max-width: 860px) { .tec-grilla { grid-template-columns: 1fr; } }
+.tec-card2.tarjeta { display: grid; gap: 12px; padding: 26px 28px; color: #E9EDF8; stroke: none; align-content: start; transition: transform .2s, border-color .2s; }
+.tec-card2:hover { transform: translateY(-3px); }
+.tec-card2-cab { display: flex; align-items: center; gap: 12px; }
+.tec-card2-cab h3 { margin: 0; font-size: clamp(22px, 2.4vw, 28px); color: #fff; }
+.tec-card2-cab .chip { margin-left: auto; }
+.tec-card2-cab .tec-ico { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: rgba(255,255,255,.07); }
+.tec-card2-cab .tec-ico svg { width: 24px; height: 24px; }
+.tec-card2-diag { background: rgba(255,255,255,.03); border-radius: 18px; padding: 14px 10px 6px; }
+.tec-card2-diag .diagrama { width: 100%; max-width: 560px; margin: 0 auto; }
+.tec-card2 .tec-leyenda { justify-content: center; }
+.tec-card2 .como { color: #B9C3DB; font-size: 16px; margin: 4px 0 0; }
+.tec-card2 .tec-bo ul { font-size: 15px; }
+.tec-card2 .tec-ej { color: #A3ADC6; }
+/* Etiqueta "Probalo en 10 segundos": contraste legible en claro y oscuro */
+.sim-sec .slide-etq { background: var(--acento-suave); color: var(--acento-tinta); font-size: 14px; padding: 5px 14px; border: 1px solid color-mix(in srgb, var(--acento) 40%, transparent); }
+:root[data-theme="dark"] .sim-sec .slide-etq { background: rgba(47, 211, 193, .14); color: #7FF0E2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sim-sec .slide-etq { background: rgba(47, 211, 193, .14); color: #7FF0E2; } }
+#tecnologias.bleed { padding-left: max(16px, calc(50vw - 636px)) !important; padding-right: max(16px, calc(50vw - 636px)) !important; }
