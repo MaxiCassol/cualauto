@@ -5404,6 +5404,306 @@
           "trabajo"
         ]
       }
+    },
+    {
+      "id": "chevrolet-onix-plus",
+      "marca": "Chevrolet",
+      "modelo": "Onix Plus",
+      "version": "LT 1.0 turbo MT",
+      "segmento": "sedán chico",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2020,
+      "precio_ref_usd": 16900,
+      "motor": "1.0 turbo",
+      "potencia_cv": 116,
+      "caja": "manual",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 469,
+      "consumo": {
+        "l_100": 6.1,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 750
+      },
+      "garantia": "3 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 9,
+        "practicidad": 7,
+        "equipamiento": 6,
+        "mantenimiento": 7,
+        "reventa": 4
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "Uno de los sedanes más baratos, con baúl de 469 L",
+        "Muy elegido por choferes de aplicaciones"
+      ],
+      "contras": [
+        "Motor turbo chico: el service tiene que estar al día"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta",
+        "familia",
+        "trabajo"
+      ],
+      "infoauto": {
+        "marca": "CHEVROLET",
+        "grupo": "ONIX",
+        "contiene": [
+          "PLUS"
+        ],
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 4,
+        "tamano": 3,
+        "caracter": [
+          "tranquilo",
+          "discreto",
+          "ejecutivo"
+        ]
+      }
+    },
+    {
+      "id": "hyundai-hb20",
+      "marca": "Hyundai",
+      "modelo": "HB20",
+      "version": "Comfort Plus 1.0 MT",
+      "segmento": "hatch chico",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2025,
+      "precio_ref_usd": 17300,
+      "motor": "1.0 aspirado",
+      "potencia_cv": 80,
+      "caja": "manual",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 300,
+      "consumo": {
+        "l_100": 6.0,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 700
+      },
+      "garantia": "5 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 6,
+        "practicidad": 6,
+        "equipamiento": 5,
+        "mantenimiento": 8,
+        "reventa": 3
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "Buena relación precio-producto",
+        "Garantía de 5 años"
+      ],
+      "contras": [
+        "Motor aspirado justo en ruta",
+        "Red Hyundai más chica que las líderes"
+      ],
+      "usos": [
+        "ciudad"
+      ],
+      "infoauto": {
+        "marca": "HYUNDAI",
+        "grupo": "HB20",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 4,
+        "tamano": 2,
+        "caracter": [
+          "urbano",
+          "tranquilo"
+        ]
+      }
+    },
+    {
+      "id": "hyundai-hb20-sedan",
+      "marca": "Hyundai",
+      "modelo": "HB20 Sedán",
+      "version": "Comfort Plus 1.0 MT",
+      "segmento": "sedán chico",
+      "tecnologia": "nafta",
+      "origen": "Brasil",
+      "anio_desde": 2025,
+      "precio_ref_usd": 18200,
+      "motor": "1.0 aspirado",
+      "potencia_cv": 80,
+      "caja": "manual",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 475,
+      "consumo": {
+        "l_100": 6.2,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 700
+      },
+      "garantia": "5 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 6,
+        "practicidad": 7,
+        "equipamiento": 5,
+        "mantenimiento": 8,
+        "reventa": 3
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "Sedán con baúl grande y garantía de 5 años",
+        "Buena relación precio-producto"
+      ],
+      "contras": [
+        "Motor aspirado justo con el auto cargado",
+        "Red Hyundai más chica que las líderes"
+      ],
+      "usos": [
+        "ciudad",
+        "familia",
+        "trabajo"
+      ],
+      "infoauto": {
+        "marca": "HYUNDAI",
+        "grupo": "HB20",
+        "contiene": [
+          "SEDAN"
+        ],
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 4,
+        "tamano": 3,
+        "caracter": [
+          "tranquilo",
+          "discreto"
+        ]
+      }
+    },
+    {
+      "id": "renault-logan",
+      "marca": "Renault",
+      "modelo": "Logan",
+      "version": "Intens 1.6 MT",
+      "segmento": "sedán chico",
+      "tecnologia": "nafta",
+      "origen": "Argentina",
+      "anio_desde": 2014,
+      "precio_ref_usd": 18000,
+      "motor": "1.6 aspirado",
+      "potencia_cv": 115,
+      "caja": "manual",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 510,
+      "consumo": {
+        "l_100": 7.2,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 700
+      },
+      "garantia": "3 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 8,
+        "practicidad": 8,
+        "equipamiento": 4,
+        "mantenimiento": 9,
+        "reventa": 3
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "Baúl enorme y mecánica simple, barata de mantener",
+        "Clásico de taxis y aplicaciones: repuestos en todos lados"
+      ],
+      "contras": [
+        "Diseño con años y en última etapa antes de discontinuarse",
+        "Equipamiento y seguridad básicos"
+      ],
+      "usos": [
+        "ciudad",
+        "ruta",
+        "familia",
+        "trabajo"
+      ],
+      "infoauto": {
+        "marca": "RENAULT",
+        "grupo": "LOGAN",
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 3,
+        "tamano": 3,
+        "caracter": [
+          "tranquilo",
+          "discreto",
+          "trabajo"
+        ]
+      }
+    },
+    {
+      "id": "ford-territory-hev",
+      "marca": "Ford",
+      "modelo": "Territory",
+      "version": "Hybrid Titanium",
+      "segmento": "SUV mediana",
+      "tecnologia": "hev",
+      "origen": "China",
+      "anio_desde": 2026,
+      "precio_ref_usd": 32600,
+      "motor": "1.5 turbo + eléctrico",
+      "potencia_cv": 245,
+      "caja": "automática",
+      "traccion": "delantera",
+      "plazas": 5,
+      "baul_l": 448,
+      "consumo": {
+        "l_100": 5.5,
+        "kwh_100": 0,
+        "autonomia_electrica_km": 0,
+        "autonomia_total_km": 900
+      },
+      "garantia": "3 años o 100.000 km",
+      "puntajes": {
+        "respaldo": 9,
+        "practicidad": 8,
+        "equipamiento": 9,
+        "mantenimiento": 6,
+        "reventa": 3
+      },
+      "seguridad_ncap": null,
+      "pros": [
+        "El SUV más vendido del mercado, ahora híbrido",
+        "Mucho espacio interior y equipamiento"
+      ],
+      "contras": [
+        "Precio alto frente a los SUV chicos",
+        "Mecánica híbrida importada: service en concesionaria"
+      ],
+      "usos": [
+        "familia",
+        "ruta",
+        "ciudad"
+      ],
+      "infoauto": {
+        "marca": "FORD",
+        "grupo": "TERRITORY",
+        "contiene": [
+          "HYBRID"
+        ],
+        "codia": null
+      },
+      "estilo": {
+        "presencia": 7,
+        "tamano": 4,
+        "caracter": [
+          "familiar",
+          "tecnologico"
+        ]
+      }
     }
   ]
 }
