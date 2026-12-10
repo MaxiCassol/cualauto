@@ -5573,7 +5573,12 @@
         "contiene": [
           "SEDAN"
         ],
-        "codia": null
+        "codia": null,
+        "foto_contiene": [
+          "SEDAN",
+          "HB20S",
+          "4P"
+        ]
       },
       "estilo": {
         "presencia": 4,

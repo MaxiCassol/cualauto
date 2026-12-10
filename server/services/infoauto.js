@@ -96,7 +96,14 @@ export class InfoAuto {
     // Preferimos versiones 0 km (list_price) parecidas a la de referencia; si no, la serie de usados más reciente.
     const pasa = (m) => exigir.every(w => norm(m.description).includes(w));
     const filtrados = modelos.filter(pasa);
-    if (!filtrados.length) { this.motivo = `${marca.name} ${grupo.name}: ninguna versión contiene ${exigir.join(" + ")}`; return null; }
+    if (!filtrados.length) {
+      // No está la versión pedida: no inventamos precio, pero sí usamos la foto oficial de una versión del mismo modelo.
+      this.motivo = `${marca.name} ${grupo.name}: ninguna versión contiene ${exigir.join(" + ")} (sólo foto)`;
+      // infoauto.foto_contiene limita qué versiones sirven de foto (p. ej. que sea sedán y no hatch).
+      const fc = (vehiculo.infoauto?.foto_contiene || []).map(norm);
+      const conFoto = modelos.find(m => m.photo_url && (!fc.length || fc.some(w => norm(m.description).includes(w))));
+      return conFoto ? { soloFoto: true, photo_url: conFoto.photo_url, description: conFoto.description } : null;
+    }
     const cero = filtrados.filter(m => m.list_price);
     const candidatos = cero.length ? cero : filtrados.filter(m => m.prices).sort((a, b) => (b.prices_to || 0) - (a.prices_to || 0));
     if (!candidatos.length) { this.motivo = `${marca.name} ${grupo.name}: ninguna versión con precio`; return null; }
@@ -112,6 +119,7 @@ export class InfoAuto {
   async preciosDe(vehiculo) {
     this.motivo = null;
     const modelo = await this.buscarModelo(vehiculo);
+    if (modelo?.soloFoto) return { codia: null, descripcion: modelo.description, lista_ars: null, usados: {}, foto: modelo.photo_url, solo_foto: true, actualizado: new Date().toISOString() };
     if (!modelo?.codia) return null;
     const codia = modelo.codia;
     // Precios de InfoAuto: en miles de pesos.
@@ -141,7 +149,8 @@ export class InfoAuto {
     for (const v of vehiculos) {
       try {
         const p = await this.preciosDe(v);
-        if (p) { cache[v.id] = p; ok++; log.info(`[infoauto] ${v.id} → ${p.descripcion} (${p.codia}): lista ${p.lista_ars ? "$ " + (p.lista_ars / 1e6).toFixed(2) + " M" : "—"}, usados ${Object.keys(p.usados).join("/") || "—"}`); }
+        if (p?.solo_foto) { cache[v.id] = p; log.warn(`[infoauto] ${v.id}: ${this.motivo}`); }
+        else if (p) { cache[v.id] = p; ok++; log.info(`[infoauto] ${v.id} → ${p.descripcion} (${p.codia}): lista ${p.lista_ars ? "$ " + (p.lista_ars / 1e6).toFixed(2) + " M" : "—"}, usados ${Object.keys(p.usados).join("/") || "—"}`); }
         else log.warn(`[infoauto] ${v.id}: ${this.motivo || "sin precio"}`);
       } catch (e) {
         log.warn(`[infoauto] ${v.id}: ${e.message}`);

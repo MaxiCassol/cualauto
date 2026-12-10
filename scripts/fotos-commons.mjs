@@ -65,6 +65,11 @@ const ALIAS = {
   'ram-rampage': ['Ram Rampage'],
   'fiat-titano': ['Fiat Titano', 'Peugeot Landtrek'],
   'mitsubishi-l200': ['Mitsubishi Triton 2024', 'Mitsubishi L200 2024'],
+  'hyundai-hb20-sedan': ['Hyundai HB20S 2023', 'Hyundai HB20S'],
+  'hyundai-hb20': ['Hyundai HB20 2023', 'Hyundai HB20'],
+  'chevrolet-onix-plus': ['Chevrolet Onix Plus 2023', 'Chevrolet Onix Plus'],
+  'renault-logan': ['Renault Logan 2020 Argentina', 'Renault Logan II'],
+  'ford-territory-hev': ['Ford Territory 2024', 'Ford Territory'],
 };
 
 const LIBRES = /^(cc0|public domain|pd\b|pd-|cc[- ]by(-sa)?[- ]?\d|cc by(-sa)? \d|cc-by(-sa)?$|cc by(-sa)?$|attribution|fal\b|free art)/i;

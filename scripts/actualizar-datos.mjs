@@ -17,7 +17,7 @@ let cache = {};
 const ia = new InfoAuto();
 if (ia.configurado) {
   cache = await ia.refrescar(vehiculos);
-  const sin = vehiculos.filter(v => !cache[v.id]).map(v => v.id);
+  const sin = vehiculos.filter(v => !cache[v.id]?.lista_ars && !Object.keys(cache[v.id]?.usados || {}).length).map(v => v.id);
   if (sin.length) console.log("Sin precio en InfoAuto:", sin.join(", "));
 } else {
   cache = ia.leerCache();

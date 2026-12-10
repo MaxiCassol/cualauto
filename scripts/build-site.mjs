@@ -41,6 +41,13 @@ if (hist?.dias) {
   for (const v of cargarVehiculos()) historial.precios[v.id] = fechas.map(f => hist.dias[f].precios?.[v.id] ?? null);
 }
 
+// Versiones del mismo modelo (misma marca, modelo y segmento, otra tecnología) comparten foto si una no la tiene.
+for (const v of cargarVehiculos()) {
+  if (fotos[v.id]) continue;
+  const hermano = cargarVehiculos().find(x => x.id !== v.id && fotos[x.id] && x.marca === v.marca && x.modelo === v.modelo && x.segmento === v.segmento);
+  if (hermano) fotos[v.id] = fotos[hermano.id];
+}
+
 const data = {
   vehiculos: cargarVehiculos(), params, precios, fotos, fotoBase: "", historial,
   fuente: Object.keys(precios).length ? "infoauto" : "referencia", construido: new Date().toISOString()
