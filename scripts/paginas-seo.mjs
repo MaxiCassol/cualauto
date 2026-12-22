@@ -55,6 +55,7 @@ export function generarPaginasSeo({ data, params, precios, fotos }) {
 <meta property="og:type" content="website"><meta property="og:site_name" content="cuálauto"><meta property="og:locale" content="es_AR">
 <meta property="og:title" content="${escH(titulo)}"><meta property="og:description" content="${escH(desc)}"><meta property="og:url" content="${SITIO}${ruta}">
 <meta property="og:image" content="${escH(img || SITIO + "/img/og.png")}"><meta name="twitter:card" content="summary_large_image">
+${params.analitica?.google_tag ? `<script>try{if(JSON.parse(localStorage.getItem("cualauto:consent"))==="todas"){var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/${params.analitica.google_tag.startsWith("GTM-") ? "gtm.js" : "gtag/js"}?id=${params.analitica.google_tag}";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());}}catch(e){}</script>` : ""}
 ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n")}
 <style>
 :root{--t:#141a2b;--s:#5b6478;--a:#0f9f8f;--l:#e6e9f0;--f:#f7f8fb}

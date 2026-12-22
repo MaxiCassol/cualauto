@@ -25,6 +25,7 @@ export function vistaPrivacidad() {
       <ul>
         <li><b>Alojamiento</b>: el sitio se sirve desde GitHub Pages y Hostinger, que registran datos técnicos de cada visita (dirección IP, navegador, fecha) por seguridad y operación.</li>
         <li><b>Cotización del dólar</b>: tu navegador consulta DolarAPI (dolarapi.com) para mostrar el valor del día.</li>
+        <li><b>Google Analytics</b>: sólo si elegís "Aceptar" en el aviso de cookies. Usa cookies para contar visitas y saber qué secciones se usan; no lo usamos para identificarte. Con "Sólo necesarias" no se carga.</li>
         <li><b>Medición de visitas</b>: si está activa, usamos GoatCounter, que cuenta qué páginas se ven sin cookies, sin identificarte y sin seguirte entre sitios. Sirve para saber qué fichas interesan y si el sitio funciona.</li>
         <li><b>Fotos</b>: provienen de Wikimedia Commons y de InfoAuto; tu navegador las descarga de esos servidores.</li>
         <li><b>Publicidad (si está activa)</b>: usamos Google AdSense. Google y sus socios pueden usar cookies para mostrar anuncios según tus visitas a este y otros sitios. Podés desactivar la publicidad personalizada en <a href="https://adssettings.google.com" rel="noopener" target="_blank">la configuración de anuncios de Google</a> y ver cómo usa Google los datos en <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">policies.google.com/technologies/partner-sites</a>. Si elegís "Sólo necesarias", pedimos anuncios no personalizados.</li>
@@ -53,13 +54,14 @@ export function fijarConsentimiento(valor) {
   guardar("consent", valor);
   document.getElementById("avisoCookies")?.remove();
   cargarPublicidad();
+  cargarAnalytics();
 }
 export function iniciarConsentimiento() {
   const v = leer("consent");
-  if (v) { cargarPublicidad(); return; }
+  if (v) { cargarPublicidad(); cargarAnalytics(); return; }
   const div = document.createElement("div");
   div.id = "avisoCookies"; div.className = "aviso-cookies"; div.setAttribute("role", "dialog"); div.setAttribute("aria-label", "Cookies");
-  div.innerHTML = `<p>Guardamos tu perfil sólo en tu navegador. Si mostramos publicidad, Google puede usar cookies para elegir los anuncios. <a href="#/privacidad">Más info</a></p>
+  div.innerHTML = `<p>Guardamos tu perfil sólo en tu navegador. Con tu permiso usamos Google Analytics para saber qué páginas sirven, y si mostramos publicidad Google puede usar cookies para elegir los anuncios. <a href="#/privacidad">Más info</a></p>
     <div class="aviso-cookies-btn"><button class="boton chico secundario" type="button" data-c="necesarias">Sólo necesarias</button><button class="boton chico" type="button" data-c="todas">Aceptar</button></div>`;
   div.addEventListener("click", (e) => { const b = e.target.closest("[data-c]"); if (b) fijarConsentimiento(b.dataset.c); });
   document.body.appendChild(div);
@@ -79,3 +81,26 @@ function cargarPublicidad() {
   document.head.appendChild(s);
   publicidadCargada = true;
 }
+
+// Google Analytics (etiqueta de Google). Sólo con "Aceptar": con "Sólo necesarias" no se carga nada.
+// La app cambia de sección por "#", así que cada cambio se manda como una vista de página aparte.
+let analyticsCargado = false;
+export function cargarAnalytics() {
+  const id = estado.params?.analitica?.google_tag;
+  if (!id || leer("consent") !== "todas" || analyticsCargado) return;
+  analyticsCargado = true;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag("js", new Date());
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = (id.startsWith("GTM-") ? "https://www.googletagmanager.com/gtm.js?id=" : "https://www.googletagmanager.com/gtag/js?id=") + encodeURIComponent(id);
+  document.head.appendChild(s);
+  vistaAnalytics();
+}
+export function vistaAnalytics() {
+  if (!analyticsCargado || !window.gtag) return;
+  const ruta = "/" + (location.hash.replace(/^#\/?/, "").split("?")[0] || "");
+  window.gtag("event", "page_view", { page_location: location.origin + ruta, page_path: ruta, page_title: document.title });
+}
+export function eventoAnalytics(nombre) { if (analyticsCargado && window.gtag) window.gtag("event", nombre); }

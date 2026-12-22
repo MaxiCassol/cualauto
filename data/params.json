@@ -465,6 +465,8 @@
   "patrocinios": [],
   "analitica": {
     "goatcounter": null,
-    "_nota": "Código de GoatCounter (el subdominio de <codigo>.goatcounter.com). Vacío = sin medición. No usa cookies."
+    "_nota": "Código de GoatCounter (el subdominio de <codigo>.goatcounter.com). Vacío = sin medición. No usa cookies.",
+    "google_tag": "GTM-M83CDB8K",
+    "_nota_google": "Etiqueta de Google (Analytics). Se carga sólo si la persona elige 'Aceptar' en el aviso de cookies."
   }
 }

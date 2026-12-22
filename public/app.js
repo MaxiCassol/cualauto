@@ -8,7 +8,7 @@ import { vistaFicha } from "./js/ficha.js";
 import { vistaComparar } from "./js/comparar.js";
 import { vistaMetodo } from "./js/metodo.js";
 import { vistaRanking } from "./js/ranking.js";
-import { vistaPrivacidad, iniciarConsentimiento } from "./js/privacidad.js";
+import { vistaPrivacidad, iniciarConsentimiento, vistaAnalytics, eventoAnalytics } from "./js/privacidad.js";
 import { vistaAnunciar } from "./js/anunciar.js";
 
 async function cargar() {
@@ -38,6 +38,7 @@ async function cargar() {
     e.currentTarget.setAttribute("aria-expanded", String(abierto));
   });
   document.addEventListener("click", (e) => { const a = e.target.closest("[data-patro]"); if (a) medirEvento("patrocinado-" + a.dataset.patro); });
+  window.__vistaAnalytics = vistaAnalytics; window.__eventoAnalytics = (n) => eventoAnalytics(n.replace(/[^a-z0-9_]/gi, "_"));
   window.addEventListener("hashchange", enrutar);
   enrutar();
   iniciarConsentimiento();

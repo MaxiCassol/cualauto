@@ -254,12 +254,14 @@ function goat() {
   });
 }
 export function medirPagina() {
+  window.__vistaAnalytics?.();
   const p = goat(); if (!p) return;
   // Las rutas con datos del perfil (?km=…) se cuentan sin la parte de la consulta.
   const ruta = "/" + (location.hash.replace(/^#\/?/, "").split("?")[0] || "");
   p.then(gc => { try { gc?.count?.({ path: ruta, title: document.title }); } catch { /* sin medición */ } });
 }
 export function medirEvento(nombreEvento) {
+  window.__eventoAnalytics?.(nombreEvento);
   const p = goat(); if (!p) return;
   p.then(gc => { try { gc?.count?.({ path: "evento/" + nombreEvento, title: nombreEvento, event: true }); } catch { /* sin medición */ } });
 }
