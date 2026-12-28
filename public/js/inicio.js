@@ -30,56 +30,53 @@ export function vistaInicio() {
 
   const marcas = new Set(estado.vehiculos.map(v => v.marca)).size;
   const V = (id) => estado.vehiculos.find(v => v.id === id);
-  const slides = [
-    { foto: "leapmotor-b10-reev", etq: "Asesor gratuito e independiente",
-      titulo: "¿Qué auto te conviene comprar?",
-      texto: "Contanos cómo lo vas a usar y en tres minutos te decimos qué tecnología te sirve, cuánto cuesta tenerlo y qué modelos ir a ver.",
-      cta: `<a class="boton" href="#/asesor">Entrar al asesor</a>` },
-    { foto: "byd-atto-2-dmi", etq: "Primero la tecnología",
-      titulo: "Naftero, híbrido, enchufable o eléctrico",
-      texto: "No hay una mejor: hay una que encaja con cómo vivís. Te explicamos cada una sin tecnicismos.",
-      cta: `<button class="boton" type="button" data-ir="tecnologias">Conocer las cuatro</button>` },
-    { foto: "byd-yuan-pro", etq: "El costo real",
-      titulo: `Un eléctrico puede gastar ${ahorro("bev")} % menos por año`,
-      texto: `En energía y patente, frente a un naftero, haciendo ${costos.nafta.km_anio.toLocaleString("es-AR")} km al año en CABA. El asesor hace la cuenta con tus números.`,
-      cta: `<a class="boton" href="#/asesor">Calcular para mi uso</a>` },
-    { foto: "toyota-corolla-cross-hev", etq: "Sin vendedores",
-      titulo: `${estado.vehiculos.length} modelos de ${marcas} marcas, lado a lado`,
-      texto: "No vendemos autos ni cobramos comisiones. Mirá fichas, precios en dólares y pesos, y compará hasta tres.",
-      cta: `<a class="boton" href="#/catalogo">Ver el catálogo</a>` }
-  ];
+  // Hero: una tecnología por vez, con un modelo real y su costo calculado con el mismo motor del asesor.
+  const HERO = [
+    { t: "nafta", id: "vw-tera", nom: "Naftero" },
+    { t: "hev", id: "toyota-yaris-cross-hev", nom: "Híbrido" },
+    { t: "phev", id: "byd-atto-2-dmi", nom: "Enchufable" },
+    { t: "bev", id: "byd-dolphin-mini", nom: "Eléctrico" }
+  ].filter(h => V(h.id));
+  const refHero = calcularCosto(V(HERO[0].id), perfil, P, estado.precios).totales.costo_uso;
+  HERO.forEach(h => { const v = V(h.id), c = calcularCosto(v, perfil, P, estado.precios);
+    h.v = v; h.gasto = c.totales.costo_uso; h.ahorro = Math.round((1 - h.gasto / refHero) * 100); h.precio = formatoUsd(usd(precioArs(v, P, estado.precios).ars)); });
+  const USOS = [["capital", "Viajo a Capital"], ["familia", "Familia"], ["primer-auto", "Primer auto"], ["apps", "Uber y apps"], ["ruta", "Ruta y vacaciones"], ["electrico", "Eléctrico urbano"]];
   // En el hero va la foto ambientada (Commons) si existe; la oficial recortada sobre blanco queda para fichas y tarjetas.
-  const fotoSlide = (id) => { const f = estado.fotos[id]; const src = f?.respaldo ? estado.fotoBase + f.respaldo.archivo : f?.externa ? f.archivo : f ? estado.fotoBase + f.archivo : null;
-    return src ? `<img src="${esc(src)}" alt="" loading="${id === slides[0].foto ? "eager" : "lazy"}" decoding="async" referrerpolicy="no-referrer">` : `<div class="slide-dibujo">${imagenAuto(V(id))}</div>`; };
-
+  const fotoHero = (id, i) => { const f = estado.fotos[id]; const src = f?.respaldo ? estado.fotoBase + f.respaldo.archivo : f?.externa ? f.archivo : f ? estado.fotoBase + f.archivo : null;
+    return src ? `<img src="${esc(src)}" alt="${esc(nombre(V(id)))}" loading="${i ? "lazy" : "eager"}" ${i ? "" : 'fetchpriority="high"'} decoding="async" referrerpolicy="no-referrer">` : `<div class="slide-dibujo">${imagenAuto(V(id))}</div>`; };
 
   app.innerHTML = `
-    <section class="banner hero-apple" aria-roledescription="carrusel" aria-label="Destacados">
-      <div class="banner-pista" id="bannerPista">
-        ${slides.map((sl, i) => `<article class="slide" role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${slides.length}" ${i ? 'aria-hidden="true"' : ""}>
-          <div class="slide-texto">
-            <p class="slide-etq">${sl.etq}</p>
-            <${i ? "h2" : "h1"} class="slide-tit">${esc(sl.titulo)}</${i ? "h2" : "h1"}>
-            <p>${sl.texto}</p>
-            <div class="slide-cta">${sl.cta}<a class="enlace-flecha" href="#/ranking">Ver rankings por uso →</a></div>
+    <section class="hx bleed" id="hero" aria-label="Presentación">
+      <div class="hx-fondo" aria-hidden="true"><i class="hx-au a1"></i><i class="hx-au a2"></i><i class="hx-au a3"></i><div class="hx-piso"></div></div>
+      <div class="hx-in">
+        <div class="hx-texto">
+          <p class="hx-etq"><span class="hx-led"></span>Asesor gratuito e independiente<span class="hx-etq-mas"> · ${estado.vehiculos.length} modelos 0 km</span></p>
+          <h1 class="hx-tit">¿Qué auto te <span class="hx-grad">conviene</span> comprar?</h1>
+          <p class="hx-tecs" role="tablist" aria-label="Las cuatro tecnologías">${HERO.map((h, i) => `<button type="button" role="tab" class="hx-tec t-${h.t}" data-hx="${i}" aria-selected="${i ? "false" : "true"}">${h.nom}</button>`).join('<span class="hx-sep" aria-hidden="true"></span>')}</p>
+          <p class="hx-sub">Contanos cómo lo vas a usar y en tres minutos te decimos qué tecnología te sirve, cuánto te cuesta tenerlo en cinco años y qué modelos ir a ver.</p>
+          <div class="hx-cta"><a class="boton grande hx-boton" href="#/asesor">Entrar al asesor <span aria-hidden="true">→</span></a><a class="hx-sec" href="#/ranking">Ver rankings por uso</a></div>
+          <div class="hx-usos"><span class="hx-usos-t">O arrancá por tu caso</span>${USOS.map(([id, txt]) => `<a class="hx-uso" href="/ranking/${id}/">${txt}</a>`).join("")}</div>
+        </div>
+        <div class="hx-escena">
+          <div class="hx-marco t-${HERO[0].t}" id="hxMarco">
+            ${HERO.map((h, i) => `<figure class="hx-foto${i ? "" : " activa"}" data-i="${i}" ${i ? 'aria-hidden="true"' : ""}>${fotoHero(h.id, i)}</figure>`).join("")}
+            <div class="hx-velo" aria-hidden="true"></div>
+            <div class="hx-dato hx-d1"><span>Gasto en 5 años</span><b id="hxGasto"></b><small>combustible o luz + patente</small></div>
+            <div class="hx-dato hx-d2"><b id="hxAhorro"></b><small id="hxAhorroTxt"></small></div>
+            <a class="hx-dato hx-d3" id="hxModelo" href="#/modelo/${HERO[0].id}"><span class="hx-chip" id="hxChip"></span><b id="hxNombre"></b><small id="hxPrecio"></small></a>
+            <p class="hx-cred" id="hxCred"></p>
+            <div class="hx-prog" aria-hidden="true"><i id="hxProg"></i></div>
           </div>
-          <div class="slide-foto" data-parallax>${fotoSlide(sl.foto)}<p class="slide-credito">${esc(nombre(V(sl.foto)))}${(() => { const f = estado.fotos[sl.foto], c = f?.respaldo || (f && !f.externa ? f : null); return c ? ` · foto ${esc(c.autor || "")} (${esc(c.licencia || "")})` : ""; })()}</p></div>
-        </article>`).join("")}
+          <p class="hx-nota">Ejemplo: ${perfil.km_dia} km por día, carga en casa y patente en CABA. <button type="button" class="hx-link" data-ir="simulador">Probá con tus números ↓</button></p>
+        </div>
       </div>
-      <div class="banner-ctrl">
-        <button class="banner-btn" type="button" data-paso="-1" aria-label="Anterior">‹</button>
-        <div class="banner-puntos">${slides.map((sl, i) => `<button type="button" data-slide="${i}" aria-label="Ir a la diapositiva ${i + 1}" ${i ? "" : 'aria-current="true"'}></button>`).join("")}</div>
-        <button class="banner-btn" type="button" data-paso="1" aria-label="Siguiente">›</button>
-        <button class="banner-btn pausa" type="button" id="bannerPausa" aria-label="Pausar carrusel"></button>
-      </div>
+      <ul class="hx-stats">
+        <li><b class="num-grande" data-contar="${estado.vehiculos.length}">0</b><span>modelos comparados</span></li>
+        <li><b class="num-grande" data-contar="${marcas}">0</b><span>marcas, de Toyota a BYD</span></li>
+        <li><b class="num-grande" data-contar="4">0</b><span>tecnologías explicadas</span></li>
+        <li><b class="num-grande" data-contar="0">0</b><span>vendedores y comisiones</span></li>
+      </ul>
     </section>
-
-    <ul class="confianza stats reveal">
-      <li><b class="num-grande" data-contar="${estado.vehiculos.length}">0</b><span>modelos comparados</span></li>
-      <li><b class="num-grande" data-contar="${marcas}">0</b><span>marcas, de Toyota a BYD</span></li>
-      <li><b class="num-grande" data-contar="4">0</b><span>tecnologías explicadas</span></li>
-      <li><b class="num-grande" data-contar="0">0</b><span>vendedores y comisiones</span></li>
-    </ul>
 
     <section class="bloque reveal sim-sec" id="simulador">
       <div class="cab-sec centrada"><p class="slide-etq">Probalo en 10 segundos</p><h2>¿Cuánto te costaría cada tecnología?</h2><p class="sub-sec">Mové los controles: el gasto de cinco años y la recomendación se recalculan en el momento, con el mismo motor que usa el asesor.</p></div>
@@ -125,12 +122,9 @@ export function vistaInicio() {
   enlazarSimulador(perfil, ej);
   enlazarTecnologias(tec);
   enlazarDestacados();
-  app.querySelector('[data-ir="tecnologias"]').addEventListener("click", () => document.getElementById("tecnologias").scrollIntoView({ behavior: "smooth" }));
+  app.querySelector('[data-ir="simulador"]').addEventListener("click", () => document.getElementById("simulador").scrollIntoView({ behavior: "smooth" }));
   // Parallax suave de la foto del hero y leve inclinación de las tarjetas destacadas al pasar el mouse.
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const fotos = [...app.querySelectorAll("[data-parallax] img")];
-    const alScroll = () => { const y = window.scrollY; if (y < 900) fotos.forEach(f => { f.style.transform = `translateY(${y * 0.12}px) scale(${1.04 + y * 0.00008})`; }); };
-    window.addEventListener("scroll", alScroll, { passive: true });
     app.querySelectorAll(".destacados").forEach(cont => cont.addEventListener("pointermove", (e) => {
       const card = e.target.closest(".dest"); if (!card) return;
       const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
@@ -140,7 +134,7 @@ export function vistaInicio() {
   }
   const dest = document.getElementById("destacados");
   app.querySelectorAll("[data-dest]").forEach(b => b.addEventListener("click", () => dest.scrollBy({ left: Number(b.dataset.dest) * (dest.clientWidth * 0.8), behavior: "smooth" })));
-  iniciarBanner();
+  iniciarHero(HERO);
 }
 
 /* ---------- Simulador rápido: mismo motor que el asesor, cuatro tecnologías, en vivo ---------- */
@@ -233,69 +227,64 @@ function enlazarDestacados() {
   pintar("todos");
 }
 
-/* ---------- Carrusel de la portada ---------- */
+/* ---------- Hero: rota las cuatro tecnologías con su modelo y su costo ---------- */
 let banner = null;
-const ICONO_PAUSA = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg>';
-const ICONO_PLAY = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>';
 export function detenerBanner() {
   if (!banner) return;
   clearInterval(banner.timer);
   document.removeEventListener("visibilitychange", banner.alCambiarVisibilidad);
+  window.removeEventListener("pointermove", banner.alMover);
   banner = null;
 }
-function iniciarBanner() {
-  const pista = document.getElementById("bannerPista");
-  const slides = [...pista.children];
-  const puntos = [...document.querySelectorAll(".banner-puntos button")];
-  const btnPausa = document.getElementById("bannerPausa");
+function iniciarHero(HERO) {
+  detenerBanner();
+  const marco = document.getElementById("hxMarco"), hero = document.getElementById("hero");
+  if (!marco) return;
+  const fotos = [...marco.querySelectorAll(".hx-foto")], tabs = [...hero.querySelectorAll("[data-hx]")];
+  const prog = document.getElementById("hxProg");
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  banner = { actual: 0, timer: null, pausado: quieto, retenido: false };
-
-  const marcar = (i) => {
+  const MS = 5200;
+  banner = { actual: 0, timer: null, retenido: false };
+  const $ = (id) => document.getElementById(id);
+  const mostrar = (i) => {
+    const h = HERO[i];
     banner.actual = i;
-    slides.forEach((s, j) => s.toggleAttribute("aria-hidden", j !== i));
-    puntos.forEach((p, j) => p.toggleAttribute("aria-current", j === i));
-  };
-  const ir = (i) => {
-    const n = (i + slides.length) % slides.length;
-    pista.scrollTo({ left: n * pista.clientWidth, behavior: quieto ? "auto" : "smooth" });
-    marcar(n);
+    marco.className = `hx-marco t-${h.t}`;
+    fotos.forEach((f, j) => { f.classList.toggle("activa", j === i); f.toggleAttribute("aria-hidden", j !== i); });
+    tabs.forEach((b, j) => b.setAttribute("aria-selected", String(j === i)));
+    $("hxGasto").textContent = formatoArs(h.gasto);
+    $("hxAhorro").textContent = h.t === "nafta" ? "El más barato" : `${h.ahorro > 0 ? "−" : "+"}${Math.abs(h.ahorro)} %`;
+    $("hxAhorroTxt").textContent = h.t === "nafta" ? "de comprar, el más caro de usar" : "de gasto contra el naftero";
+    $("hxChip").innerHTML = chip(h.t);
+    $("hxNombre").textContent = nombre(h.v);
+    $("hxPrecio").textContent = `desde ${h.precio} · ver ficha →`;
+    $("hxModelo").href = `#/modelo/${h.id}`;
+    $("hxCred").textContent = creditoDe(h.id);
+    marco.querySelectorAll(".hx-dato").forEach(d => { d.classList.remove("pop"); void d.offsetWidth; d.classList.add("pop"); });
+    if (prog) { prog.style.animation = "none"; void prog.offsetWidth; prog.style.animation = quieto || banner.retenido ? "none" : `hxProg ${MS}ms linear forwards`; }
   };
   const programar = () => {
     clearInterval(banner.timer);
-    if (!banner.pausado && !banner.retenido && !document.hidden) banner.timer = setInterval(() => ir(banner.actual + 1), 6500);
+    if (!quieto && !banner.retenido && !document.hidden) banner.timer = setInterval(() => mostrar((banner.actual + 1) % HERO.length), MS);
   };
-  const pintarPausa = () => {
-    btnPausa.innerHTML = banner.pausado ? ICONO_PLAY : ICONO_PAUSA;
-    btnPausa.setAttribute("aria-label", banner.pausado ? "Reanudar carrusel" : "Pausar carrusel");
-  };
-
-  // Deslizar con el dedo o el trackpad también cambia de diapositiva.
-  let t;
-  pista.addEventListener("scroll", () => {
-    clearTimeout(t);
-    t = setTimeout(() => { const i = Math.round(pista.scrollLeft / pista.clientWidth); if (i !== banner?.actual) marcar(i); }, 80);
-  }, { passive: true });
-  document.querySelector(".banner-ctrl").addEventListener("click", (e) => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    if (b === btnPausa) { banner.pausado = !banner.pausado; pintarPausa(); }
-    else if (b.dataset.slide) ir(Number(b.dataset.slide));
-    else if (b.dataset.paso) ir(banner.actual + Number(b.dataset.paso));
-    programar();
-  });
-  const seccion = pista.parentElement;
-  const retener = (v) => () => { if (banner) { banner.retenido = v; programar(); } };
-  seccion.addEventListener("mouseenter", retener(true));
-  seccion.addEventListener("mouseleave", retener(false));
-  seccion.addEventListener("focusin", retener(true));
-  seccion.addEventListener("focusout", (e) => { if (!seccion.contains(e.relatedTarget)) retener(false)(); });
-  seccion.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") ir(banner.actual + 1);
-    if (e.key === "ArrowLeft") ir(banner.actual - 1);
-  });
+  tabs.forEach(b => b.addEventListener("click", () => { mostrar(Number(b.dataset.hx)); programar(); }));
+  const retener = (v) => () => { if (!banner) return; banner.retenido = v; programar(); if (prog) prog.style.animation = v ? "none" : `hxProg ${MS}ms linear forwards`; };
+  marco.addEventListener("mouseenter", retener(true));
+  marco.addEventListener("mouseleave", retener(false));
+  // Leve inclinación 3D de la foto siguiendo el mouse.
+  if (!quieto) {
+    banner.alMover = (e) => {
+      const r = marco.getBoundingClientRect();
+      if (r.bottom < 0) return;
+      const x = (e.clientX / innerWidth - 0.5), y = (e.clientY / innerHeight - 0.5);
+      marco.style.setProperty("--rx", `${(-y * 4).toFixed(2)}deg`);
+      marco.style.setProperty("--ry", `${(x * 6).toFixed(2)}deg`);
+    };
+    window.addEventListener("pointermove", banner.alMover, { passive: true });
+  }
   banner.alCambiarVisibilidad = programar;
   document.addEventListener("visibilitychange", programar);
-  pintarPausa();
+  mostrar(0);
   programar();
 }
+function creditoDe(id) { const f = estado.fotos[id], c = f?.respaldo || (f && !f.externa ? f : null); return c ? `Foto: ${c.autor || ""} (${c.licencia || ""})` : ""; }
