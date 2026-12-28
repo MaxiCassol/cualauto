@@ -1,0 +1,27 @@
+name: Fotos del hero
+# Baja las fotos grandes de la portada cuando cambia data/fotos-hero.json (o a mano desde Actions).
+on:
+  push:
+    branches: [main]
+    paths: ["data/fotos-hero.json", "scripts/fotos-hero.mjs"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  hero:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Descargar fotos del hero desde Wikimedia Commons
+        run: node scripts/fotos-hero.mjs
+      - name: Commitear
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fotos-hero-creditos.json public/img/hero
+          git diff --cached --quiet || (git commit -m "Fotos del hero desde Wikimedia Commons" && git pull --rebase && git push)

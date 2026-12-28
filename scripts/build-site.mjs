@@ -48,8 +48,14 @@ for (const v of cargarVehiculos()) {
   if (hermano) fotos[v.id] = fotos[hermano.id];
 }
 
+// Fotos grandes del hero de la portada (sólo las ya descargadas por scripts/fotos-hero.mjs).
+const heroCred = leerJson("data/fotos-hero-creditos.json") || {};
+const hero = (leerJson("data/fotos-hero.json")?.fotos || [])
+  .filter(f => heroCred[f.id]?.titulo === f.titulo && existsSync(path.join("public", heroCred[f.id].archivo)))
+  .map(f => ({ tec: f.tec, id: f.id, archivo: heroCred[f.id].archivo, autor: heroCred[f.id].autor, licencia: heroCred[f.id].licencia }));
+
 const data = {
-  vehiculos: cargarVehiculos(), params, precios, fotos, fotoBase: "", historial,
+  vehiculos: cargarVehiculos(), params, precios, fotos, fotoBase: "", historial, hero,
   fuente: Object.keys(precios).length ? "infoauto" : "referencia", construido: new Date().toISOString()
 };
 

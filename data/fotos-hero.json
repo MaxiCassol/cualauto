@@ -1,0 +1,9 @@
+{
+  "_doc": "Fotos grandes del hero de la portada, una por tecnología. Se eligen a mano en Wikimedia Commons (licencia libre, alta resolución). Al cambiar este archivo, el workflow 'Fotos del hero' las descarga a public/img/hero/ a 1800 px y guarda los créditos en data/fotos-hero-creditos.json.",
+  "fotos": [
+    { "tec": "nafta", "id": "vw-taos", "titulo": "File:2026 Volkswagen Taos Highline (facelift) in Argentina.jpg" },
+    { "tec": "hev", "id": "toyota-yaris-cross-hev", "titulo": "File:Toyota Yaris Cross 1.5 S HEV 2024 (1).jpg" },
+    { "tec": "phev", "id": "chery-tiggo-7-phev", "titulo": "File:Chery Tiggo 7 II 001.jpg" },
+    { "tec": "bev", "id": "byd-dolphin-mini", "titulo": "File:2023 ВYD Seagull (front).jpg" }
+  ]
+}

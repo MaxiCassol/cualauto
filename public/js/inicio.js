@@ -31,18 +31,17 @@ export function vistaInicio() {
   const marcas = new Set(estado.vehiculos.map(v => v.marca)).size;
   const V = (id) => estado.vehiculos.find(v => v.id === id);
   // Hero: una tecnología por vez, con un modelo real y su costo calculado con el mismo motor del asesor.
-  const HERO = [
-    { t: "nafta", id: "vw-tera", nom: "Naftero" },
-    { t: "hev", id: "toyota-yaris-cross-hev", nom: "Híbrido" },
-    { t: "phev", id: "byd-atto-2-dmi", nom: "Enchufable" },
-    { t: "bev", id: "byd-dolphin-mini", nom: "Eléctrico" }
-  ].filter(h => V(h.id));
+  // Fotos grandes elegidas a mano (data/fotos-hero.json, 1800 px); si todavía no se bajaron, las del catálogo.
+  const NOM_TEC = { nafta: "Naftero", hev: "Híbrido", phev: "Enchufable", bev: "Eléctrico" };
+  const HERO = (estado.hero?.length ? estado.hero.map(h => ({ t: h.tec, id: h.id, foto: h }))
+    : [{ t: "nafta", id: "vw-tera" }, { t: "hev", id: "toyota-yaris-cross-hev" }, { t: "phev", id: "byd-atto-2-dmi" }, { t: "bev", id: "byd-dolphin-mini" }])
+    .filter(h => V(h.id) && NOM_TEC[h.t]).map(h => ({ ...h, nom: NOM_TEC[h.t] }));
   const refHero = calcularCosto(V(HERO[0].id), perfil, P, estado.precios).totales.costo_uso;
   HERO.forEach(h => { const v = V(h.id), c = calcularCosto(v, perfil, P, estado.precios);
     h.v = v; h.gasto = c.totales.costo_uso; h.ahorro = Math.round((1 - h.gasto / refHero) * 100); h.precio = formatoUsd(usd(precioArs(v, P, estado.precios).ars)); });
   const USOS = [["capital", "Viajo a Capital"], ["familia", "Familia"], ["primer-auto", "Primer auto"], ["apps", "Uber y apps"], ["ruta", "Ruta y vacaciones"], ["electrico", "Eléctrico urbano"]];
   // En el hero va la foto ambientada (Commons) si existe; la oficial recortada sobre blanco queda para fichas y tarjetas.
-  const fotoHero = (id, i) => { const f = estado.fotos[id]; const src = f?.respaldo ? estado.fotoBase + f.respaldo.archivo : f?.externa ? f.archivo : f ? estado.fotoBase + f.archivo : null;
+  const fotoHero = (id, i, h) => { const f = estado.fotos[id]; const src = h?.foto ? estado.fotoBase + h.foto.archivo : f?.respaldo ? estado.fotoBase + f.respaldo.archivo : f?.externa ? f.archivo : f ? estado.fotoBase + f.archivo : null;
     return src ? `<img src="${esc(src)}" alt="${esc(nombre(V(id)))}" loading="${i ? "lazy" : "eager"}" ${i ? "" : 'fetchpriority="high"'} decoding="async" referrerpolicy="no-referrer">` : `<div class="slide-dibujo">${imagenAuto(V(id))}</div>`; };
 
   app.innerHTML = `
@@ -59,7 +58,7 @@ export function vistaInicio() {
         </div>
         <div class="hx-escena">
           <div class="hx-marco t-${HERO[0].t}" id="hxMarco">
-            ${HERO.map((h, i) => `<figure class="hx-foto${i ? "" : " activa"}" data-i="${i}" ${i ? 'aria-hidden="true"' : ""}>${fotoHero(h.id, i)}</figure>`).join("")}
+            ${HERO.map((h, i) => `<figure class="hx-foto${i ? "" : " activa"}" data-i="${i}" ${i ? 'aria-hidden="true"' : ""}>${fotoHero(h.id, i, h)}</figure>`).join("")}
             <div class="hx-velo" aria-hidden="true"></div>
             <div class="hx-dato hx-d1"><span>Gasto en 5 años</span><b id="hxGasto"></b><small>combustible o luz + patente</small></div>
             <div class="hx-dato hx-d2"><b id="hxAhorro"></b><small id="hxAhorroTxt"></small></div>
@@ -253,13 +252,13 @@ function iniciarHero(HERO) {
     fotos.forEach((f, j) => { f.classList.toggle("activa", j === i); f.toggleAttribute("aria-hidden", j !== i); });
     tabs.forEach((b, j) => b.setAttribute("aria-selected", String(j === i)));
     $("hxGasto").textContent = formatoArs(h.gasto);
-    $("hxAhorro").textContent = h.t === "nafta" ? "El más barato" : `${h.ahorro > 0 ? "−" : "+"}${Math.abs(h.ahorro)} %`;
-    $("hxAhorroTxt").textContent = h.t === "nafta" ? "de comprar, el más caro de usar" : "de gasto contra el naftero";
+    $("hxAhorro").textContent = h.t === "nafta" ? "Referencia" : `${h.ahorro > 0 ? "−" : "+"}${Math.abs(h.ahorro)} %`;
+    $("hxAhorroTxt").textContent = h.t === "nafta" ? "contra este medimos el ahorro" : "de gasto contra el naftero";
     $("hxChip").innerHTML = chip(h.t);
     $("hxNombre").textContent = nombre(h.v);
     $("hxPrecio").textContent = `desde ${h.precio} · ver ficha →`;
     $("hxModelo").href = `#/modelo/${h.id}`;
-    $("hxCred").textContent = creditoDe(h.id);
+    $("hxCred").textContent = h.foto ? `Foto: ${h.foto.autor} (${h.foto.licencia})` : creditoDe(h.id);
     marco.querySelectorAll(".hx-dato").forEach(d => { d.classList.remove("pop"); void d.offsetWidth; d.classList.add("pop"); });
     if (prog) { prog.style.animation = "none"; void prog.offsetWidth; prog.style.animation = quieto || banner.retenido ? "none" : `hxProg ${MS}ms linear forwards`; }
   };
