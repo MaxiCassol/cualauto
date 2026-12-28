@@ -1,0 +1,34 @@
+{
+  "vw-taos": {
+    "archivo": "img/hero/vw-taos.jpg",
+    "titulo": "File:2026 Volkswagen Taos Highline (facelift) in Argentina.jpg",
+    "autor": "Elcondelvp",
+    "licencia": "CC BY 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:2026_Volkswagen_Taos_Highline_(facelift)_in_Argentina.jpg"
+  },
+  "toyota-yaris-cross-hev": {
+    "archivo": "img/hero/toyota-yaris-cross-hev.jpg",
+    "titulo": "File:Toyota Yaris Cross 1.5 S HEV 2024 (1).jpg",
+    "autor": "Ethan Llamas",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Toyota_Yaris_Cross_1.5_S_HEV_2024_(1).jpg"
+  },
+  "chery-tiggo-7-phev": {
+    "archivo": "img/hero/chery-tiggo-7-phev.jpg",
+    "titulo": "File:Chery Tiggo 7 II 001.jpg",
+    "autor": "Jengtingchen",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Chery_Tiggo_7_II_001.jpg"
+  },
+  "byd-dolphin-mini": {
+    "archivo": "img/hero/byd-dolphin-mini.jpg",
+    "titulo": "File:2023 ВYD Seagull (front).jpg",
+    "autor": "User3204",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:2023_%D0%92YD_Seagull_(front).jpg"
+  }
+}
